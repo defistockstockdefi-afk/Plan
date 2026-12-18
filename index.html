@@ -179,7 +179,7 @@ html.light .pt th{background:var(--s1)}
         .mode .seg button{padding:4px 12px;font-size:12px}
         .ring{position:relative;width:min(100%,320px);aspect-ratio:1;margin:8px auto 4px}
         .ring svg{width:100%;height:100%;display:block;overflow:visible}
-        .ring path{transition:opacity .2s;cursor:pointer}
+        .ring path{transition:opacity .2s;cursor:pointer;outline:none}.ring svg,.ring svg *{outline:none;-webkit-tap-highlight-color:transparent}.ring svg *:focus,.ring svg *:focus-visible{outline:none}
         .ring.dim path:not(.on){opacity:.22}
         .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:0 22%}
         .center b{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-1px;line-height:1.05}
@@ -494,7 +494,7 @@ html.light .pt th{background:var(--s1)}
         <div id="eRows"></div>
         <p class="sub" id="ePct" style="margin:10px 0 14px"></p>
         <div class="eg q" id="eReb"></div>
-        <div class="eb"><button class="pillbtn" id="eCopy">Copiar % a todos los meses (hasta 2050)</button><button class="pillbtn" id="eReset">Restaurar este mes</button><button class="pillbtn" id="eResetAll">Restaurar todo (Excel)</button></div>
+        <div class="eb"><button class="pillbtn" id="eCopy">Copiar % a todos los meses (hasta 2050)</button><button class="pillbtn" id="eReset">Restaurar este mes</button><button class="pillbtn" id="eResetAll">Restaurar todo (Excel)</button><button class="pillbtn" id="eClear">Vaciar desde este mes hasta 2050</button></div>
         <p class="sub" style="margin-top:12px">«Real» de hipoteca e inversiones no incluye el excedente derivado: se suma aparte, como en el Excel.</p>
       </section>
       <section class="card" id="setCard">
@@ -1006,6 +1006,7 @@ $('editCard').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.
  if(t.dataset.f==='fc')o.fc=t.checked;else if(t.dataset.f==='pct')o.pct[t.dataset.k]=n/100;else if(t.dataset.f==='real')o.real[t.dataset.k]=n;else o[t.dataset.f]=n;
  refreshAll();saveAll()});
 twoStep($('eCopy'),()=>{const e=eff(st.year*12+(+$('eMes').value));for(let j=0;j<NM;j++){if(isClosed(j))continue;const o=OV[j]=OV[j]||{};o.pct={...e.pct}}refreshAll();saveAll()});
+twoStep($('eClear'),()=>{const from=st.year*12+(+$('eMes').value);for(let j=from;j<NM;j++){if(isClosed(j))continue;delete OV[j]}refreshAll();buildEdit();saveAll();ioMsg&&0});
 twoStep($('eReset'),()=>{delete OV[st.year*12+(+$('eMes').value)];refreshAll();buildEdit();saveAll()});
 twoStep($('eResetAll'),()=>{OV={};refreshAll();buildEdit();saveAll()});
 
