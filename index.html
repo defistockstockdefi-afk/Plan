@@ -52,6 +52,7 @@ h1{font-size:20px;font-weight:600;letter-spacing:-.2px}
 .accg.shut>.accb>.acci{visibility:hidden;transition:visibility 0s .3s}
 @media(prefers-reduced-motion:reduce){.accb{transition:none}}
 body::after{content:"";display:block;height:84px}
+#bkChip{position:fixed;left:14px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:40;max-width:calc(100% - 100px);padding:10px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--suscripciones) 55%,transparent);background:color-mix(in srgb,var(--suscripciones) 22%,var(--s1));color:var(--tx);font:600 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px #0006}#bkChip[hidden]{display:none}
 .bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--suscripciones) 12%,var(--s1));border:1px solid color-mix(in srgb,var(--suscripciones) 35%,transparent);border-radius:20px;padding:12px 16px;margin-bottom:14px;font-size:13px}
 .bk span{flex:1 1 200px}.bk[hidden]{display:none}
 #fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--hipoteca),var(--experiencias) 55%,var(--ocio));color:#111;font-size:32px;font-weight:300;line-height:1;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:40;display:grid;place-items:center;padding-bottom:3px}
@@ -221,7 +222,7 @@ html.light .pt th{background:var(--s1)}
       </style>
       <div class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" data-t="0">Resumen</button><button role="tab" data-t="1">Movimientos</button><button role="tab" data-t="2">Ingresos</button><button role="tab" data-t="3">Equilibrio</button><button role="tab" data-t="4">Historial</button><button role="tab" data-t="5">Proyección</button><button role="tab" data-t="6">Objetivos</button><button role="tab" data-t="7">Editar</button><button role="tab" data-t="8">Logros</button></div>
       <div class="track" id="track">
-        <div class="slide" role="tabpanel"><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
+        <button id="bkChip" hidden></button><div class="slide" role="tabpanel"><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
         <style>
           .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
           @media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
@@ -525,6 +526,7 @@ html.light .pt th{background:var(--s1)}
         <div class="eb"><button class="pillbtn" id="xCopy">Copiar copia (texto)</button><button class="pillbtn" id="xPaste">Importar texto pegado</button></div>
         <textarea id="pasteBox" placeholder="Aquí aparece la copia en texto, o pega una copia para importarla" aria-label="Copia en texto"></textarea>
         <p class="sub" id="bkLast" style="margin-top:10px"></p>
+        <div id="snBox" hidden style="margin-top:12px"><p class="sub" style="margin:0 0 8px"><b>Copias automáticas en tu móvil</b></p><div class="eb" style="margin-top:0"><select id="snSel" class="pillbtn" aria-label="Elegir copia automática"></select><button class="pillbtn" id="snGo">Restaurar esta copia</button></div><p class="sub" id="snTxt" style="margin-top:8px"></p></div>
         <p class="sub" id="ioMsg" style="margin-top:4px"></p>
       </section></div>
         <div class="slide" role="tabpanel"><section class="card" id="achCard">
@@ -776,7 +778,9 @@ function unpack(d){const P=v=>typeof v==='string'?JSON.parse(v):v;
  try{if(d.mov){const a=P(d.mov);if(Array.isArray(a))MOV=a.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&isCat(x.k)&&isFinite(x.a)).map(x=>({id:String(x.id||Math.random().toString(36).slice(2)),d:x.d,k:x.k,a:+x.a,n:String(x.n||'').slice(0,80)}))}}catch(e){}
  try{if(d.goals){const a=P(d.goals);if(Array.isArray(a))GOALS=a.filter(x=>x&&typeof x==='object').map(x=>({id:String(x.id||Math.random().toString(36).slice(2)),name:String(x.name||'').slice(0,60),target:+x.target||0,src:['hipoteca','emergencia','crypto','own'].includes(x.src)?x.src:'own',saved0:+x.saved0||0,monthly:+x.monthly||0}))}}catch(e){}
 }
-function saveAll(){try{localStorage.setItem(LS2,JSON.stringify(pack()))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,700)}
+let bkReady=false;
+function chgN(){try{return +localStorage.getItem('plan-chg')||0}catch(e){return 0}}
+function saveAll(){try{const s=JSON.stringify(pack());if(bkReady&&s!==localStorage.getItem(LS2)){localStorage.setItem('plan-chg',String(chgN()+1));setTimeout(bkUI,0)}localStorage.setItem(LS2,s)}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,700)}
 async function pushDb(){if(!dbDoc)return;if(!dbReady){pendingSave=true;return}try{await dbDoc.set({...pack(),at:new Date().toISOString()})}catch(e){}}
 async function initDb(){try{if(!(window.claude&&claude.use))return;const db=await claude.use('db');if(!db)return;dbDoc=db.doc('plan/state');const snap=await dbDoc.get();dbReady=true;
  if(pendingSave){pendingSave=false;pushDb()}
@@ -943,7 +947,7 @@ $('xCsv').onclick=()=>{const q=v=>String(+(+v).toFixed(2)).replace('.',','),hd=[
 const loadXlsx=()=>window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s)});
 $('iFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
  try{
-  if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text());if(!o||typeof o!=='object')throw new Error('x');OV={};MOV=[];GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}
+  if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text());if(!o||typeof o!=='object')throw new Error('x');if(o.mov)MOV=[];if(o.goals)GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}
   else if(/\.xlsx$/i.test(f.name)){ioMsg('Leyendo Excel…');await loadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let n=0;
    FULL.forEach((nm,g)=>{const sn=wb.SheetNames.find(x=>x.trim().toLowerCase()===nm.toLowerCase());if(!sn)return;const ws=wb.Sheets[sn],cv=a=>{const c=ws[a],v=c&&c.v;return typeof v==='number'?v:(parseFloat(v)||0)};
     const o={fijo:cv('C6'),variable:cv('C7'),pct:{},real:{},rh:cv('E26'),rc:cv('E27')};CATS.forEach((c,i)=>{o.pct[c.k]=cv('C'+(12+i));o.real[c.k]=cv('E'+(12+i))});OV[g]=o;n++});
@@ -1156,14 +1160,18 @@ const daysSince=s=>s?Math.floor((new Date(todayStr())-new Date(s))/864e5):9999;
 const hasData=()=>MOV.length>0||Object.keys(OV).length>0||Object.keys(CFG.ach||{}).length>0;
 function bkUI(){if(!CFG.firstSeen){CFG.firstSeen=todayStr();saveAll()}
  const dd=daysSince(CFG.lastBackup||CFG.firstSeen),snz=CFG.bkSnooze&&daysSince(CFG.bkSnooze)<7,due=(dd>=30||(!CFG.lastBackup&&hasData()))&&!snz;
- $('bkBanner').hidden=!due;$('bkTxt').textContent=CFG.lastBackup?'Hace '+daysSince(CFG.lastBackup)+' días que no guardas una copia de seguridad.':'Aún no has guardado ninguna copia de seguridad de tus datos.';
+ const n=chgN();$('bkChip').hidden=!(n>0&&hasData());$('bkChip').textContent='⚠ '+n+(n===1?' cambio sin copia':' cambios sin copia')+' · Guardar';
+ $('bkBanner').hidden=!(due||(n>0&&!snz&&hasData()));$('bkTxt').textContent=n>0?'Tienes '+n+(n===1?' cambio':' cambios')+' sin guardar en una copia de seguridad. Si borras los datos del navegador o cambias de móvil, se perderían.':(CFG.lastBackup?'Hace '+daysSince(CFG.lastBackup)+' días que no guardas una copia de seguridad.':'Aún no has guardado ninguna copia de seguridad de tus datos.');
  $('bkLast').textContent=CFG.lastBackup?'Última copia: '+fd(CFG.lastBackup)+'.':'Todavía no has guardado ninguna copia.'}
-function markBackup(){CFG.lastBackup=todayStr();saveAll();bkUI()}
-$('bkDo').onclick=()=>$('xJson').click();
+function markBackup(){CFG.lastBackup=todayStr();saveAll();try{localStorage.setItem('plan-chg','0')}catch(e){}bkUI()}
+async function shareBackup(){const t=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG},null,1),fn='plan-financiero-copia-'+todayStr()+'.json';
+ try{const f=new File([t],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Copia del plan financiero'});markBackup();ioMsg('Copia enviada: '+fn);return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('xJson').click()}
+$('bkDo').onclick=shareBackup;$('bkChip').onclick=shareBackup;
 $('bkLater').onclick=()=>{CFG.bkSnooze=todayStr();saveAll();bkUI()};
 $('xCopy').onclick=async()=>{const t=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG});$('pasteBox').value=t;
  try{await navigator.clipboard.writeText(t);ioMsg('Copia copiada al portapapeles: pégala en una nota o un mensaje a ti mismo.');markBackup()}catch(e){$('pasteBox').focus();$('pasteBox').select();ioMsg('Selecciona todo el texto de la caja y cópialo (el portapapeles está bloqueado aquí).');markBackup()}};
-$('xPaste').onclick=()=>{try{const o=JSON.parse($('pasteBox').value);if(!o||typeof o!=='object'||(!o.ov&&!o.mov&&!o.cfg))throw 0;OV={};MOV=[];GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});afterLoad();saveAll();ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}catch(e){ioMsg('El texto no es una copia válida de esta página.')}};
+$('xPaste').onclick=()=>{try{const o=JSON.parse($('pasteBox').value);if(!o||typeof o!=='object'||(!o.ov&&!o.mov&&!o.cfg))throw 0;if(o.mov)MOV=[];if(o.goals)GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});afterLoad();saveAll();ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}catch(e){ioMsg('El texto no es una copia válida de esta página.')}};
 
 /* ---------- cerrar meses, notas, comparar años, fondo en meses ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1326,13 +1334,18 @@ $('balBody').onclick=ev=>{const b=ev.target.closest('button[data-a]');if(!b)retu
  if(b.dataset.a==='add')b0+=a;else if(b.dataset.a==='sub')b0-=a;else b0+=a-cur;
  b0=Math.round(b0*100)/100;if(b0===0)delete CFG.base[k];else CFG.base[k]=b0;inp.value='';
  refreshAll();saveAll();const c=catOf(k);toast({c:c.c,i:'✓',s:'Saldo actualizado',t:c.n+' · '+eur(balOf(k),2)})};
+const SNK='plan-snaps';
+function snapList(){try{const o=JSON.parse(localStorage.getItem(SNK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function snapMake(){if(!hasData())return;const o=snapList(),t=todayStr();if(o[t])return;o[t]=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG});Object.keys(o).sort().slice(0,-7).forEach(k=>delete o[k]);try{localStorage.setItem(SNK,JSON.stringify(o))}catch(e){try{const k=Object.keys(o).sort();delete o[k[0]];localStorage.setItem(SNK,JSON.stringify(o))}catch(e2){}}}
+function snapUI(){const o=snapList(),k=Object.keys(o).sort().reverse(),S=$('snSel');S.innerHTML=k.map(d=>'<option value="'+d+'">'+fd(d)+'</option>').join('');$('snBox').hidden=!k.length;$('snTxt').textContent=k.length?'Tu móvil guarda solo una copia al día (las últimas 7). Sirven para deshacer un error, pero se borran si limpias los datos del navegador: la copia enviada o descargada es la que te protege de verdad.':''}
+$('snGo').onclick=()=>{const o=snapList(),v=$('snSel').value;if(!o[v])return;try{const x=JSON.parse(o[v]);snapMake();if(x.mov)MOV=[];if(x.goals)GOALS=[];OV={};unpack({ov:x.ov,mov:x.mov,goals:x.goals,cfg:x.cfg});afterLoad();saveAll();ioMsg('Datos restaurados a la copia del '+fd(v)+'.')}catch(e){ioMsg('No se pudo restaurar esa copia.')}};
 function start(d){try{const s=localStorage.getItem(LS2);if(s)unpack(JSON.parse(s));else{const o=localStorage.getItem(LS);if(o)OV=JSON.parse(o)||{}}}catch(e){}
  if(d&&d.ov)OV=d.ov;if(d&&d.mov)MOV=d.mov;if(d&&d.goals)GOALS=d.goals;if(d&&d.cfg)CFG={...CFG,...d.cfg};applyCats();syncInputs();buildM();
  if(d&&d.c){$('cMes').value=d.c[0];$('cAmt').value=d.c[1];if(d.c[2])$('cAmt').dataset.touched=1;if(d.c[3])$('cRef').value=d.c[3];if(d.c[4])$('cSrc').value=d.c[4]}
  if(d&&d.s&&d.s.tab)st.tab=d.s.tab;
  if(d&&d.s&&d.s.year){st.year=d.s.year;buildM()}
  if(d&&d.s){st.scope=d.s.scope;st.idx=d.s.idx;st.mode=d.s.mode;st.hmode=d.s.hmode;st.kind=d.s.kind||'inv'}
- applyTheme();pinUI();lockCheck();buildAcc();fillCatSelects();initRing();render();buildEdit();setKind(st.kind);buildGoals();proj();buildCatsUI();checkAch();bkUI();initDb();goTab(st.tab,false);
+ applyTheme();pinUI();lockCheck();buildAcc();fillCatSelects();initRing();render();buildEdit();setKind(st.kind);buildGoals();proj();buildCatsUI();checkAch();bkUI();snapMake();snapUI();initDb();goTab(st.tab,false);setTimeout(()=>{bkReady=true},800);
  window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>({ov:OV,mov:MOV,goals:GOALS,cfg:CFG,c:[$('cMes').value,$('cAmt').value,$('cAmt').dataset.touched||'',$('cRef').value,$('cSrc').value],s:{scope:st.scope,idx:st.idx,mode:st.mode,hmode:st.hmode,kind:st.kind,tab:st.tab,year:st.year}}))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
