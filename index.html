@@ -421,6 +421,7 @@ html.light .pt th{background:var(--s1)}
             <label class="fld"><span>Subida anual (€)</span><input id="pRaise" type="number" inputmode="decimal" min="0" step="5" placeholder="0"></label>
             <label class="fld"><span>Subida anual (% del fijo)</span><input id="pRaiseP" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
             <label class="fld"><span>Subida extra (€/mes)</span><input id="pXr" type="number" inputmode="decimal" min="0" step="10" placeholder="0"></label>
+            <label class="fld"><span>La primera subida anual es en</span><select id="pRm"></select></label>
             <label class="fld"><span>La extra cuenta desde</span><select id="pXy"></select></label>
           </div>
           <p class="sub" id="pRaiseTxt" style="margin:-4px 0 14px"></p>
@@ -572,7 +573,7 @@ function applyCats(){const o=(CFG&&CFG.cats)||{};
 const ABBR=['Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
 const FORECAST_FROM=6; // Ene–Jun: sin gastos reales registrados (previsión)
 // Datos por mes (reb_hip / reb_cry se suman al real de hipoteca / inversiones, como en el Excel)
-let OV={};let MOV=[],GOALS=[],CFG={alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{}};let M=[],ALL=[];applyCats();
+let OV={};let MOV=[],GOALS=[],CFG={rm:12,alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{}};let M=[],ALL=[];applyCats();
 const NY=24,NM=NY*12;
 const FULL=['Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio'];
 const calY=g=>2026+Math.floor((g+6)/12);
@@ -580,7 +581,8 @@ const gOfDate=s=>{const p=String(s).split('-').map(Number);return p.length>=2&&p
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const gNow=()=>Math.max(0,Math.min(NM-1,gOfDate(todayStr())));
 const nmG=g=>ABBR[g%12]+' ’'+String(calY(g)).slice(-2);
-const baseOf=g=>g<12?RAW[g]:RAW[6];
+const baseOf=g=>{const r=g<12?RAW[g]:RAW[6];if(g<FORECAST_FROM||(r.fijo||r.variable))return r;
+ for(let j=FORECAST_FROM-1;j>=0;j--){const o=OV[j]||{},q=RAW[j],f=o.fijo??q.fijo;if(f>0)return {...r,fijo:f,variable:0,pct:{...r.pct,...q.pct,...(o.pct||{})}}}return r};
 const eff=g=>{const r=baseOf(g),o=OV[g]||{};const dp={},dr={};CATALL.forEach(c=>{if(c.custom){dp[c.k]=(c.pct||0)/100;dr[c.k]=0}});
  return {fijo:o.fijo??r.fijo,variable:o.variable??r.variable,pct:{...dp,...r.pct,...(o.pct||{})},real:{...dr,...r.real,...(o.real||{})},rh:o.rh??r.reb_hip,rc:o.rc??r.reb_cry,fc:o.fc??(g>=FORECAST_FROM)}};
 function buildM(){ALL=[];const MS={};MOV.forEach(x=>{const g=gOfDate(x.d);if(g<0||g>=NM)return;const o=MS[g]=MS[g]||{};o[x.k]=(o[x.k]||0)+x.a});
@@ -765,6 +767,7 @@ function unpackCfg(c){if(!c||typeof c!=='object')return;
  if(c.closed&&typeof c.closed==='object'&&!Array.isArray(c.closed)){const o={};Object.keys(c.closed).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&c.closed[k])o[k]=true});CFG.closed=o}
  if(c.notes&&typeof c.notes==='object'&&!Array.isArray(c.notes)){const o={};Object.keys(c.notes).slice(0,300).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&typeof c.notes[k]==='string'&&c.notes[k].trim())o[k]=c.notes[k].slice(0,300)});CFG.notes=o}
  if(c.base&&typeof c.base==='object'&&!Array.isArray(c.base)){const o={};Object.keys(c.base).slice(0,40).forEach(k=>{if(/^[a-z][a-z0-9]{1,12}$/.test(k)&&isFinite(c.base[k])&&Math.abs(+c.base[k])<1e9&&+c.base[k]!==0)o[k]=Math.round(+c.base[k]*100)/100});CFG.base=o}
+ if(isFinite(c.rm)&&+c.rm>=6&&+c.rm<=NM-1)CFG.rm=Math.round(+c.rm);
  if(isFinite(c.emM)&&+c.emM>=.5&&+c.emM<=36)CFG.emM=+c.emM;if(typeof c.lastCat==='string'&&/^[a-z][a-z0-9]{1,12}$/.test(c.lastCat))CFG.lastCat=c.lastCat}
 function unpack(d){const P=v=>typeof v==='string'?JSON.parse(v):v;
  try{if(d.cfg)unpackCfg(P(d.cfg))}catch(e){}applyCats();
@@ -815,7 +818,7 @@ addEventListener('resize',()=>{track.scrollTo({left:st.tab*track.clientWidth,beh
 
 /* ---------- proyección hasta 2050 ---------- */
 const houseOf=o=>{const x=CFG.house;return x&&x.g>=0&&!(o&&o.nohouse)?x:null};
-function incOf(m){if(!(m.fc&&!OV[m.g]))return m.ing;let x=m.ing;if(m.g>=12){const y=Math.floor(m.g/12);x+=(CFG.raise||0)*y+((CFG.xr||0)&&y>=(CFG.xy||1)?CFG.xr:0)}
+function incOf(m){if(!(m.fc&&!OV[m.g]))return m.ing;let x=m.ing;{const rm=CFG.rm||12;x+=(CFG.raise||0)*(m.g>=rm?Math.floor((m.g-rm)/12)+1:0);if(m.g>=12){const y=Math.floor(m.g/12);x+=((CFG.xr||0)&&y>=(CFG.xy||1)?CFG.xr:0)}}
  (CFG.raises||[]).forEach(r=>{if(m.g>=r.g)x+=r.a});return x}
 function contrib(m,k,o){o=o||{};let v=m.fc?m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0):m.real[k];
  if(m.fc&&!OV[m.g]&&m.ing>0)v*=incOf(m)/m.ing;
@@ -950,12 +953,12 @@ $('iFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(
 /* ---------- subidas de sueldo y modo discreto ---------- */
 const refFijo=()=>CFG.ref>0?CFG.ref:eff(gNow()).fijo;
 function raiseSync(from){const r=refFijo();if(from!=='eur')$('pRaise').value=CFG.raise?fv(CFG.raise):'';if(from!=='pct')$('pRaiseP').value=CFG.raise&&r?fv(CFG.raise/r*100):'';
- const t=$('pRaiseTxt');if(!(CFG.raise>0)&&!(CFG.xr>0)&&!(CFG.raises||[]).length){t.textContent='Escribe la subida anual en € o en %: se calculan entre sí sobre tu sueldo fijo de referencia. Se aplica cada año del plan (julio) a partir de 2027/28.';return}
- const last=r+(CFG.raises||[]).reduce((a,x)=>a+x.a,0)+(CFG.raise||0)*(NY-1)+((CFG.xr||0)&&(CFG.xy||1)<=NY-1?CFG.xr:0);
+ const t=$('pRaiseTxt');if(!(CFG.raise>0)&&!(CFG.xr>0)&&!(CFG.raises||[]).length){t.textContent='Escribe la subida anual en € o en %: se calculan entre sí sobre tu sueldo fijo de referencia. Se aplica una vez al año, en el mes que elijas en «La primera subida anual es en».';return}
+ const last=r+(CFG.raises||[]).reduce((a,x)=>a+x.a,0)+(CFG.raise||0)*(((NM-1)>=(CFG.rm||12))?Math.floor((NM-1-(CFG.rm||12))/12)+1:0)+((CFG.xr||0)&&(CFG.xy||1)<=NY-1?CFG.xr:0);
  t.textContent='Sobre un fijo de '+eur(r,0)+'/mes, '+eur(CFG.raise||0,0)+' al año son un '+nf(r?(CFG.raise||0)/r*100:0,1)+' %'+(CFG.xr>0?'; la subida extra de '+eur(CFG.xr,0)+' ('+nf(r?CFG.xr/r*100:0,1)+' %) cuenta desde '+(2026+CFG.xy)+'/'+String(2027+CFG.xy).slice(-2):'')+'. En 2049/50 tu fijo de referencia sería de unos '+eur(last,0)+'/mes.'}
 function applyPriv(){document.body.classList.toggle('priv',!!CFG.priv);const b=$('privBtn');b.setAttribute('aria-pressed',!!CFG.priv);b.textContent=CFG.priv?'Modo discreto: sí':'Modo discreto'}
 /* ---------- ajustes (inputs) ---------- */
-function syncInputs(){$('alTh').value=CFG.alert;$('pGoal').value=CFG.goal||'';$('pRet').value=CFG.ret;$('pRef').value=CFG.ref||'';raisesUI();houseSync();$('pRef').placeholder='auto ('+nf(eff(gNow()).fijo,0)+')';$('pXr').value=CFG.xr||'';$('pXy').value=CFG.xy;raiseSync();applyPriv();$('pInf').value=CFG.infl;$('pToday').checked=!!CFG.today;$('pBx').value=CFG.bx;$('pBi').value=CFG.bi}
+function syncInputs(){$('alTh').value=CFG.alert;$('pGoal').value=CFG.goal||'';$('pRet').value=CFG.ret;$('pRef').value=CFG.ref||'';raisesUI();houseSync();$('pRef').placeholder='auto ('+nf(eff(gNow()).fijo,0)+')';$('pXr').value=CFG.xr||'';$('pXy').value=CFG.xy;$('pRm').value=String(CFG.rm||12);raiseSync();applyPriv();$('pInf').value=CFG.infl;$('pToday').checked=!!CFG.today;$('pBx').value=CFG.bx;$('pBi').value=CFG.bi}
 const num=(id,k,fn)=>{$(id).oninput=()=>{const v=parseFloat($(id).value);CFG[k]=isFinite(v)?v:(k==='bi'?100:0);fn();saveAll()}};
 
 /* ---------- main ---------- */
@@ -988,6 +991,7 @@ $('pXy').innerHTML=Array.from({length:NY-1},(_,i)=>'<option value="'+(i+1)+'">'+
 $('pRaise').oninput=()=>{CFG.raise=Math.max(0,parseFloat($('pRaise').value)||0);raiseSync('eur');proj();saveAll()};
 $('pRaiseP').oninput=()=>{const p=Math.max(0,parseFloat($('pRaiseP').value)||0);CFG.raise=Math.round(p/100*refFijo()*100)/100;raiseSync('pct');proj();saveAll()};
 num('pRef','ref',()=>{raiseSync();proj()});num('pXr','xr',()=>{raiseSync();proj()});
+$('pRm').innerHTML=Array.from({length:24},(_,i)=>'<option value="'+(6+i)+'">'+FULL[(6+i)%12]+' '+calY(6+i)+'</option>').join('');$('pRm').onchange=()=>{CFG.rm=+$('pRm').value;raiseSync();proj();saveAll()};
 $('pXy').onchange=()=>{CFG.xy=+$('pXy').value;raiseSync();proj();saveAll()};
 $('privBtn').onclick=()=>{CFG.priv=!CFG.priv;applyPriv();raiseSync();refreshAll();buildEdit();saveAll()};
 num('pRet','ret',proj);num('pInf','infl',proj);num('pBx','bx',proj);num('pBi','bi',proj);
