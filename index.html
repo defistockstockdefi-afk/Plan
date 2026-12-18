@@ -573,7 +573,7 @@ function applyCats(){const o=(CFG&&CFG.cats)||{};
 const ABBR=['Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
 const FORECAST_FROM=6; // Ene–Jun: sin gastos reales registrados (previsión)
 // Datos por mes (reb_hip / reb_cry se suman al real de hipoteca / inversiones, como en el Excel)
-let OV={};let MOV=[],GOALS=[],CFG={rm:12,alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{}};let M=[],ALL=[];applyCats();
+let OV={};let MOV=[],GOALS=[],CFG={calc:{},rm:12,alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{}};let M=[],ALL=[];applyCats();
 const NY=24,NM=NY*12;
 const FULL=['Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio'];
 const calY=g=>2026+Math.floor((g+6)/12);
@@ -744,7 +744,7 @@ function calc(){const K=KINDS[st.kind],p=st.year*12+(+$('cMes').value),A=Math.ma
 function setKind(k){st.kind=k;$('calc').style.setProperty('--kc',{inv:'var(--crypto)',exp:'var(--experiencias)',eme:'var(--emergencia)'}[k]);$('cKind').style.setProperty('--kc',{inv:'var(--crypto)',exp:'var(--experiencias)',eme:'var(--emergencia)'}[k]);const K=KINDS[k];[...$('cKind').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  $('cHelp').textContent=K.help;$('cAmtL').textContent=K.amt;
  $('cPlan').hidden=!K.over;$('cSrc').hidden=K.over;$('cF3L').textContent=K.over?'Meta de ese mes':'Reponer desde';
- if(k==='eme'&&!$('cAmt').dataset.touched)$('cAmt').value=100;if(k==='exp'&&!$('cAmt').dataset.touched)$('cAmt').value=100;if(k==='inv'&&!$('cAmt').dataset.touched)$('cAmt').value=600;
+ {const sv=(CFG.calc||{})[k];$('cAmt').value=sv!=null?sv:(k==='inv'?600:100)}
  calc()}
 
 /* ---------- edición de datos ---------- */
@@ -767,6 +767,7 @@ function unpackCfg(c){if(!c||typeof c!=='object')return;
  if(c.closed&&typeof c.closed==='object'&&!Array.isArray(c.closed)){const o={};Object.keys(c.closed).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&c.closed[k])o[k]=true});CFG.closed=o}
  if(c.notes&&typeof c.notes==='object'&&!Array.isArray(c.notes)){const o={};Object.keys(c.notes).slice(0,300).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&typeof c.notes[k]==='string'&&c.notes[k].trim())o[k]=c.notes[k].slice(0,300)});CFG.notes=o}
  if(c.base&&typeof c.base==='object'&&!Array.isArray(c.base)){const o={};Object.keys(c.base).slice(0,40).forEach(k=>{if(/^[a-z][a-z0-9]{1,12}$/.test(k)&&isFinite(c.base[k])&&Math.abs(+c.base[k])<1e9&&+c.base[k]!==0)o[k]=Math.round(+c.base[k]*100)/100});CFG.base=o}
+ if(c.calc&&typeof c.calc==='object'){const o={};['inv','exp','eme'].forEach(k=>{const v=c.calc[k];if(isFinite(v)&&+v>=0&&+v<1e9)o[k]=Math.round(+v*100)/100});CFG.calc=o}
  if(isFinite(c.rm)&&+c.rm>=6&&+c.rm<=NM-1)CFG.rm=Math.round(+c.rm);
  if(isFinite(c.emM)&&+c.emM>=.5&&+c.emM<=36)CFG.emM=+c.emM;if(typeof c.lastCat==='string'&&/^[a-z][a-z0-9]{1,12}$/.test(c.lastCat))CFG.lastCat=c.lastCat}
 function unpack(d){const P=v=>typeof v==='string'?JSON.parse(v):v;
@@ -998,7 +999,7 @@ num('pRet','ret',proj);num('pInf','infl',proj);num('pBx','bx',proj);num('pBi','b
 $('pToday').onchange=()=>{CFG.today=$('pToday').checked;proj();saveAll()};
 $('mCat').innerHTML=CATS.map(c=>'<option value="'+c.k+'">'+c.s+'</option>').join('');$('mDate').value=todayStr();
 $('cMes').onchange=calc;$('cSrc').onchange=calc;$('cRef').oninput=calc;
-$('cAmt').oninput=()=>{$('cAmt').dataset.touched=1;calc()};
+$('cAmt').oninput=()=>{$('cAmt').dataset.touched=1;const a=parseFloat($('cAmt').value);CFG.calc=CFG.calc||{};if(isFinite(a)&&a>=0&&a<1e9)CFG.calc[st.kind]=Math.round(a*100)/100;else delete CFG.calc[st.kind];calc();saveAll()};
 $('cKind').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 const curMonth=()=>st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;
 function toEdit(){const m=curMonth();$('eMes').value=m;buildEdit();goTab(TI.edit);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}
