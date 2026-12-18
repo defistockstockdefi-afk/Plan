@@ -418,9 +418,9 @@ html.light .pt th{background:var(--s1)}
           <div class="chead" style="margin-top:4px"><h2 style="margin:0">Subidas de sueldo</h2></div>
           <div class="cf">
             <label class="fld"><span>Sueldo fijo de referencia (€/mes)</span><input id="pRef" type="number" inputmode="decimal" min="0" step="10" placeholder="auto"></label>
-            <label class="fld"><span>Subida anual (€)</span><input id="pRaise" type="number" inputmode="decimal" min="0" step="5" placeholder="0"></label>
-            <label class="fld"><span>Subida anual (% del fijo)</span><input id="pRaiseP" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
-            <label class="fld"><span>Subida extra (€/mes)</span><input id="pXr" type="number" inputmode="decimal" min="0" step="10" placeholder="0"></label>
+            <label class="fld"><span>Cada año sube (€ al mes)</span><input id="pRaise" type="number" inputmode="decimal" min="0" step="5" placeholder="0"></label>
+            <label class="fld"><span>Cada año sube (% del fijo)</span><input id="pRaiseP" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
+            <label class="fld"><span>Subida extra, además (€/mes)</span><input id="pXr" type="number" inputmode="decimal" min="0" step="10" placeholder="0"></label>
             <label class="fld"><span>La primera subida anual es en</span><select id="pRm"></select></label>
             <label class="fld"><span>La extra cuenta desde</span><select id="pXy"></select></label>
           </div>
@@ -955,7 +955,7 @@ const refFijo=()=>CFG.ref>0?CFG.ref:eff(gNow()).fijo;
 function raiseSync(from){const r=refFijo();if(from!=='eur')$('pRaise').value=CFG.raise?fv(CFG.raise):'';if(from!=='pct')$('pRaiseP').value=CFG.raise&&r?fv(CFG.raise/r*100):'';
  const t=$('pRaiseTxt');if(!(CFG.raise>0)&&!(CFG.xr>0)&&!(CFG.raises||[]).length){t.textContent='Escribe la subida anual en € o en %: se calculan entre sí sobre tu sueldo fijo de referencia. Se aplica una vez al año, en el mes que elijas en «La primera subida anual es en».';return}
  const last=r+(CFG.raises||[]).reduce((a,x)=>a+x.a,0)+(CFG.raise||0)*(((NM-1)>=(CFG.rm||12))?Math.floor((NM-1-(CFG.rm||12))/12)+1:0)+((CFG.xr||0)&&(CFG.xy||1)<=NY-1?CFG.xr:0);
- t.textContent='Sobre un fijo de '+eur(r,0)+'/mes, '+eur(CFG.raise||0,0)+' al año son un '+nf(r?(CFG.raise||0)/r*100:0,1)+' %'+(CFG.xr>0?'; la subida extra de '+eur(CFG.xr,0)+' ('+nf(r?CFG.xr/r*100:0,1)+' %) cuenta desde '+(2026+CFG.xy)+'/'+String(2027+CFG.xy).slice(-2):'')+'. En 2049/50 tu fijo de referencia sería de unos '+eur(last,0)+'/mes.'}
+ t.textContent='Sobre un fijo de '+eur(r,0)+'/mes, cada año tu sueldo sube '+eur(CFG.raise||0,0)+' al mes ('+nf(r?(CFG.raise||0)/r*100:0,1)+' %), y se acumula: el 2.º año cobras el doble de esa subida, el 3.º el triple…'+(CFG.xr>0?'; la subida extra de '+eur(CFG.xr,0)+' ('+nf(r?CFG.xr/r*100:0,1)+' %) cuenta desde '+(2026+CFG.xy)+'/'+String(2027+CFG.xy).slice(-2):'')+'. En 2049/50 tu fijo de referencia sería de unos '+eur(last,0)+'/mes.'}
 function applyPriv(){document.body.classList.toggle('priv',!!CFG.priv);const b=$('privBtn');b.setAttribute('aria-pressed',!!CFG.priv);b.textContent=CFG.priv?'Modo discreto: sí':'Modo discreto'}
 /* ---------- ajustes (inputs) ---------- */
 function syncInputs(){$('alTh').value=CFG.alert;$('pGoal').value=CFG.goal||'';$('pRet').value=CFG.ret;$('pRef').value=CFG.ref||'';raisesUI();houseSync();$('pRef').placeholder='auto ('+nf(eff(gNow()).fijo,0)+')';$('pXr').value=CFG.xr||'';$('pXy').value=CFG.xy;$('pRm').value=String(CFG.rm||12);raiseSync();applyPriv();$('pInf').value=CFG.infl;$('pToday').checked=!!CFG.today;$('pBx').value=CFG.bx;$('pBi').value=CFG.bi}
