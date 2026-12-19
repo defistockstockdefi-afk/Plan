@@ -1163,7 +1163,7 @@ function bkUI(){if(!CFG.firstSeen){CFG.firstSeen=todayStr();saveAll()}
  const dd=daysSince(CFG.lastBackup||CFG.firstSeen),snz=CFG.bkSnooze&&daysSince(CFG.bkSnooze)<7,due=(dd>=30||(!CFG.lastBackup&&hasData()))&&!snz;
  const n=chgN();$('bkChip').hidden=!(n>0&&hasData());$('bkChip').textContent='⚠ '+n+(n===1?' cambio sin copia':' cambios sin copia')+' · Guardar';
  $('bkBanner').hidden=!(due||(n>0&&!snz&&hasData()));$('bkTxt').textContent=n>0?'Tienes '+n+(n===1?' cambio':' cambios')+' sin guardar en una copia de seguridad. Si borras los datos del navegador o cambias de móvil, se perderían.':(CFG.lastBackup?'Hace '+daysSince(CFG.lastBackup)+' días que no guardas una copia de seguridad.':'Aún no has guardado ninguna copia de seguridad de tus datos.');
- $('bkLast').textContent=CFG.lastBackup?'Última copia: '+fd(CFG.lastBackup)+'.':'Todavía no has guardado ninguna copia.'}
+ $('bkLast').textContent=(CFG.lastBackup?'Última copia: '+fd(CFG.lastBackup)+'.':'Todavía no has guardado ninguna copia.')+' · Versión de la app: 19-12-2026 b'}
 function markBackup(){CFG.lastBackup=todayStr();saveAll();try{localStorage.setItem('plan-chg','0')}catch(e){}bkUI()}
 async function shareBackup(){const t=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG},null,1),fn='plan-financiero-copia-'+todayStr()+'.json';
  try{const f=new File([t],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Copia del plan financiero'});markBackup();ioMsg('Copia enviada: '+fn);return}}catch(e){if(e&&e.name==='AbortError')return}
