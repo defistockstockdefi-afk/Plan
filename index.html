@@ -138,7 +138,7 @@ html.light .pt th{background:var(--s1)}
 .toast.undo b{font-weight:600}.toast.undo button{min-height:44px;padding:0 16px;border-radius:14px;background:var(--s2);color:var(--tx);font-weight:700}
 body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.toast.undo{animation:tin .01s both,tout .3s ease 5s forwards}}
-@media(max-width:979px){body:not(.tab0) #ringcard>:is(.mode,.ring,.legend,.note,.hist){display:none}body:not(.tab0) #ringcard{padding-bottom:10px}
+@media(max-width:979px){#ringcard>:is(.mode,.ring,.legend,.note,.hist){display:none}#ringcard{padding-bottom:10px}
 #tabs{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -14px;padding:10px 14px 12px}}
 @media(prefers-reduced-motion:reduce){.toast{animation:tin .01s both,tout .3s ease 3.4s forwards}.toast .ti::after,.toast .dp{display:none}}
 .lv{display:flex;gap:16px;align-items:center;margin-bottom:16px}.lv svg{width:92px;height:92px;flex:none}.lv h3{font-size:22px;font-weight:700}.lv p{color:var(--mu);font-size:13px;margin-top:3px}
@@ -162,6 +162,33 @@ body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:26px;padding:20px}
 .card h2{font-size:13px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
 .right{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#homeCard{border-color:color-mix(in srgb,var(--hipoteca) 30%,var(--bd));background:linear-gradient(170deg,color-mix(in srgb,var(--hipoteca) 11%,var(--s1)),var(--s1) 62%)}
+#homeCard h2{margin-bottom:12px}
+.hbig{display:block;font-size:clamp(28px,8.6vw,38px);font-weight:700;letter-spacing:-.8px;line-height:1.08;text-wrap:balance}
+.hsub{display:block;color:var(--mu);font-size:14px;margin-top:6px}
+.hprog{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 8px;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.hprog b{color:var(--tx);font-size:18px;font-weight:700}
+.hgbar{height:10px;border-radius:999px;background:var(--s2);overflow:hidden}.hgbar div{height:100%;border-radius:999px;background:var(--hipoteca);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.htr{margin:18px 0 2px;min-height:132px}.htr svg{width:100%;height:auto;display:block;overflow:visible}
+.htr text{fill:var(--mu);font-size:11px;font-family:inherit;font-variant-numeric:tabular-nums}.htr .tg{fill:var(--tx);font-weight:600}
+.hmes{font-size:14px;margin-top:14px;color:var(--mu);line-height:1.5}.hmes b{color:var(--tx);font-variant-numeric:tabular-nums}
+.hmes+.hmes{margin-top:6px}
+.obdots{display:flex;gap:6px;margin:0 0 14px}.obdots i{width:22px;height:4px;border-radius:2px;background:var(--s2)}.obdots i.on{background:var(--hipoteca)}
+.obq{display:block;font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+.obin{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:16px;padding:2px 16px;border:1px solid transparent}
+.obin:focus-within{border-color:var(--hipoteca)}
+.obin input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--tx);font:700 28px Inter,system-ui,sans-serif;padding:10px 0;font-variant-numeric:tabular-nums}
+.obin input::placeholder{color:color-mix(in srgb,var(--mu) 70%,transparent)}
+.obin span{color:var(--mu);font-size:20px;font-weight:600}
+.obin input::-webkit-inner-spin-button,.obin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.obin input{-moz-appearance:textfield;appearance:textfield}
+.obh{color:var(--mu);font-size:13px;margin-top:10px;line-height:1.5}.obh b{color:var(--tx)}
+#homeCard .fld{margin-top:10px}
+.obnav{display:flex;gap:10px;align-items:center;margin-top:18px}
+.obnav .pillbtn{min-height:48px;padding:0 20px;font-size:15px}.obnav .prim{flex:1}
+.oberr{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
+.oblink{display:inline-block;color:var(--mu);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px;margin-top:4px}
+.oblink:hover{color:var(--tx)}
+body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
 </style>
 <div class="wrap">
   <div class="top">
@@ -231,7 +258,7 @@ body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
       </style>
       <div class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" data-t="0">Resumen</button><button role="tab" data-t="1">Movimientos</button><button role="tab" data-t="2">Ingresos</button><button role="tab" data-t="3">Compensar</button><button role="tab" data-t="4">Historial</button><button role="tab" data-t="5">Proyección</button><button role="tab" data-t="6">Objetivos</button><button role="tab" data-t="7">Editar</button><button role="tab" data-t="8">Logros</button></div>
       <div class="track" id="track">
-        <div class="slide" role="tabpanel"><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
+        <div class="slide" role="tabpanel"><section class="card" id="homeCard" aria-live="polite"></section><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
         <style>
           .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
           @media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
@@ -269,7 +296,7 @@ body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
           <div id="clBody"></div>
           <p class="sub" style="margin-top:10px">Hay un aviso programado cada día 28 para recordarte cerrar el mes.</p>
         </section>
-        <section class="card">
+        <section class="card" id="rowsCard">
         <style>
           .rows{display:grid;gap:12px}
           .row{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:12px;align-items:center}
@@ -572,7 +599,7 @@ function applyCats(){const o=(CFG&&CFG.cats)||{};
 const ABBR=['Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
 const FORECAST_FROM=6; // Ene–Jun: sin gastos reales registrados (previsión)
 // Datos por mes (reb_hip / reb_cry se suman al real de hipoteca / inversiones, como en el Excel)
-let OV={};let MOV=[],GOALS=[],CFG={calc:{},rm:12,alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{}};let M=[],ALL=[];applyCats();
+let OV={};let MOV=[],GOALS=[],CFG={calc:{},rm:12,alert:80,grow:0,infl:0,today:false,ret:0,goal:0,bx:0,bi:100,raise:0,xr:0,xy:1,ref:0,priv:false,cats:{},raises:[],house:{g:-1,to:'emergencia'},ach:{},achInit:false,lv:0,theme:'dark',pin:'',lastBackup:'',firstSeen:'',bkSnooze:'',closed:{},notes:{},emM:3,lastCat:'',base:{},inc:0,incFrom:0,want:-1,setup:''};let M=[],ALL=[];applyCats();
 const NY=24,NM=NY*12;
 const FULL=['Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio'];
 const calY=g=>2026+Math.floor((g+6)/12);
@@ -580,10 +607,11 @@ const gOfDate=s=>{const p=String(s).split('-').map(Number);return p.length>=2&&p
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const gNow=()=>Math.max(0,Math.min(NM-1,gOfDate(todayStr())));
 const nmG=g=>ABBR[g%12]+' ’'+String(calY(g)).slice(-2);
-const baseOf=g=>{const r=g<12?RAW[g]:RAW[6];if(g<FORECAST_FROM||(r.fijo||r.variable))return r;
- for(let j=FORECAST_FROM-1;j>=0;j--){const o=OV[j]||{},q=RAW[j],f=o.fijo??q.fijo;if(f>0)return {...r,fijo:f,variable:0,pct:{...r.pct,...q.pct,...(o.pct||{})}}}return r};
+const baseOf=g=>{const r=g<12?RAW[g]:RAW[6];if(r.fijo||r.variable)return r;
+ if(g>=FORECAST_FROM)for(let j=FORECAST_FROM-1;j>=0;j--){const o=OV[j]||{},q=RAW[j],f=o.fijo??q.fijo;if(f>0)return {...r,fijo:f,variable:0,pct:{...r.pct,...q.pct,...(o.pct||{})}}}
+ if(CFG.inc>0&&g>=(CFG.incFrom||0))return {...r,fijo:CFG.inc,variable:0};return r};
 const eff=g=>{const r=baseOf(g),o=OV[g]||{};const dp={},dr={};CATALL.forEach(c=>{if(c.custom){dp[c.k]=(c.pct||0)/100;dr[c.k]=0}});
- return {fijo:o.fijo??r.fijo,variable:o.variable??r.variable,pct:{...dp,...r.pct,...(o.pct||{})},real:{...dr,...r.real,...(o.real||{})},rh:o.rh??r.reb_hip,rc:o.rc??r.reb_cry,fc:o.fc??(g>=FORECAST_FROM)}};
+ return {fijo:o.fijo??r.fijo,variable:o.variable??r.variable,pct:{...dp,...r.pct,...(o.pct||{})},real:{...dr,...r.real,...(o.real||{})},rh:o.rh??r.reb_hip,rc:o.rc??r.reb_cry,fc:o.fc??(g>=FORECAST_FROM||(CFG.inc>0&&g>=(CFG.incFrom||0)&&!RAW[g<12?g:6].fijo))}};
 function buildM(){ALL=[];const MS={};MOV.forEach(x=>{const g=gOfDate(x.d);if(g<0||g>=NM)return;const o=MS[g]=MS[g]||{};o[x.k]=(o[x.k]||0)+x.a});
  for(let g=0;g<NM;g++){const e=eff(g),ing=e.fijo+e.variable,meta={},mv=MS[g]||{},hasMv=Object.keys(mv).length>0,rr={...e.real};
  CATS.forEach(c=>{meta[c.k]=(e.pct[c.k]||0)*ing;rr[c.k]=(rr[c.k]||0)+(mv[c.k]||0)});
@@ -651,7 +679,7 @@ function legend(a){const L=$('legend');L.innerHTML='';
 function kpis(a){const ahorro=a.real.hipoteca+a.real.emergencia+a.real.crypto,metaAh=a.meta.hipoteca+a.meta.emergencia+a.meta.crypto;
  const tasa=a.ing?ahorro/a.ing*100:0,cum=a.tm?a.tr/a.tm*100:0,dif=a.real.hipoteca-a.meta.hipoteca;
  $('kTitle').textContent='Resumen · '+label()+(st.scope==='mes'&&isClosed(st.year*12+st.idx)?' · cerrado':'');lockUI();noteUI();
- const k=[['Ingresos',eur(a.ing,0),a.fc?'incluye meses estimados':'del periodo','',0],
+ const k=[['Ingresos',eur(a.ing,0),a.fc?(st.scope==='mes'?'estimado':'incluye meses estimados'):'del periodo','',0],
   ['Ahorrado e invertido',eur(ahorro,0),'previsto '+eur(metaAh,0),ahorro>=metaAh-.005?'pos':'',1],
   ['Parte que ahorras',nf(tasa,1)+' %','de lo que ingresas','',2],
   ['Para la entrada',eur(a.real.hipoteca,0),'previsto '+eur(a.meta.hipoteca,0),dif>=-.005?'pos':'neg',3]];
@@ -752,7 +780,7 @@ const pack=()=>({ov:JSON.stringify(OV),mov:JSON.stringify(MOV),goals:JSON.string
 const isCat=k=>CATALL.some(c=>c.k===k);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function unpackCfg(c){if(!c||typeof c!=='object')return;
- ['alert','infl','ret','goal','bx','bi','raise','xr','xy','ref'].forEach(k=>{if(isFinite(c[k]))CFG[k]=+c[k]});if(typeof c.today==='boolean')CFG.today=c.today;if(typeof c.priv==='boolean')CFG.priv=c.priv;
+ ['alert','infl','ret','goal','bx','bi','raise','xr','xy','ref','inc','incFrom','want'].forEach(k=>{if(isFinite(c[k]))CFG[k]=+c[k]});if(['','done','skip'].includes(c.setup))CFG.setup=c.setup;if(typeof c.today==='boolean')CFG.today=c.today;if(typeof c.priv==='boolean')CFG.priv=c.priv;
  if(c.cats&&typeof c.cats==='object'&&!Array.isArray(c.cats)){const o={};Object.keys(c.cats).slice(0,40).forEach(k=>{if(!/^[a-z][a-z0-9]{1,12}$/.test(k))return;const s=c.cats[k];if(!s||typeof s!=='object')return;const r={};if(s.n&&cleanName(s.n))r.n=cleanName(s.n);if(/^#[0-9a-f]{6}$/i.test(s.c))r.c=s.c;if(s.off)r.off=true;
   if(s.custom){r.custom=true;r.t=s.t==='save'?'save':'spend';r.pct=Math.max(0,+s.pct||0);if(!r.n)r.n='Partida'}else if(!BASE.some(b=>b.k===k))return;o[k]=r});CFG.cats=o}
  if(Array.isArray(c.raises))CFG.raises=c.raises.filter(x=>x&&isFinite(x.g)&&isFinite(x.a)&&+x.a!==0).slice(0,60).map(x=>({id:String(x.id||rid()).slice(0,20),g:Math.max(0,Math.min(NM-1,Math.round(+x.g))),a:+x.a}));
@@ -822,18 +850,18 @@ addEventListener('resize',()=>{track.scrollTo({left:st.tab*track.clientWidth,beh
 const houseOf=o=>{const x=CFG.house;return x&&x.g>=0&&!(o&&o.nohouse)?x:null};
 function incOf(m){if(!(m.fc&&!OV[m.g]))return m.ing;let x=m.ing;{const rm=CFG.rm||12;x+=(CFG.raise||0)*(m.g>=rm?Math.floor((m.g-rm)/12)+1:0);if(m.g>=12){const y=Math.floor(m.g/12);x+=((CFG.xr||0)&&y>=(CFG.xy||1)?CFG.xr:0)}}
  (CFG.raises||[]).forEach(r=>{if(m.g>=r.g)x+=r.a});return x}
-function contrib(m,k,o){o=o||{};let v=m.fc?m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0):m.real[k];
+function contrib(m,k,o){o=o||{};if(o.fixG===m.g&&!m.fc)return m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0);let v=m.fc?m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0):m.real[k];
  if(m.fc&&!OV[m.g]&&m.ing>0)v*=incOf(m)/m.ing;
  if(m.fc){if(k==='hipoteca')v+=(o.extra||0);if(k==='crypto'&&o.inv!=null)v*=o.inv/100}
  return v}
-function series(o){const mr=Math.pow(1+(CFG.ret||0)/100,1/12)-1,inf=(CFG.infl||0)/100,goal=CFG.goal||0;const bs=CFG.base||{};let H=bs.hipoteca||0,E=bs.emergencia||0,Ic=bs.crypto||0,Iv=bs.crypto||0,Ot=CATS.reduce((a,c)=>a+(c.custom&&c.t==='save'?(bs[c.k]||0):0),0),yh=0,yi=0,ys=0,hit=null;const Y=[],hs=houseOf(o);
+function series(o){const mr=Math.pow(1+(CFG.ret||0)/100,1/12)-1,inf=(CFG.infl||0)/100,goal=CFG.goal||0;const bs=CFG.base||{};let H=bs.hipoteca||0,E=bs.emergencia||0,Ic=bs.crypto||0,Iv=bs.crypto||0,Ot=CATS.reduce((a,c)=>a+(c.custom&&c.t==='save'?(bs[c.k]||0):0),0),yh=0,yi=0,ys=0,hit=null;const Y=[],Hm=[],hs=houseOf(o);
  ALL.forEach(m=>{const pf=CFG.today?Math.pow(1+inf,(m.g+1)/12):1;let ch=contrib(m,'hipoteca',o),cc=contrib(m,'crypto',o),cE=contrib(m,'emergencia',o),ot=0;
   CATS.forEach(c=>{if(c.custom&&c.t==='save')ot+=contrib(m,c.k,o)});
   if(hs&&m.g>hs.g){if(hs.to==='emergencia')cE+=ch;else if(hs.to==='crypto')cc+=ch;else ot+=ch;ch=0}
   H+=ch;yh+=ch;E+=cE;Ot+=ot;yi+=incOf(m);ys+=ch+cE+cc+ot;Ic+=cc;Iv=Iv*(1+mr)+cc;
-  if(goal&&hit===null&&H/pf>=goal)hit=m.g;
+  if(goal&&hit===null&&H/pf>=goal)hit=m.g;Hm.push(H/pf);
   if(m.i===11){Y.push({y:Math.round((m.g-11)/12),H:H/pf,E:E/pf,Ic:Ic/pf,Iv:Iv/pf,Ot:Ot/pf,yh:yh/pf,inc:yi/pf,sv:ys/pf});yh=0;yi=0;ys=0}});
- return {Y,hit,f:Y[Y.length-1]}}
+ return {Y,hit,f:Y[Y.length-1],Hm}}
 const dstr=g=>FULL[g%12]+' '+calY(g);
 const spanTxt=n=>{n=Math.abs(n);const y=Math.floor(n/12),m=n%12;return (y?y+(y===1?' año':' años'):'')+(y&&m?' y ':'')+(m?m+(m===1?' mes':' meses'):(y?'':'0 meses'))};
 function proj(){const goal=CFG.goal||0,r=(CFG.ret||0)/100;
@@ -860,7 +888,7 @@ function proj(){const goal=CFG.goal||0,r=(CFG.ret||0)/100;
  el.querySelectorAll('rect[data-i]').forEach(rc=>{const i=+rc.dataset.i,p=Y[i],q=B?B.Y[i]:null;rc.onmousemove=e=>showTip(e,'<b>Jul '+(2026+i)+' – Jun '+(2027+i)+'</b>Entrada: '+eur(p.H,0)+(q?' (¿y si?: '+eur(q.H,0)+')':'')+'<br>Inversiones: '+eur(p.Iv,0)+(q?' (¿y si?: '+eur(q.Iv,0)+')':'')+'<br>Emergencia: '+eur(p.E,0)+(hasO?'<br>Otras: '+eur(p.Ot,0):''));rc.onmouseleave=hideTip;rc.onclick=()=>{hideTip();setYear(i)}});
  $('pTbl').innerHTML='<thead><tr><th>Año del plan</th><th>Ingresos año</th><th>Ahorro año</th><th>Entrada acum.</th><th>Inversiones</th><th>Emergencia</th>'+(hasO?'<th>Otras</th>':'')+'</tr></thead><tbody>'+Y.map((p,i)=>'<tr data-i="'+i+'" class="'+(i===st.year?'sel':'')+'"><td>'+(2026+i)+'/'+String(2027+i).slice(-2)+'</td><td>'+eur(p.inc,0)+'</td><td>'+eur(p.sv,0)+'</td><td>'+eur(p.H,0)+'</td><td>'+eur(p.Iv,0)+'</td><td>'+eur(p.E,0)+'</td>'+(hasO?'<td>'+eur(p.Ot,0)+'</td>':'')+'</tr>').join('')+'</tbody>';
  [...$('pTbl').querySelectorAll('tbody tr')].forEach(tr=>tr.onclick=()=>setYear(+tr.dataset.i));
- goalsOut();closedUI();cmpUI();emUI();balUI()}
+ goalsOut();closedUI();cmpUI();emUI();balUI();heroUI()}
 function setYear(y){st.year=Math.max(0,Math.min(NY-1,y));st.focus=null;refreshAll();buildEdit()}
 
 
@@ -967,14 +995,14 @@ function render(){
  [...$('hmode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===st.hmode));
  buildRail();syncRail();legend(a);
  setRing(CATS.map(c=>st.mode==='real'?a.real[c.k]:a.meta[c.k]));
- $('note').textContent=a.fc?(months().every(m=>m.fc)?'Previsión: aún no hay gastos reales registrados en este periodo.':'Incluye meses de previsión (Ene–Jun).'):'';
+ $('note').textContent=a.fc?(months().every(m=>m.fc)?'Mes estimado: aún no has apuntado nada en este periodo.':'Incluye meses estimados.'):'';
  hover(st.focus);kpis(a);rows(a);exc(a);chart1();chart2();table();alertsUI();cierre();movUI()}
 $('scope').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;if(s===st.scope)return;
  const cm=st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;st.scope=s;st.idx=s==='mes'?cm:s==='trim'?Math.floor(cm/3):0;st.focus=null;render()};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;render()};
 $('hmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.hmode=b.dataset.h;table();[...$('hmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===st.hmode))};
 $('histBtn').onclick=()=>{goTab(TI.hist);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})};
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{chart1();chart2()},120)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{chart1();chart2();heroChart()},120)});
 const mopts=M.map(m=>'<option value="'+m.i+'">'+m.name+'</option>').join('');
 $('cMes').innerHTML=mopts;$('eMes').innerHTML=mopts;$('cMes').value=5;$('eMes').value=5;
 $('cSrc').innerHTML=Object.keys(SRCN).map(k=>'<option value="'+k+'">'+SRCN[k][0].toUpperCase()+SRCN[k].slice(1)+'</option>').join('')+'<option value="none">Ninguno (no reponer)</option>';
@@ -1058,7 +1086,7 @@ $('nAdd').onclick=()=>{const n=cleanName($('nName').value),msg=$('catSum');if(!n
  let k;do{k='x'+Math.random().toString(36).slice(2,6).replace(/[^a-z0-9]/g,'a')}while(catOf(k));
  ensCat(k);CFG.cats[k]={custom:true,n,c:$('nCol').value,t:$('nType').value,pct:Math.max(0,parseFloat($('nPct').value)||0)};
  $('nName').value='';$('nPct').value='';$('nCol').value=PAL[CATALL.length%PAL.length];catsChanged(true);achSoon()};
-function afterLoad(){applyCats();applyTheme();pinUI();lockCheck();fillCatSelects();cur=CATS.map(()=>0);initRing();syncInputs();refreshAll();buildEdit();buildGoals();buildCatsUI()}
+function afterLoad(){OB=null;hEdit=false;applyCats();applyTheme();pinUI();lockCheck();fillCatSelects();cur=CATS.map(()=>0);initRing();syncInputs();refreshAll();buildEdit();buildGoals();buildCatsUI()}
 
 /* ---------- logros y puntos ---------- */
 const LV=v=>Math.floor(Math.sqrt(Math.max(0,v)/60))+1;
@@ -1315,6 +1343,89 @@ $('balSave').onclick=()=>{CFG.base=CFG.base||{};let n=0;$('balFields').querySele
  refreshAll();saveAll();balFormUI(1);toast({c:'#98e57e',i:'✓',s:'Saldos guardados',t:n?n+(n===1?' partida actualizada':' partidas actualizadas'):'Sin cambios'})};
 function balUI(){const L=CATS.filter(isPot);let tot=0;L.forEach(c=>{tot+=balOf(c.k)});
  balFormUI();$('balTot').innerHTML='<span class="sub">Total ahorrado</span><div style="font:700 28px Inter,system-ui;font-variant-numeric:tabular-nums">'+eur(tot,2)+'</div>'}
+
+/* ---------- entrada de la casa (tarjeta principal) y puesta en marcha ---------- */
+const hasInc=()=>ALL.some(m=>m.ing>0);
+const isFresh=()=>!CFG.setup&&!hasData()&&!(CFG.goal>0)&&!Object.keys(CFG.base||{}).length&&!hasInc();
+let OB=null,hEdit=false,hLast=null;
+const wantOpts=v=>{const now=gNow();let s='<option value="-1">Sin fecha</option>';for(let g=now+1;g<NM;g++)s+='<option value="'+g+'"'+(g===v?' selected':'')+'>'+dstr(g)+'</option>';return s};
+const numIn=(v,ph)=>'<div class="obin"><input id="obIn" type="number" inputmode="decimal" min="0" step="any" placeholder="'+ph+'" value="'+(v===''||v==null?'':esc(v))+'" aria-describedby="obHint"><span>€</span></div>';
+function heroUI(){const H=$('homeCard');if(!H)return;document.body.classList.toggle('noinc',!hasInc());
+ if(OB||isFresh()){if(!OB)OB={s:0,inc:'',goal:'',want:-1,saved:''};obUI();return}
+ if(!(CFG.goal>0)||hEdit){goalUI();return}
+ const now=gNow(),goal=CFG.goal,A=series({nohouse:1}),hit=A.hit,have=Math.max(0,balOf('hipoteca')),p=Math.max(0,Math.min(100,have/goal*100));
+ let big,sub;
+ if(hit!==null&&hit<=now){big='Ya tienes la entrada';sub='Llegaste a '+eur(goal,0)+' en '+dstr(hit)+'.'}
+ else if(hit!==null){big='Llegas en '+dstr(hit).toLowerCase();sub='Dentro de '+spanTxt(hit-now)+', al ritmo de tu plan.'}
+ else{big='Aún no llegas antes de 2050';sub='Al ritmo actual tendrías '+eur(A.Hm[NM-1],0)+' en junio de 2050.'}
+ let s='<h2>Entrada de la casa</h2><b class="hbig">'+big+'</b><span class="hsub">'+sub+'</span>'+
+  '<div class="hprog"><span><b>'+eur(have,0)+'</b> de '+eur(goal,0)+'</span><span>'+nf(p,0)+' %</span></div><div class="hgbar" role="progressbar" aria-label="Ahorrado para la entrada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p)+'"><div style="width:'+p+'%"></div></div>'+
+  '<div class="htr" id="hTr"></div>';
+ const m=ALL[now];
+ if(m.fc)s+='<p class="hmes">Este mes aún no has apuntado nada para la entrada. Hazlo con el botón <b>+</b>.</p>';
+ else if(m.meta.hipoteca>0.5){const r=m.real.hipoteca,mt=m.meta.hipoteca;
+  if(r>=mt-.5)s+='<p class="hmes">Este mes: <b>'+eur(r,0)+'</b> de '+eur(mt,0)+' previstos. Vas al día.</p>';
+  else{const B=series({nohouse:1,fixG:now}),d=(hit===null?NM:hit)-(B.hit===null?NM:B.hit);
+   s+='<p class="hmes">Este mes llevas <b>'+eur(r,0)+'</b> de '+eur(mt,0)+' previstos'+(d>0&&B.hit!==null?'. Si se queda así, la fecha se retrasa <b>'+spanTxt(d)+'</b>.':'.')+'</p>'}}
+ const w=CFG.want;
+ if(w>now&&!(hit!==null&&hit<=now)){if(hit!==null&&hit<=w)s+='<p class="hmes">Vas por delante de tu fecha deseada ('+dstr(w).toLowerCase()+').</p>';
+  else{const n=ALL.slice(now+1,w+1).filter(x=>x.fc).length,need=n?(goal-A.Hm[w])/n:0;if(need>0.5)s+='<p class="hmes">Para llegar en '+dstr(w).toLowerCase()+' tendrías que apartar <b>'+eur(need,0)+' más al mes</b>.</p>'}}
+ s+='<div class="eb"><button class="pillbtn" id="hChg">Cambiar objetivo</button>'+(hit===null||(w>now&&hit>w)?'<button class="pillbtn" id="hTry">Probar «¿Y si ahorro más?»</button>':'')+'</div>';
+ H.innerHTML=s;
+ $('hChg').onclick=()=>{hEdit=true;heroUI();$('obIn')&&$('obIn').focus({preventScroll:true})};
+ if($('hTry'))$('hTry').onclick=()=>{goTab(TI.proj);setTimeout(()=>{$('pBx').scrollIntoView({block:'center'});$('pBx').focus({preventScroll:true})},350)};
+ hLast={A,now,goal,hit};heroChart()}
+function heroChart(){const el=$('hTr');if(!el||!hLast)return;const {A,now,goal,hit}=hLast,Hm=A.Hm;
+ const w0=Math.max(0,now-6),w1=Math.min(NM-1,w0+36),W=el.clientWidth||340,Ht=132,l=4,r=4,t=16,b=22,pw=W-l-r,ph=Ht-t-b;
+ const vals=Hm.slice(w0,w1+1),mx=Math.max(goal,...vals,1)*1.06,x=g=>l+(g-w0)/(w1-w0)*pw,y=v=>t+ph-Math.max(0,v)/mx*ph;
+ const pth=(a,z)=>{let d='';for(let g=a;g<=z;g++)d+=(g===a?'M':'L')+x(g).toFixed(1)+' '+y(Hm[g]).toFixed(1);return d};
+ let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Ahorro para la entrada: '+eur(Hm[now],0)+' hoy, objetivo '+eur(goal,0)+(hit!==null?', estimado en '+dstr(hit):'')+'">';
+ s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="var(--mu)" stroke-opacity=".7" stroke-dasharray="3 5"/><text x="'+(W-r)+'" y="'+(y(goal)-6)+'" text-anchor="end">Objetivo '+eur(goal,0)+'</text>';
+ s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+(t+ph)+'" y2="'+(t+ph)+'" stroke="var(--mu)" stroke-opacity=".25"/>';
+ if(now>w0)s+='<path d="'+pth(w0,now)+'L'+x(now).toFixed(1)+' '+(t+ph)+'L'+x(w0).toFixed(1)+' '+(t+ph)+'Z" fill="var(--hipoteca)" opacity=".14"/><path d="'+pth(w0,now)+'" fill="none" stroke="var(--hipoteca)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(w1>now)s+='<path d="'+pth(now,w1)+'" fill="none" stroke="var(--hipoteca)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>';
+ s+='<circle cx="'+x(now)+'" cy="'+y(Hm[now])+'" r="5" fill="var(--hipoteca)" stroke="var(--s1)" stroke-width="2"/>';
+ if(hit!==null&&hit>now&&hit<=w1){const hx=x(hit),hy=y(Hm[hit]);s+='<circle cx="'+hx+'" cy="'+hy+'" r="5.5" fill="var(--s1)" stroke="var(--hipoteca)" stroke-width="2.5"/><text class="tg" x="'+Math.min(hx,W-r-2)+'" y="'+(hy+20)+'" text-anchor="'+(hx>W-60?'end':'middle')+'">'+nmG(hit)+'</text>'}
+ const lab=(g,txt,anc)=>'<text x="'+x(g)+'" y="'+(Ht-4)+'" text-anchor="'+anc+'"'+(g===now?' class="tg"':'')+'>'+txt+'</text>';
+ const gap=x(now)-x(w0)>64;s+=(gap?lab(w0,nmG(w0),'start'):'')+lab(now,'Hoy',x(now)-x(w0)>16?'middle':'start')+lab(w1,nmG(w1)+(hit!==null&&hit>w1?' → '+nmG(hit):''),'end');
+ el.innerHTML=s+'</svg>'}
+function goalUI(){const H=$('homeCard'),have=Math.max(0,balOf('hipoteca')),edit=hEdit&&CFG.goal>0;
+ H.innerHTML='<h2>Entrada de la casa</h2><label class="obq" for="obIn">¿Cuánto necesitas para la entrada?</label>'+numIn(CFG.goal>0?CFG.goal:'','30.000')+
+  '<label class="fld"><span>¿Para cuándo te gustaría? (opcional)</span><select id="obWant">'+wantOpts(CFG.want)+'</select></label>'+
+  '<p class="obh" id="obHint">'+(have>0?'Llevas <b>'+eur(have,0)+'</b> ahorrados para la casa. ':'')+'Con tu plan te diremos en qué mes llegas.</p><p class="oberr" id="obErr" role="alert"></p>'+
+  '<div class="obnav">'+(edit?'<button class="pillbtn" id="obCancel">Cancelar</button>':'')+'<button class="pillbtn prim" id="obGo">'+(edit?'Guardar':'Calcular mi fecha')+'</button></div>'+
+  (!hasInc()?'<button class="oblink" id="obStart">Prefiero empezar paso a paso</button>':'');
+ const go=()=>{const v=parseFloat($('obIn').value);if(!(v>0)){$('obErr').textContent='Escribe un importe mayor que 0.';return}
+  CFG.goal=Math.round(v*100)/100;CFG.want=+$('obWant').value;hEdit=false;syncInputs();proj();saveAll();achSoon()};
+ $('obGo').onclick=go;$('obIn').onkeydown=e=>{if(e.key==='Enter')go()};
+ if($('obCancel'))$('obCancel').onclick=()=>{hEdit=false;heroUI()};
+ if($('obStart'))$('obStart').onclick=()=>{OB={s:0,inc:'',goal:CFG.goal||'',want:CFG.want,saved:''};heroUI();$('obIn').focus()}}
+const OBS=[{q:'¿Cuánto cobras al mes?',ph:'1.800',f:'inc'},{q:'¿Cuánto necesitas para la entrada?',ph:'30.000',f:'goal'},{q:'¿Cuánto tienes ya ahorrado para la casa?',ph:'0',f:'saved'}];
+function obHint(){const S=OBS[OB.s],h=$('obHint');if(!h)return;
+ if(S.f==='inc'){const v=parseFloat(OB.inc),pc=eff(gNow()).pct.hipoteca||0;h.innerHTML=v>0&&pc>0?'Con tu reparto actual apartarías <b>'+eur(v*pc,0)+' al mes</b> para la entrada ('+nf(pc*100,0)+' %). Lo puedes cambiar en Editar datos.':'Tu sueldo neto fijo. Con él calculamos cuánto apartar cada mes para la entrada.'}
+ else if(S.f==='goal')h.textContent='El total que quieres tener ahorrado para comprar. Puedes cambiarlo cuando quieras.';
+ else h.textContent='Si aún no tienes nada apartado, déjalo en blanco.'}
+function obUI(){const S=OBS[OB.s],H=$('homeCard'),last=OB.s===OBS.length-1;
+ H.innerHTML='<h2>Entrada de la casa</h2><div class="obdots" aria-label="Paso '+(OB.s+1)+' de 3">'+OBS.map((_,i)=>'<i'+(i<=OB.s?' class="on"':'')+'></i>').join('')+'</div>'+
+  '<label class="obq" for="obIn">'+S.q+'</label>'+numIn(OB[S.f],S.ph)+
+  (S.f==='goal'?'<label class="fld"><span>¿Para cuándo te gustaría? (opcional)</span><select id="obWant">'+wantOpts(OB.want)+'</select></label>':'')+
+  '<p class="obh" id="obHint"></p><p class="oberr" id="obErr" role="alert"></p>'+
+  '<div class="obnav">'+(OB.s?'<button class="pillbtn" id="obBack">Atrás</button>':'')+'<button class="pillbtn prim" id="obNext">'+(last?'Ver mi fecha':'Siguiente')+'</button></div>'+
+  '<button class="oblink" id="obSkip">Ahora no, lo haré luego</button>';
+ obHint();
+ $('obIn').oninput=()=>{OB[S.f]=$('obIn').value;obHint()};
+ if($('obWant'))$('obWant').onchange=()=>{OB.want=+$('obWant').value};
+ const next=()=>{const v=parseFloat(OB[S.f]);
+  if(S.f!=='saved'&&!(v>0)){$('obErr').textContent=S.f==='inc'?'Escribe lo que cobras al mes (mayor que 0).':'Escribe un importe mayor que 0.';return}
+  if(S.f==='saved'&&OB.saved!==''&&!(v>=0)){$('obErr').textContent='Escribe un importe válido o déjalo en blanco.';return}
+  if(!last){OB.s++;obUI();$('obIn').focus();return}obFinish()};
+ $('obNext').onclick=next;$('obIn').onkeydown=e=>{if(e.key==='Enter')next()};
+ if($('obBack'))$('obBack').onclick=()=>{OB.s--;obUI();$('obIn').focus()};
+ $('obSkip').onclick=()=>{OB=null;CFG.setup='skip';saveAll();heroUI()}}
+function obFinish(){const r2=v=>Math.round(v*100)/100,inc=parseFloat(OB.inc),goal=parseFloat(OB.goal),sv=parseFloat(OB.saved);
+ CFG.inc=r2(inc);CFG.incFrom=gNow();CFG.goal=r2(goal);CFG.want=OB.want;CFG.setup='done';OB=null;hEdit=false;buildM();
+ if(sv>0){CFG.base=CFG.base||{};const b0=r2((CFG.base.hipoteca||0)+sv-balOf('hipoteca'));if(b0)CFG.base.hipoteca=b0;else delete CFG.base.hipoteca}
+ syncInputs();refreshAll();buildEdit();saveAll();achSoon()}
 const SNK='plan-snaps';
 function snapList(){try{const o=JSON.parse(localStorage.getItem(SNK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function snapMake(){if(!hasData())return;const o=snapList(),t=todayStr();if(o[t])return;o[t]=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG});Object.keys(o).sort().slice(0,-7).forEach(k=>delete o[k]);try{localStorage.setItem(SNK,JSON.stringify(o))}catch(e){try{const k=Object.keys(o).sort();delete o[k[0]];localStorage.setItem(SNK,JSON.stringify(o))}catch(e2){}}}
