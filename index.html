@@ -122,7 +122,7 @@ html.light .pt th{background:var(--s1)}
 .pr input[type=text],.pr input[type=number],.pr select{background:var(--s2);border:1px solid transparent;border-radius:12px;padding:8px 10px;color:var(--tx);font:600 14px Inter,system-ui,sans-serif;outline:none;min-width:0}
 .pr input[type=text]{flex:1 1 140px}.pr input[type=number]{width:88px}.pr select option{background:#222225}
 .pr input:focus,.pr select:focus{border-color:var(--crypto)}.ptag{color:var(--mu);font-size:12px}
-#ptsBtn b{color:var(--crypto);font-weight:700}#ptsBtn small{color:var(--mu);margin-left:4px}
+#ptsBtn b{color:var(--crypto);font-weight:700}#ptsBtn small{color:var(--mu);margin-left:6px}#ptsBtn .pt{margin-left:4px}
 #toasts{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:50}
 .toast{position:relative;display:flex;align-items:center;gap:12px;background:#1d1d20;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:20px;padding:10px 18px 10px 10px;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:tin .5s cubic-bezier(.2,.8,.2,1) both,tout .5s ease 3.4s forwards;max-width:min(92vw,380px)}
 .toast .ti{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,#1d1d20);color:var(--c);font-size:18px;flex:none}
@@ -139,7 +139,7 @@ html.light .pt th{background:var(--s1)}
 body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.toast.undo{animation:tin .01s both,tout .3s ease 5s forwards}}
 @media(max-width:979px){#ringcard>:is(.mode,.ring,.legend,.note,.hist){display:none}#ringcard{padding-bottom:10px}
-#tabs{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -14px;padding:10px 14px 12px}}
+}
 @media(prefers-reduced-motion:reduce){.toast{animation:tin .01s both,tout .3s ease 3.4s forwards}.toast .ti::after,.toast .dp{display:none}}
 .lv{display:flex;gap:16px;align-items:center;margin-bottom:16px}.lv svg{width:92px;height:92px;flex:none}.lv h3{font-size:22px;font-weight:700}.lv p{color:var(--mu);font-size:13px;margin-top:3px}
 .ach{display:grid;gap:8px}
@@ -152,7 +152,7 @@ body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pillbtn{border:1px solid #3a3a40;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:500;color:var(--tx);background:var(--s1)}
 .pillbtn:hover{border-color:#5a5a62}
-.pillbtn span:not(:empty){display:inline-block;margin-left:8px;font-size:11px;padding:1px 7px;border-radius:999px;background:rgba(225,230,140,.16);color:var(--crypto)}
+#edBadge:not(:empty){display:inline-block;margin-left:8px;font-size:11px;padding:1px 7px;border-radius:999px;background:rgba(225,230,140,.16);color:var(--crypto)}
 .seg{display:inline-flex;background:var(--s1);border:1px solid var(--bd);border-radius:999px;padding:3px}
 .seg button{padding:6px 14px;border-radius:999px;color:var(--mu);font-size:13px;font-weight:500;transition:background .2s,color .2s}
 .seg button[aria-pressed=true]{background:#f3f3f4;color:#111}
@@ -188,12 +188,32 @@ body.bkc #toasts{bottom:calc(82px + env(safe-area-inset-bottom))}
 .oberr{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
 .oblink{display:inline-block;color:var(--mu);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px;margin-top:4px}
 .oblink:hover{color:var(--tx)}
+
+/* ---- cabecera compacta y barra inferior (móvil) ---- */
+.pk1{display:none}
+@media(max-width:979px){.pk1{display:flex;align-items:center;gap:4px}
+.pk1 button{width:44px;height:44px;border-radius:50%;color:var(--tx);font-size:20px;display:grid;place-items:center}.pk1 button:disabled{opacity:.3}
+.pk1 b{flex:1;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk1 select{background:var(--s2);border:1px solid var(--bd);border-radius:999px;color:var(--tx);font:600 16px Inter,system-ui,sans-serif;padding:8px 14px;min-height:40px;-webkit-appearance:none;appearance:none;outline:none}}
+.ib{display:inline-flex;align-items:center;gap:7px}.ib svg.i{width:18px;height:18px}
+#privBtn .sl{opacity:0;transition:opacity .2s}#privBtn[aria-pressed=true] .sl{opacity:1}
+#goEdit[aria-pressed=true],#ptsBtn[aria-pressed=true]{border-color:var(--hipoteca);color:var(--hipoteca)}
+@media(max-width:979px){body::after{height:150px}
+#fab{bottom:calc(80px + env(safe-area-inset-bottom))}
+#bkChip{bottom:calc(88px + env(safe-area-inset-bottom))}
+#toasts{bottom:calc(80px + env(safe-area-inset-bottom))}body.bkc #toasts{bottom:calc(140px + env(safe-area-inset-bottom))}
+.top{flex-wrap:nowrap;margin-bottom:12px}.top .sub,#scope,.ib .lb,#ptsBtn small{display:none}
+.tools{flex-wrap:nowrap;gap:8px}.tools .pillbtn{min-height:44px}
+.tools .ib{width:44px;padding:0!important;display:grid;place-items:center}
+#ringcard{padding:6px 8px}#ringcard>:is(.yr,.pick){display:none}
+body[data-tab="2"] #ringcard,body[data-tab="4"] #ringcard,body[data-tab="5"] #ringcard{display:none}
+.tools #edBadge{display:none!important}#ptsBtn .pt{display:none}#ptsBtn{white-space:nowrap;padding:0 14px}h1{white-space:nowrap}.ttl{min-width:0}}
 body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
 </style>
 <div class="wrap">
   <div class="top">
-    <div><h1 id="title">Tu plan</h1><div class="sub" id="subt">Ahorro para la entrada de la casa, gastos del mes y proyección</div></div>
-    <div class="tools"><button class="pillbtn" id="ptsBtn" aria-label="Puntos y logros">★ <b>0</b> pts</button><button class="pillbtn" id="privBtn" aria-pressed="false">Modo discreto</button><button class="pillbtn" id="goEdit">Editar datos<span id="edBadge"></span></button><div class="seg" role="group" aria-label="Periodo" id="scope">
+    <div class="ttl"><h1 id="title">Tu plan</h1><div class="sub" id="subt">Ahorro para la entrada de la casa, gastos del mes y proyección</div></div>
+    <div class="tools"><button class="pillbtn" id="ptsBtn" aria-label="Puntos y logros" aria-controls="pLogros" aria-pressed="false">★ <b>0</b> pts</button><button class="pillbtn ib" id="privBtn" aria-pressed="false" title="Ocultar los importes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg><span class="lb">Modo discreto</span></button><button class="pillbtn ib" id="goEdit" aria-controls="pAjustes" aria-pressed="false" title="Ajustes: editar datos, partidas, PIN y copias"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lb">Ajustes</span><span id="edBadge"></span></button><div class="seg" role="group" aria-label="Periodo" id="scope">
       <button data-s="mes" aria-pressed="true">Mes</button><button data-s="trim" aria-pressed="false">Trimestre</button><button data-s="anio" aria-pressed="false">Año</button>
     </div></div>
   </div>
@@ -233,6 +253,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         .hist:hover{color:var(--tx);border-color:var(--ocio)}
         .note{margin-top:12px;font-size:12px;color:var(--mu);text-align:center;min-height:17px}
       </style>
+      <div class="pk1"><button id="pPrev" aria-label="Periodo anterior">‹</button><b id="pLab" aria-live="polite"></b><button id="pNext" aria-label="Periodo siguiente">›</button><select id="scopeSel" aria-label="Ver por"><option value="mes">Mes</option><option value="trim">Trimestre</option><option value="anio">Año</option></select></div>
       <div class="yr"><button id="yPrev" aria-label="Año anterior">‹</button><select id="ySel" aria-label="Año del plan"></select><button id="yNext" aria-label="Año siguiente">›</button></div>
       <div class="pick"><div class="rail" id="rail" tabindex="0" aria-label="Selector de periodo"></div></div>
       <div class="mode"><div class="seg" id="mode" role="group" aria-label="Qué mostrar"><button data-m="real" aria-pressed="true">Hecho</button><button data-m="meta" aria-pressed="false">Previsto</button></div></div>
@@ -243,22 +264,34 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
     </section>
     <div class="pager">
       <style>
-        .tabs{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px}
-        .tabs::-webkit-scrollbar{display:none}
-        .tabs .nb{display:inline-block;margin-left:7px;min-width:18px;padding:0 5px;border-radius:999px;background:var(--suscripciones);color:#111;font-size:11px;font-weight:700;font-style:normal;text-align:center}
-        .tabs button{flex:none;padding:8px 16px;border-radius:999px;background:var(--s1);border:1px solid var(--bd);color:var(--mu);font-size:13px;font-weight:500;transition:background .2s,color .2s}
-        .tabs button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc,var(--mu));margin-right:7px;vertical-align:1px}
+        .tabs{position:relative;display:flex;gap:6px;padding:2px 2px 14px}
+        .tabs button{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--s1);border:1px solid var(--bd);color:var(--mu);font-size:13px;font-weight:500;transition:background .2s,color .2s}
+        .tabs .ico{position:relative;display:grid;place-items:center}
+        .tabs svg.i{width:18px;height:18px}
         .tabs button[aria-selected=true]{background:#f3f3f4;color:#111;border-color:transparent}
+        html.light .tabs button[aria-selected=true]{background:#17171a;color:#fff}
+        .tabs .nb{position:absolute;top:-7px;right:-10px;min-width:17px;height:17px;line-height:17px;padding:0 4px;border-radius:999px;background:var(--suscripciones);color:#111;font-size:10.5px;font-weight:700;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--s1)}
+        .tabs .nb[hidden]{display:none}
+        svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        @media(max-width:979px){
+          .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--s1);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+          html.light .tabs{box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+          .tabs button,html.light .tabs button[aria-selected=true]{flex-direction:column;gap:3px;min-height:56px;padding:5px 2px 4px;border:0;border-radius:14px;background:none;color:var(--mu);font-size:11.5px;font-weight:600;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
+          .tabs .ico{width:56px;height:30px;border-radius:999px;transition:background .25s ease}
+          .tabs svg.i{width:22px;height:22px}
+          .tabs button[aria-selected=true]{background:none;color:var(--tx)}
+          .tabs button[aria-selected=true] .ico{background:color-mix(in srgb,var(--hipoteca) 22%,transparent);color:var(--hipoteca)}
+          html.light .tabs button[aria-selected=true]{color:var(--tx)}html.light .tabs button[aria-selected=true] .ico{color:#1d6f9c;background:color-mix(in srgb,var(--hipoteca) 30%,transparent)}
+          .tabs .nb{top:0;right:8px}
+        }
         .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;transition:height .3s ease;overscroll-behavior-x:contain;margin:0 -2px}
         .track::-webkit-scrollbar{display:none}
         .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:2px}
-        .hint{display:flex;justify-content:center;gap:6px;margin-top:12px}
-        .hint i{width:6px;height:6px;border-radius:50%;background:#3a3a40;transition:all .25s}
-        .hint i.on{width:18px;border-radius:6px;background:var(--tc,#f3f3f4)}
+        .slide[data-x]:not(.on){display:none}
       </style>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" data-t="0">Resumen</button><button role="tab" data-t="1">Movimientos</button><button role="tab" data-t="2">Ingresos</button><button role="tab" data-t="3">Compensar</button><button role="tab" data-t="4">Historial</button><button role="tab" data-t="5">Proyección</button><button role="tab" data-t="6">Objetivos</button><button role="tab" data-t="7">Editar</button><button role="tab" data-t="8">Logros</button></div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" id="tInicio" aria-controls="pInicio"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><em class="nb" id="nbRes" hidden></em></span><span>Inicio</span></button><button role="tab" id="tMov" aria-controls="pMov"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h8"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg></span><span>Movimientos</span></button><button role="tab" id="tFut" aria-controls="pFut"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9.5 11.5l4 4 7-7.5"/><path d="M15 8h5.5v5.5"/></svg></span><span>Futuro</span></button><button role="tab" id="tHist" aria-controls="pHist"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 13A8 8 0 1 0 6.3 6.3"/><path d="M4 3.5V7.5h4"/><path d="M12 8v4.2l3 1.8"/></svg></span><span>Historial</span></button></nav>
       <div class="track" id="track">
-        <div class="slide" role="tabpanel"><section class="card" id="homeCard" aria-live="polite"></section><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
+        <div class="slide" role="tabpanel" id="pInicio" aria-labelledby="tInicio"><section class="card" id="homeCard" aria-live="polite"></section><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
         <style>
           .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
           @media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
@@ -317,7 +350,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         <div class="rows" id="rows"></div>
         <div class="lg"><span><u></u>Lo previsto</span><span>Ahorro: mejor si llegas · Gasto: mejor si no te pasas</span></div>
       </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="movCard">
+        <div class="slide" role="tabpanel" id="pMov" aria-labelledby="tMov"><section class="card" id="movCard">
           <style>
             .mx{background:none;color:var(--mu);width:44px;height:44px;margin:-8px;border-radius:50%;font-size:18px}.mx:hover{color:var(--bad);background:rgba(255,122,122,.12)}
             #mvTbl td:nth-child(3){text-align:left;white-space:normal;color:var(--mu);max-width:200px;overflow:hidden;text-overflow:ellipsis}
@@ -330,97 +363,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           <div class="tw" style="max-height:340px;overflow-y:auto"><table id="mvTbl"></table></div>
           <p class="sub" id="mvMsg" style="margin-top:10px"></p>
         </section></div>
-        <div class="slide" role="tabpanel"><section class="card">
-        <style>
-          .chart{position:relative}
-          .chart svg{width:100%;height:auto;display:block;overflow:visible}
-          .chart text{fill:var(--mu);font-size:11px;font-family:inherit}
-          .tip{position:absolute;pointer-events:none;background:#2c2c31;border:1px solid #3a3a40;border-radius:12px;padding:8px 10px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
-          .tip b{display:block;margin-bottom:2px}
-          .two{display:grid;gap:16px}
-          @media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
-          .chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap}
-          .chead h2{margin:0}
-          .keys{display:flex;gap:12px;font-size:12px;color:var(--mu)}
-          .keys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-        </style>
-        <div class="two" id="slIng">
-          <div>
-            <div class="chead"><h2>Ingresos y asignado por mes</h2><div class="keys"><span><i style="background:#3b3b42"></i>Ingresos</span><span><i style="background:var(--hipoteca)"></i>Asignado</span><span><i style="background:var(--experiencias)"></i>Estimado</span></div></div>
-            <div class="chart" id="ch1"></div>
-          </div>
-          <div>
-            <div class="chead"><h2>Ahorro para la entrada <span class="sub" style="text-transform:none;letter-spacing:0">acumulado desde jul 2026</span></h2><div class="keys"><span><i style="background:var(--hipoteca)"></i>Hecho</span><span><i style="background:var(--crypto)"></i>Previsto</span></div></div>
-            <div class="chart" id="ch2"></div>
-          </div>
-        </div>
-      </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="calc">
-        <style>
-          .cf{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}
-          @media(min-width:640px){.cf{grid-template-columns:repeat(4,1fr)}}
-          .fld{display:block;background:var(--s2);border-radius:16px;padding:10px 14px;min-width:0}
-          .fld span{display:block;color:var(--mu);font-size:12px;margin-bottom:2px}
-          .fld input[type=number],.fld input[type=text],.fld input[type=date],.fld input[type=password],.fld select{width:100%;background:none;border:0;color:var(--tx);font:600 18px Inter,system-ui,sans-serif;padding:2px 0;outline:none;-webkit-appearance:none;appearance:none;min-width:0}
-          .fld input::placeholder{color:#5d5d64;font-weight:500}
-          .fld select option{background:#222225}
-          .fld:focus-within{box-shadow:0 0 0 2px var(--kc,var(--crypto))}
-          #cKind button[aria-pressed=true]{background:var(--kc,#f3f3f4);color:#111}
-          #cKind button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bc);margin-right:7px;vertical-align:1px}
-          .res{background:var(--s2);border-radius:20px;padding:16px;margin-bottom:14px}
-          .res b.big{display:block;font-size:28px;font-weight:700;letter-spacing:-1px;line-height:1.15}
-          .res p{color:var(--mu);font-size:13px;margin-top:6px}
-          .res p b{color:var(--tx);font-weight:600}
-          .tl{display:flex;flex-wrap:wrap;gap:6px}
-          .tl div{flex:1 1 56px;min-width:56px;max-width:88px;border-radius:14px;padding:7px 4px;text-align:center;background:var(--s2);font-size:11px;color:var(--mu);border:1px solid transparent}
-          .tl div b{display:block;font-size:12px;color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
-          .tl .buy{background:color-mix(in srgb,var(--kc,var(--crypto)) 18%,transparent);border-color:var(--kc,var(--crypto))}
-          .tl .stop{background:repeating-linear-gradient(135deg,#2a2a2e 0 6px,#202023 6px 12px);border-color:#3d3d44}
-          .tl .stop b{color:var(--mu);text-decoration:line-through}
-          .tl .part{background:linear-gradient(90deg,#2a2a2e 50%,color-mix(in srgb,var(--kc,var(--crypto)) 18%,transparent) 50%);border-color:#3d3d44}
-          .tl .eq{border-color:var(--ok)}
-          .tl .ext{opacity:.8}
-        </style>
-        <h2>Compensar un gasto extra</h2>
-        <div class="seg" id="cKind" role="group" aria-label="Tipo de movimiento"><button data-k="inv" style="--bc:var(--crypto)" aria-pressed="true">Inversiones</button><button data-k="exp" style="--bc:var(--experiencias)" aria-pressed="false">Experiencias</button><button data-k="eme" style="--bc:var(--emergencia)" aria-pressed="false">Emergencia</button></div>
-        <p class="sub" id="cHelp" style="margin-top:10px"></p>
-        <div class="cf">
-          <label class="fld"><span>Mes del movimiento</span><select id="cMes"></select></label>
-          <label class="fld"><span id="cAmtL">Importe (€)</span><input id="cAmt" type="number" inputmode="decimal" min="0" step="10" value="600"></label>
-          <label class="fld"><span id="cF3L">Previsto ese mes</span><input id="cPlan" type="text" readonly tabindex="-1"><select id="cSrc" hidden></select></label>
-          <label class="fld"><span>Importe mensual a usar</span><input id="cRef" type="number" inputmode="decimal" min="0" step="10" placeholder="según plan"></label>
-        </div>
-        <div class="res" id="cRes"></div>
-        <div class="tl" id="cTl"></div>
-        <p class="sub" id="cNote" style="margin-top:12px"></p>
-      </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="histCard">
-        <style>
-          .tw{overflow-x:auto;margin:0 -6px}
-          table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
-          th,td{padding:9px 8px;text-align:right;white-space:nowrap;font-size:13px;border-bottom:1px solid var(--bd)}
-          th:first-child,td:first-child{text-align:left}
-          th{color:var(--mu);font-weight:500;font-size:12px;border-bottom:2px solid color-mix(in srgb,var(--hipoteca) 40%,transparent)}
-          tr.sel td{background:color-mix(in srgb,var(--hipoteca) 9%,transparent)}
-          tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--hipoteca)}
-          tbody tr{cursor:pointer}
-          tbody tr:hover td{background:rgba(255,255,255,.03)}
-          tr.tot td{font-weight:700;border-bottom:0;border-top:2px solid color-mix(in srgb,var(--crypto) 45%,transparent)}
-          .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--experiencias) 16%,transparent);color:#c9b2f7}
-          .tag.ok{background:rgba(152,229,126,.14);color:var(--ok)}.tag.bad{background:rgba(255,122,122,.14);color:var(--bad)}
-        </style>
-        <div class="chead"><h2>Historial · ahorro para la entrada</h2><div class="seg" id="hmode"><button data-h="mes" aria-pressed="true">Mensual</button><button data-h="trim" aria-pressed="false">Trimestral</button></div></div>
-        <div class="tw"><table id="tbl"></table></div>
-      </section><section class="card" id="clCard2"><h2>Meses cerrados</h2><p class="sub" style="margin:-6px 0 12px">Resumen de cada mes registrado, con lo ahorrado y la diferencia con el mes anterior. Al cerrar un mes se bloquean sus datos y movimientos para no tocarlos sin querer; puedes reabrirlo cuando quieras.</p><div class="pt"><table id="clTbl"></table></div></section><section class="card" id="cmpCard"><h2>Comparar con el año anterior</h2><div id="cmpBody"></div></section><section class="card">
-        <style>
-          .exc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-          @media(min-width:640px){.exc{grid-template-columns:repeat(4,1fr)}}
-        </style>
-        <h2>Lo que te sobró</h2>
-        <div class="exc" id="exc"></div>
-        <p class="sub" style="margin-top:12px">Es lo que no gastaste en experiencias, suscripciones y ocio. Al cerrar el mes puedes pasarlo a la entrada o a inversiones.</p>
-      </section></div>
-<div class="slide" role="tabpanel"><section class="card" id="projCard">
+        <div class="slide" role="tabpanel" id="pFut" aria-labelledby="tFut"><section class="card" id="projCard">
           <style>
             .pk{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:14px}
             @media(min-width:640px){.pk{grid-template-columns:repeat(4,1fr)}}
@@ -472,8 +415,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
                     <div class="chead"><h2 style="margin:0">Acumulado por año del plan</h2><div class="keys"><span><i style="background:var(--hipoteca)"></i>Entrada</span><span><i style="background:var(--crypto)"></i>Inversiones</span><span><i style="background:var(--emergencia)"></i>Emergencia</span><span>— — ¿y si…?</span></div></div>
           <div class="chart" id="pCh"></div>
           <div class="pt" style="margin-top:14px"><table id="pTbl"></table></div>
-        </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="emCard"><h2>Fondo de emergencia en meses</h2><div id="emBody"></div><div class="cf" style="margin-bottom:0"><label class="fld"><span>Meta (meses de gastos fijos)</span><input id="emM" type="number" inputmode="decimal" min="0.5" max="36" step="0.5" value="3"></label></div></section><section class="card" id="goCard">
+        </section><section class="card" id="emCard"><h2>Fondo de emergencia en meses</h2><div id="emBody"></div><div class="cf" style="margin-bottom:0"><label class="fld"><span>Meta (meses de gastos fijos)</span><input id="emM" type="number" inputmode="decimal" min="0.5" max="36" step="0.5" value="3"></label></div></section><section class="card" id="goCard">
           <style>
             .goals{display:grid;gap:14px}
             .goal{background:var(--s2);border-radius:20px;padding:14px;border:1px solid color-mix(in srgb,var(--gc) 28%,transparent)}
@@ -494,8 +436,96 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           <p class="sub" style="margin:-6px 0 14px">Cada objetivo se alimenta de una partida del plan (hipoteca, emergencia o inversiones) o de un aporte propio. Se calcula cuándo lo alcanzas con el ritmo previsto.</p>
           <div class="goals" id="goList"></div>
           <div class="eb" id="goQuick"><button class="pillbtn" data-q="Entrada de hipoteca|hipoteca">+ Entrada de hipoteca</button><button class="pillbtn" data-q="Imprevistos|emergencia">+ Imprevistos</button><button class="pillbtn" data-q="Viaje|own">+ Viaje</button></div>
-        </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="editCard">
+        </section><section class="card" id="calc">
+        <style>
+          .cf{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}
+          @media(min-width:640px){.cf{grid-template-columns:repeat(4,1fr)}}
+          .fld{display:block;background:var(--s2);border-radius:16px;padding:10px 14px;min-width:0}
+          .fld span{display:block;color:var(--mu);font-size:12px;margin-bottom:2px}
+          .fld input[type=number],.fld input[type=text],.fld input[type=date],.fld input[type=password],.fld select{width:100%;background:none;border:0;color:var(--tx);font:600 18px Inter,system-ui,sans-serif;padding:2px 0;outline:none;-webkit-appearance:none;appearance:none;min-width:0}
+          .fld input::placeholder{color:#5d5d64;font-weight:500}
+          .fld select option{background:#222225}
+          .fld:focus-within{box-shadow:0 0 0 2px var(--kc,var(--crypto))}
+          #cKind button[aria-pressed=true]{background:var(--kc,#f3f3f4);color:#111}
+          #cKind button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bc);margin-right:7px;vertical-align:1px}
+          .res{background:var(--s2);border-radius:20px;padding:16px;margin-bottom:14px}
+          .res b.big{display:block;font-size:28px;font-weight:700;letter-spacing:-1px;line-height:1.15}
+          .res p{color:var(--mu);font-size:13px;margin-top:6px}
+          .res p b{color:var(--tx);font-weight:600}
+          .tl{display:flex;flex-wrap:wrap;gap:6px}
+          .tl div{flex:1 1 56px;min-width:56px;max-width:88px;border-radius:14px;padding:7px 4px;text-align:center;background:var(--s2);font-size:11px;color:var(--mu);border:1px solid transparent}
+          .tl div b{display:block;font-size:12px;color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+          .tl .buy{background:color-mix(in srgb,var(--kc,var(--crypto)) 18%,transparent);border-color:var(--kc,var(--crypto))}
+          .tl .stop{background:repeating-linear-gradient(135deg,#2a2a2e 0 6px,#202023 6px 12px);border-color:#3d3d44}
+          .tl .stop b{color:var(--mu);text-decoration:line-through}
+          .tl .part{background:linear-gradient(90deg,#2a2a2e 50%,color-mix(in srgb,var(--kc,var(--crypto)) 18%,transparent) 50%);border-color:#3d3d44}
+          .tl .eq{border-color:var(--ok)}
+          .tl .ext{opacity:.8}
+        </style>
+        <h2>Compensar un gasto extra</h2>
+        <div class="seg" id="cKind" role="group" aria-label="Tipo de movimiento"><button data-k="inv" style="--bc:var(--crypto)" aria-pressed="true">Inversiones</button><button data-k="exp" style="--bc:var(--experiencias)" aria-pressed="false">Experiencias</button><button data-k="eme" style="--bc:var(--emergencia)" aria-pressed="false">Emergencia</button></div>
+        <p class="sub" id="cHelp" style="margin-top:10px"></p>
+        <div class="cf">
+          <label class="fld"><span>Mes del movimiento</span><select id="cMes"></select></label>
+          <label class="fld"><span id="cAmtL">Importe (€)</span><input id="cAmt" type="number" inputmode="decimal" min="0" step="10" value="600"></label>
+          <label class="fld"><span id="cF3L">Previsto ese mes</span><input id="cPlan" type="text" readonly tabindex="-1"><select id="cSrc" hidden></select></label>
+          <label class="fld"><span>Importe mensual a usar</span><input id="cRef" type="number" inputmode="decimal" min="0" step="10" placeholder="según plan"></label>
+        </div>
+        <div class="res" id="cRes"></div>
+        <div class="tl" id="cTl"></div>
+        <p class="sub" id="cNote" style="margin-top:12px"></p>
+      </section></div>
+        <div class="slide" role="tabpanel" id="pHist" aria-labelledby="tHist"><section class="card" id="histCard">
+        <style>
+          .tw{overflow-x:auto;margin:0 -6px}
+          table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+          th,td{padding:9px 8px;text-align:right;white-space:nowrap;font-size:13px;border-bottom:1px solid var(--bd)}
+          th:first-child,td:first-child{text-align:left}
+          th{color:var(--mu);font-weight:500;font-size:12px;border-bottom:2px solid color-mix(in srgb,var(--hipoteca) 40%,transparent)}
+          tr.sel td{background:color-mix(in srgb,var(--hipoteca) 9%,transparent)}
+          tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--hipoteca)}
+          tbody tr{cursor:pointer}
+          tbody tr:hover td{background:rgba(255,255,255,.03)}
+          tr.tot td{font-weight:700;border-bottom:0;border-top:2px solid color-mix(in srgb,var(--crypto) 45%,transparent)}
+          .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--experiencias) 16%,transparent);color:#c9b2f7}
+          .tag.ok{background:rgba(152,229,126,.14);color:var(--ok)}.tag.bad{background:rgba(255,122,122,.14);color:var(--bad)}
+        </style>
+        <div class="chead"><h2>Historial · ahorro para la entrada</h2><div class="seg" id="hmode"><button data-h="mes" aria-pressed="true">Mensual</button><button data-h="trim" aria-pressed="false">Trimestral</button></div></div>
+        <div class="tw"><table id="tbl"></table></div>
+      </section><section class="card">
+        <style>
+          .chart{position:relative}
+          .chart svg{width:100%;height:auto;display:block;overflow:visible}
+          .chart text{fill:var(--mu);font-size:11px;font-family:inherit}
+          .tip{position:absolute;pointer-events:none;background:#2c2c31;border:1px solid #3a3a40;border-radius:12px;padding:8px 10px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+          .tip b{display:block;margin-bottom:2px}
+          .two{display:grid;gap:16px}
+          @media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+          .chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+          .chead h2{margin:0}
+          .keys{display:flex;gap:12px;font-size:12px;color:var(--mu)}
+          .keys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+        </style>
+        <div class="two" id="slIng">
+          <div>
+            <div class="chead"><h2>Ingresos y asignado por mes</h2><div class="keys"><span><i style="background:#3b3b42"></i>Ingresos</span><span><i style="background:var(--hipoteca)"></i>Asignado</span><span><i style="background:var(--experiencias)"></i>Estimado</span></div></div>
+            <div class="chart" id="ch1"></div>
+          </div>
+          <div>
+            <div class="chead"><h2>Ahorro para la entrada <span class="sub" style="text-transform:none;letter-spacing:0">acumulado desde jul 2026</span></h2><div class="keys"><span><i style="background:var(--hipoteca)"></i>Hecho</span><span><i style="background:var(--crypto)"></i>Previsto</span></div></div>
+            <div class="chart" id="ch2"></div>
+          </div>
+        </div>
+      </section><section class="card" id="clCard2"><h2>Meses cerrados</h2><p class="sub" style="margin:-6px 0 12px">Resumen de cada mes registrado, con lo ahorrado y la diferencia con el mes anterior. Al cerrar un mes se bloquean sus datos y movimientos para no tocarlos sin querer; puedes reabrirlo cuando quieras.</p><div class="pt"><table id="clTbl"></table></div></section><section class="card" id="cmpCard"><h2>Comparar con el año anterior</h2><div id="cmpBody"></div></section><section class="card">
+        <style>
+          .exc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+          @media(min-width:640px){.exc{grid-template-columns:repeat(4,1fr)}}
+        </style>
+        <h2>Lo que te sobró</h2>
+        <div class="exc" id="exc"></div>
+        <p class="sub" style="margin-top:12px">Es lo que no gastaste en experiencias, suscripciones y ocio. Al cerrar el mes puedes pasarlo a la entrada o a inversiones.</p>
+      </section></div>
+        <div class="slide" role="tabpanel" id="pAjustes" aria-labelledby="goEdit" data-x="1"><section class="card" id="editCard">
         <style>
           .eg{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:14px}
           @media(min-width:640px){.eg{grid-template-columns:repeat(3,1fr)}.eg.q{grid-template-columns:repeat(4,1fr)}}
@@ -552,14 +582,13 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         <div id="snBox" hidden style="margin-top:12px"><p class="sub" style="margin:0 0 8px"><b>Copias automáticas en tu móvil</b></p><div class="eb" style="margin-top:0"><select id="snSel" class="pillbtn" aria-label="Elegir copia automática"></select><button class="pillbtn" id="snGo">Restaurar esta copia</button></div><p class="sub" id="snTxt" style="margin-top:8px"></p></div>
         <p class="sub" id="ioMsg" style="margin-top:4px"></p>
       </section></div>
-        <div class="slide" role="tabpanel"><section class="card" id="achCard">
+        <div class="slide" role="tabpanel" id="pLogros" aria-labelledby="ptsBtn" data-x="1"><section class="card" id="achCard">
           <div class="lv" id="achHead"></div><div class="rec" id="achRec"></div>
           <div class="chead"><h2>Historial de logros</h2></div><div class="ach" id="achHist"></div>
           <div class="chead" style="margin-top:20px"><h2>Por conseguir</h2></div><div class="ach" id="achTodo"></div>
           <p class="sub" style="margin-top:14px">Cómo se suman puntos: cada mes registrado da 10, cada partida cumplida 5 y un mes perfecto (todas cumplidas) 20 más. Los logros dan puntos extra una sola vez. Cada nivel pide más que el anterior.</p>
         </section></div>
       </div>
-      <div class="hint" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <div class="tip" id="tip"></div>
@@ -829,19 +858,28 @@ function twoStep(btn,fn){let t=null,txt=btn.textContent;btn.addEventListener('cl
 
 
 /* ---------- pager lateral ---------- */
-const track=$('track'),slides=[...track.children],tabs=[...$('tabs').children],dots=[...$('dots').children];
+const track=$('track'),slides=[...track.children],tabs=[...$('tabs').children];
 st.tab=0;
 function fitTab(){const s=slides[st.tab];if(s)track.style.height=s.offsetHeight+'px'}
-function markTab(){document.body.classList.toggle('tab0',st.tab===0);tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===st.tab);b.tabIndex=i===st.tab?0:-1});dots.forEach((d,i)=>{d.classList.toggle('on',i===st.tab);d.style.setProperty('--tc',TC[i])});
- const b=tabs[st.tab],bar=$('tabs');bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
-function goTab(i,smooth=true){st.tab=Math.max(0,Math.min(tabs.length-1,i));markTab();fitTab();
- track.scrollTo({left:st.tab*track.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
-let scT;track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/(track.clientWidth||1));if(i!==st.tab&&i>=0&&i<tabs.length){st.tab=i;markTab();fitTab()}});
-const TC=['var(--hipoteca)','var(--suscripciones)','var(--emergencia)','var(--crypto)','var(--experiencias)','var(--fijos)','var(--ocio)','var(--hipoteca)','var(--crypto)'];
-const TI={res:0,mov:1,ing:2,eq:3,hist:4,proj:5,obj:6,edit:7,ach:8};
-tabs.forEach((b,i)=>{b.onclick=()=>{goTab(i);if(innerWidth<980){const y=$('tabs').getBoundingClientRect().top;if(y<0||y>innerHeight*.5)setTimeout(()=>$('tabs').scrollIntoView({block:'start'}),0)}};b.style.setProperty('--tc',TC[i])});
+const noMo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Ajustes y Logros (data-x) solo están en el carrusel mientras están abiertos: el deslizamiento recorre las 4 secciones de la barra.
+const vis=()=>slides.filter(s=>!s.dataset.x||s.classList.contains('on'));
+function markTab(){document.body.classList.toggle('tab0',st.tab===0);document.body.dataset.tab=st.tab;
+ slides.forEach((s,i)=>{if(s.dataset.x)s.classList.toggle('on',i===st.tab)});
+ const inBar=st.tab<tabs.length;tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===st.tab);b.tabIndex=i===st.tab||(!inBar&&i===0)?0:-1});
+ $('goEdit').setAttribute('aria-pressed',st.tab===TI.edit);$('ptsBtn').setAttribute('aria-pressed',st.tab===TI.ach)}
+let progAt=0;
+function goTab(i,smooth=true){progAt=Date.now();st.tab=Math.max(0,Math.min(slides.length-1,i));markTab();fitTab();
+ track.scrollTo({left:vis().indexOf(slides[st.tab])*track.clientWidth,behavior:smooth&&!noMo()?'smooth':'auto'})}
+let scT;track.addEventListener('scroll',()=>{if(Date.now()-progAt<700)return;const v=vis(),k=Math.round(track.scrollLeft/(track.clientWidth||1)),i=slides.indexOf(v[k]);if(i>=0&&i!==st.tab){st.tab=i;markTab();fitTab()}});
+const TI={res:0,mov:1,fut:2,proj:2,obj:2,eq:2,hist:3,ing:3,edit:4,ach:5};
+function openAcc(el){const g=el&&(el.closest('.accg.shut')||(el.matches('.card')&&el.querySelector(':scope>.accg.shut')));if(g&&g.firstElementChild)g.firstElementChild.click()}
+// Cambia de sección y, si se indica, lleva la vista hasta un elemento concreto (abriendo su sección plegable).
+function showTab(i,el){goTab(i);if(el){openAcc(el);setTimeout(()=>{const y=el.getBoundingClientRect().top+scrollY-16;scrollTo({top:Math.max(0,y),behavior:noMo()?'auto':'smooth'})},380)}
+ else if(innerWidth<980)scrollTo({top:0,behavior:'auto'});else{const y=$('tabs').getBoundingClientRect().top;if(y<0)$('tabs').scrollIntoView({block:'start',behavior:noMo()?'auto':'smooth'})}}
+tabs.forEach((b,i)=>{b.onclick=()=>showTab(i)});
 document.querySelectorAll('.card h2').forEach((e,i)=>e.style.setProperty('--h',['var(--hipoteca)','var(--emergencia)','var(--crypto)','var(--experiencias)','var(--ocio)','var(--suscripciones)','var(--fijos)','var(--hipoteca)','var(--emergencia)'][i%9]));
-$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){goTab(st.tab+1);tabs[st.tab].focus()}else if(e.key==='ArrowLeft'){goTab(st.tab-1);tabs[st.tab].focus()}});
+$('tabs').addEventListener('keydown',e=>{const n=tabs.length,c=Math.min(st.tab,n-1);let j=null;if(e.key==='ArrowRight')j=(c+1)%n;else if(e.key==='ArrowLeft')j=(c+n-1)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;if(j===null)return;e.preventDefault();showTab(j);tabs[j].focus()});
 const ro=new ResizeObserver(()=>fitTab());slides.forEach(s=>ro.observe(s));
 addEventListener('resize',()=>{track.scrollTo({left:st.tab*track.clientWidth,behavior:'auto'});fitTab()});
 
@@ -903,7 +941,7 @@ function alertsUI(){const L=$('alList'),al=alerts(months());L.innerHTML='';
  if(al===null)mk('','Mes estimado: aún no hay nada apuntado para avisar.');
  else if(!al.length)mk('l0','Todo en orden en este periodo ✓');
  else al.sort((a,b)=>b.lv-a.lv).forEach(x=>mk('l'+x.lv,x.t,x.c.c));
- const n=al?al.length:0;tabs[0].innerHTML='Resumen'+(n?'<em class="nb">'+n+'</em>':'')}
+ const n=al?al.length:0,nb=$('nbRes');nb.hidden=!n;nb.textContent=n||'';tabs[0].setAttribute('aria-label','Inicio'+(n?', '+n+(n===1?' alerta':' alertas'):''))}
 /* ---------- cierre de mes ---------- */
 function cierre(){const b=$('clBody');
  if(st.scope!=='mes'){b.innerHTML='<p class="sub">Elige un mes concreto (selector «Mes») para cerrarlo.</p>';return}
@@ -979,7 +1017,7 @@ function raiseSync(from){const r=refFijo();if(from!=='eur')$('pRaise').value=CFG
  const t=$('pRaiseTxt');if(!(CFG.raise>0)&&!(CFG.xr>0)&&!(CFG.raises||[]).length){t.textContent='Escribe la subida anual en € o en %: se calculan entre sí sobre tu sueldo fijo de referencia. Se aplica una vez al año, en el mes que elijas en «La primera subida anual es en».';return}
  const last=r+(CFG.raises||[]).reduce((a,x)=>a+x.a,0)+(CFG.raise||0)*(((NM-1)>=(CFG.rm||12))?Math.floor((NM-1-(CFG.rm||12))/12)+1:0)+((CFG.xr||0)&&(CFG.xy||1)<=NY-1?CFG.xr:0);
  t.textContent='Sobre un fijo de '+eur(r,0)+'/mes, cada año tu sueldo sube '+eur(CFG.raise||0,0)+' al mes ('+nf(r?(CFG.raise||0)/r*100:0,1)+' %), y se acumula: el 2.º año cobras el doble de esa subida, el 3.º el triple…'+(CFG.xr>0?'; la subida extra de '+eur(CFG.xr,0)+' ('+nf(r?CFG.xr/r*100:0,1)+' %) cuenta desde '+(2026+CFG.xy)+'/'+String(2027+CFG.xy).slice(-2):'')+'. En 2049/50 tu fijo de referencia sería de unos '+eur(last,0)+'/mes.'}
-function applyPriv(){document.body.classList.toggle('priv',!!CFG.priv);const b=$('privBtn');b.setAttribute('aria-pressed',!!CFG.priv);b.textContent=CFG.priv?'Modo discreto: sí':'Modo discreto'}
+function applyPriv(){document.body.classList.toggle('priv',!!CFG.priv);const b=$('privBtn');b.setAttribute('aria-pressed',!!CFG.priv);b.setAttribute('aria-label',CFG.priv?'Modo discreto activado: mostrar importes':'Modo discreto: ocultar importes')}
 /* ---------- ajustes (inputs) ---------- */
 function syncInputs(){$('alTh').value=CFG.alert;$('pGoal').value=CFG.goal||'';$('pRet').value=CFG.ret;$('pRef').value=CFG.ref||'';raisesUI();houseSync();$('pRef').placeholder='auto ('+nf(eff(gNow()).fijo,0)+')';$('pXr').value=CFG.xr||'';$('pXy').value=CFG.xy;$('pRm').value=String(CFG.rm||12);raiseSync();applyPriv();$('pInf').value=CFG.infl;$('pToday').checked=!!CFG.today;$('pBx').value=CFG.bx;$('pBi').value=CFG.bi}
 const num=(id,k,fn)=>{$(id).oninput=()=>{const v=parseFloat($(id).value);CFG[k]=isFinite(v)?v:(k==='bi'?100:0);fn();saveAll()}};
@@ -990,18 +1028,23 @@ function render(){
  if(st.scope==='trim'&&st.idx>3)st.idx=Math.floor(st.idx/3);
  if(st.scope==='anio')st.idx=0;
  const a=agg(months());
- [...$('scope').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.scope));
+ [...$('scope').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.scope));$('scopeSel').value=st.scope;$('pLab').textContent=label();
+ {const n=st.scope==='mes'?12:st.scope==='trim'?4:1;$('pPrev').disabled=st.year<=0&&(st.scope==='anio'||st.idx<=0);$('pNext').disabled=st.year>=NY-1&&(st.scope==='anio'||st.idx>=n-1)}
  [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
  [...$('hmode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===st.hmode));
  buildRail();syncRail();legend(a);
  setRing(CATS.map(c=>st.mode==='real'?a.real[c.k]:a.meta[c.k]));
  $('note').textContent=a.fc?(months().every(m=>m.fc)?'Mes estimado: aún no has apuntado nada en este periodo.':'Incluye meses estimados.'):'';
  hover(st.focus);kpis(a);rows(a);exc(a);chart1();chart2();table();alertsUI();cierre();movUI()}
-$('scope').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;if(s===st.scope)return;
- const cm=st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;st.scope=s;st.idx=s==='mes'?cm:s==='trim'?Math.floor(cm/3):0;st.focus=null;render()};
+function setScope(s){if(s===st.scope)return;const cm=st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;st.scope=s;st.idx=s==='mes'?cm:s==='trim'?Math.floor(cm/3):0;st.focus=null;render()}
+$('scope').onclick=e=>{const b=e.target.closest('button');if(b)setScope(b.dataset.s)};
+$('scopeSel').onchange=()=>setScope($('scopeSel').value);
+function stepPer(d){if(st.scope==='anio'){setYear(st.year+d);return}const n=st.scope==='mes'?12:4,i=st.idx+d;st.focus=null;
+ if(i<0){if(st.year>0){st.idx=n-1;setYear(st.year-1)}return}if(i>=n){if(st.year<NY-1){st.idx=0;setYear(st.year+1)}return}st.idx=i;render()}
+$('pPrev').onclick=()=>stepPer(-1);$('pNext').onclick=()=>stepPer(1);
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;render()};
 $('hmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.hmode=b.dataset.h;table();[...$('hmode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.h===st.hmode))};
-$('histBtn').onclick=()=>{goTab(TI.hist);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})};
+$('histBtn').onclick=()=>showTab(TI.hist);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{chart1();chart2();heroChart()},120)});
 const mopts=M.map(m=>'<option value="'+m.i+'">'+m.name+'</option>').join('');
 $('cMes').innerHTML=mopts;$('eMes').innerHTML=mopts;$('cMes').value=5;$('eMes').value=5;
@@ -1023,9 +1066,9 @@ $('cMes').onchange=calc;$('cSrc').onchange=calc;$('cRef').oninput=calc;
 $('cAmt').oninput=()=>{$('cAmt').dataset.touched=1;const a=parseFloat($('cAmt').value);CFG.calc=CFG.calc||{};if(isFinite(a)&&a>=0&&a<1e9)CFG.calc[st.kind]=Math.round(a*100)/100;else delete CFG.calc[st.kind];calc();saveAll()};
 $('cKind').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 const curMonth=()=>st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;
-function toEdit(){const m=curMonth();$('eMes').value=m;buildEdit();goTab(TI.edit);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}
-function toCalc(){$('cMes').value=curMonth();calc();goTab(TI.eq);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}
-$('goEdit').onclick=toEdit;$('qEdit').onclick=toEdit;$('qCalc').onclick=toCalc;
+function toEdit(){const m=curMonth();$('eMes').value=m;buildEdit();showTab(TI.edit,$('editCard'))}
+function toCalc(){$('cMes').value=curMonth();calc();showTab(TI.eq,$('calc'))}
+$('goEdit').onclick=()=>st.tab===TI.edit?showTab(TI.res):toEdit();$('qEdit').onclick=toEdit;$('qCalc').onclick=toCalc;
 $('eMes').onchange=buildEdit;
 $('editCard').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.f)return;const i=st.year*12+(+$('eMes').value);const o=OV[i]=OV[i]||{};o.pct=o.pct||{};o.real=o.real||{};
  const v=parseFloat(t.value),n=isNaN(v)?0:v;
@@ -1136,7 +1179,7 @@ function checkAch(){const E=evalAch(),fresh=[],first=!CFG.achInit;CFG.ach=CFG.ac
  if(!first&&CFG.pts!=null&&E.total<CFG.pts){const g=Object.keys(op).find(k=>(E.pmap[k]||0)<op[k]),why=g!=null&&E.miss[g]&&E.miss[g].length?(E.miss[g].slice(0,2).join(' y ')+(E.miss[g].length>1?' no cumplen':' no cumple')+' su meta en '+dstr(+g)):'Un mes ha dejado de cumplir alguna partida';toastQ.push({t:'drop',d:CFG.pts-E.total,why})}
  if(CFG.pts!==E.total||JSON.stringify(op)!==JSON.stringify(E.pmap)){CFG.pts=E.total;CFG.pmap=E.pmap;ch=true}if(!first&&CFG.lv&&lv>CFG.lv)toastQ.push({t:'lv',lv});if(CFG.lv!==lv){CFG.lv=lv;ch=true}
  if(!first)fresh.forEach(a=>toastQ.push({t:'a',a}));
- const b=$('ptsBtn');b.innerHTML='★ <b>'+E.total+'</b> pts <small>Nv '+lv+'</small>';
+ const b=$('ptsBtn');b.innerHTML='★ <b>'+E.total+'</b><span class="pt">pts</span> <small>Nv '+lv+'</small>';b.setAttribute('aria-label','Logros: '+E.total+' puntos, nivel '+lv);
  if(ch)saveAll();showToasts();buildAch()}
 const achSoon=()=>{clearTimeout(achT);achT=setTimeout(checkAch,700)};
 function toast(o){const el=document.createElement('div');el.className='toast';el.style.setProperty('--c',o.c);
@@ -1160,7 +1203,7 @@ function buildAch(){const E=ACH;if(!E.L||!$('achHead')||E.total==null)return;
  $('achHist').innerHTML=H.length?H.map(a=>item(a,false)).join(''):'<p class="sub">Aún no hay logros. ¡Cumple tus partidas este mes!</p>';
  const T=E.L.filter(a=>!CFG.ach[a.id]).sort((a,b)=>b.prog-a.prog);
  $('achTodo').innerHTML=T.length?T.map(a=>item({n:a.n,x:a.d,p:a.pts,i:a.ico,c:a.col,prog:a.prog},true)).join(''):'<p class="sub">Lo tienes todo. Se añadirán más logros según avances.</p>'}
-$('ptsBtn').onclick=()=>goTab(TI.ach);
+$('ptsBtn').onclick=()=>showTab(st.tab===TI.ach?TI.res:TI.ach);
 
 /* ---------- secciones plegables ---------- */
 function buildAcc(){let S={};try{S=JSON.parse(localStorage.getItem('plan-acc')||'{}')||{}}catch(e){}
@@ -1373,7 +1416,7 @@ function heroUI(){const H=$('homeCard');if(!H)return;document.body.classList.tog
  s+='<div class="eb"><button class="pillbtn" id="hChg">Cambiar objetivo</button>'+(hit===null||(w>now&&hit>w)?'<button class="pillbtn" id="hTry">Probar «¿Y si ahorro más?»</button>':'')+'</div>';
  H.innerHTML=s;
  $('hChg').onclick=()=>{hEdit=true;heroUI();$('obIn')&&$('obIn').focus({preventScroll:true})};
- if($('hTry'))$('hTry').onclick=()=>{goTab(TI.proj);setTimeout(()=>{$('pBx').scrollIntoView({block:'center'});$('pBx').focus({preventScroll:true})},350)};
+ if($('hTry'))$('hTry').onclick=()=>{showTab(TI.proj,$('pBx'));setTimeout(()=>$('pBx').focus({preventScroll:true}),800)};
  hLast={A,now,goal,hit};heroChart()}
 function heroChart(){const el=$('hTr');if(!el||!hLast)return;const {A,now,goal,hit}=hLast,Hm=A.Hm;
  const w0=Math.max(0,now-6),w1=Math.min(NM-1,w0+36),W=el.clientWidth||340,Ht=132,l=4,r=4,t=16,b=22,pw=W-l-r,ph=Ht-t-b;
