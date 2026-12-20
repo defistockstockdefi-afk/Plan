@@ -59,7 +59,14 @@ body::after{content:"";display:block;height:84px}
 .bk span{flex:1 1 200px}.bk[hidden]{display:none}
 #fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--hipoteca),var(--experiencias) 55%,var(--ocio));color:#111;font-size:32px;font-weight:300;line-height:1;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:40;display:grid;place-items:center;padding-bottom:3px}
 body.sh-open #fab,body.locked #fab{display:none}
-#sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}#sheet[hidden]{display:none}
+#sheet,#clSheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}#sheet[hidden],#clSheet[hidden]{display:none}
+#clSheet .sh{max-height:92vh;overflow-y:auto}
+.clsum{font-size:15px;line-height:1.5;margin-bottom:14px}.clsum b{font-variant-numeric:tabular-nums}
+.clal{display:grid;gap:6px;margin:-4px 0 12px 32px}.clal div{font-size:12px;color:var(--mu);display:flex;gap:8px;align-items:center}.clal i{width:7px;height:7px;border-radius:50%;flex:none}
+#clSheet .eb .pillbtn{min-height:44px}
+#clLater{width:100%;margin-top:8px;min-height:44px}
+.bk.cm{background:color-mix(in srgb,var(--hipoteca) 12%,var(--s1));border-color:color-mix(in srgb,var(--hipoteca) 35%,transparent)}
+.bk.cm .pillbtn{min-height:44px}
 .sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .sh{position:relative;width:min(100%,520px);background:var(--s1);border:1px solid var(--bd);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:shin .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes shin{from{transform:translateY(40px);opacity:0}}
@@ -71,7 +78,9 @@ body.sh-open #fab,body.locked #fab{display:none}
 .qc i{width:9px;height:9px;border-radius:50%;background:var(--c)}.qc[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--s2))}
 .sh .seg{margin-bottom:10px;display:flex}.sh .seg button{flex:1}
 .prim{background:var(--tx)!important;color:var(--bg)!important;border-color:transparent!important;font-weight:600}
-.sh .prim{width:100%;padding:13px;font-size:15px}
+.sh .prim{width:100%;padding:13px;font-size:15px;min-height:48px}
+.sh .prim.wd{background:var(--bad)!important;color:#111!important}
+.sh #qS2[aria-pressed=true]{background:var(--bad);color:#111}
 #lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}#lock[hidden]{display:none}
 #lock h2{font-size:18px;color:var(--tx);text-transform:none;letter-spacing:0;margin:0}#lock h2::before{display:none}
 .pdots{display:flex;gap:14px}.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mu)}.pdots i.on{background:var(--tx);border-color:var(--tx)}
@@ -291,7 +300,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
       </style>
       <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"><button role="tab" id="tInicio" aria-controls="pInicio"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><em class="nb" id="nbRes" hidden></em></span><span>Inicio</span></button><button role="tab" id="tMov" aria-controls="pMov"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h8"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg></span><span>Movimientos</span></button><button role="tab" id="tFut" aria-controls="pFut"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9.5 11.5l4 4 7-7.5"/><path d="M15 8h5.5v5.5"/></svg></span><span>Futuro</span></button><button role="tab" id="tHist" aria-controls="pHist"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 13A8 8 0 1 0 6.3 6.3"/><path d="M4 3.5V7.5h4"/><path d="M12 8v4.2l3 1.8"/></svg></span><span>Historial</span></button></nav>
       <div class="track" id="track">
-        <div class="slide" role="tabpanel" id="pInicio" aria-labelledby="tInicio"><section class="card" id="homeCard" aria-live="polite"></section><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
+        <div class="slide" role="tabpanel" id="pInicio" aria-labelledby="tInicio"><section class="card" id="homeCard" aria-live="polite"></section><div class="bk cm" id="cmBanner" role="status" hidden><span id="cmTxt"></span><button class="pillbtn prim" id="cmDo">Cerrar mes</button><button class="pillbtn" id="cmLater">Más tarde</button></div><div class="bk" id="bkBanner" hidden><span id="bkTxt"></span><button class="pillbtn" id="bkDo">Guardar o enviar copia</button><button class="pillbtn" id="bkLater">Más tarde</button></div><section class="card" id="kpis">
         <style>
           .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
           @media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
@@ -327,7 +336,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         <section class="card" id="clCard">
           <h2>Cierre de mes</h2>
           <div id="clBody"></div>
-          <p class="sub" style="margin-top:10px">Hay un aviso programado cada día 28 para recordarte cerrar el mes.</p>
+          <p class="sub" style="margin-top:10px">A partir del día 28 verás un aviso en Inicio para cerrar el mes. Al pulsar «Cerrar mes» verás este resumen antes de confirmar.</p>
         </section>
         <section class="card" id="rowsCard">
         <style>
@@ -352,15 +361,22 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
       </section></div>
         <div class="slide" role="tabpanel" id="pMov" aria-labelledby="tMov"><section class="card" id="movCard">
           <style>
-            .mx{background:none;color:var(--mu);width:44px;height:44px;margin:-8px;border-radius:50%;font-size:18px}.mx:hover{color:var(--bad);background:rgba(255,122,122,.12)}
-            #mvTbl td:nth-child(3){text-align:left;white-space:normal;color:var(--mu);max-width:200px;overflow:hidden;text-overflow:ellipsis}
-            .dotc{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+            .mx{background:none;color:var(--mu);width:44px;height:44px;border-radius:50%;font-size:18px;flex:none;margin-right:-8px}
+            #mvList{padding-right:8px}.mx:hover{color:var(--bad);background:rgba(255,122,122,.12)}
+            .dotc{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+            .mvd{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);margin:16px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+            .mvd:first-child{margin-top:0}
+            .mvr{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--bd)}
+            .mvr .mt{flex:1;min-width:0}
+            .mvr .mt b{display:block;font-size:14px;font-weight:500}
+            .mvr .mt span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+            .mvr .ma{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
           </style>
           <h2>Movimientos</h2>
           <p class="sub" style="margin:-6px 0 0">Cada gasto o aportación con su fecha. Se suma a lo hecho de ese mes y partida.</p>
           <button class="pillbtn prim" id="mvAdd" style="margin:14px 0">+ Añadir movimiento</button>
           <div class="al" id="mvSum" style="margin-bottom:12px"></div>
-          <div class="tw" style="max-height:340px;overflow-y:auto"><table id="mvTbl"></table></div>
+          <div id="mvList"></div>
           <p class="sub" id="mvMsg" style="margin-top:10px"></p>
         </section></div>
         <div class="slide" role="tabpanel" id="pFut" aria-labelledby="tFut"><section class="card" id="projCard">
@@ -600,6 +616,11 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
  <div class="seg" id="qSign" role="group"><button id="qS1" aria-pressed="true">Gasto</button><button id="qS2" aria-pressed="false">Devolución</button></div>
  <input id="qNote" type="text" maxlength="80" placeholder="Nota (opcional)" aria-label="Nota"><input id="qDate" type="date" aria-label="Fecha">
  <button class="pillbtn prim" id="qSave">Guardar movimiento</button><p class="sub" id="qMsg" style="margin-top:8px;min-height:16px"></p>
+</div></div>
+<div id="clSheet" hidden><div class="sh-bg" id="clBg"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+ <div class="sh-h"><b id="clTitle">Cerrar mes</b><button id="clX" aria-label="Cerrar">✕</button></div>
+ <div id="clSBody"></div>
+ <button class="pillbtn prim" id="clDo">Cerrar mes</button><button class="pillbtn" id="clLater">Ahora no</button>
 </div></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="lock" hidden><h2>Plan financiero</h2><p class="sub">Introduce tu PIN</p><div class="pdots" id="pDots"><i></i><i></i><i></i><i></i></div><p id="lockMsg"></p>
@@ -853,7 +874,7 @@ function editComputed(){const i=+$('eMes').value,m=M[i];if(!m||!$('eTot'))return
  document.querySelectorAll('[data-meta]').forEach(s=>{const k=s.dataset.meta,v=m.mv[k]||0;s.textContent='previsto '+eur(m.meta[k])+(v?' · mov. '+sgn(v):'')});
  const sp=CATS.reduce((a,c)=>a+m.base.pct[c.k],0)*100,ok=Math.abs(sp-100)<.01;
  $('ePct').innerHTML='Suma de porcentajes: <b class="'+(ok?'pos':'neg')+'">'+nf(sp,1)+' %</b>'+(ok?'':' · '+(sp<100?'sin asignar ':'excede en ')+eur(Math.abs(100-sp)/100*m.ing)+' de este mes');badge()}
-function refreshAll(){buildM();render();calc();editComputed();proj();achSoon();bkUI()}
+function refreshAll(){buildM();render();calc();editComputed();proj();achSoon();bkUI();cmUI()}
 function twoStep(btn,fn){let t=null,txt=btn.textContent;btn.addEventListener('click',()=>{if(t){clearTimeout(t);t=null;btn.textContent=txt;fn();return}btn.textContent='¿Seguro? Pulsa otra vez';t=setTimeout(()=>{t=null;btn.textContent=txt},3500)})}
 
 
@@ -888,7 +909,10 @@ addEventListener('resize',()=>{track.scrollTo({left:st.tab*track.clientWidth,beh
 const houseOf=o=>{const x=CFG.house;return x&&x.g>=0&&!(o&&o.nohouse)?x:null};
 function incOf(m){if(!(m.fc&&!OV[m.g]))return m.ing;let x=m.ing;{const rm=CFG.rm||12;x+=(CFG.raise||0)*(m.g>=rm?Math.floor((m.g-rm)/12)+1:0);if(m.g>=12){const y=Math.floor(m.g/12);x+=((CFG.xr||0)&&y>=(CFG.xy||1)?CFG.xr:0)}}
  (CFG.raises||[]).forEach(r=>{if(m.g>=r.g)x+=r.a});return x}
-function contrib(m,k,o){o=o||{};if(o.fixG===m.g&&!m.fc)return m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0);let v=m.fc?m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0):m.real[k];
+function contrib(m,k,o){o=o||{};const pl=()=>m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0);if(o.fixG===m.g&&!m.fc)return pl();
+ // mes abierto (actual o futuro, sin cerrar): la previsión cuenta con el ahorro previsto que falta por apuntar; al cerrar se usa lo hecho
+ if(!m.fc&&o.realG!==m.g&&m.g>=gNow()&&!(CFG.closed&&CFG.closed[m.g]))return Math.max(pl(),m.real[k]);
+ let v=m.fc?m.meta[k]+(k==='hipoteca'?m.rh:k==='crypto'?m.rc:0):m.real[k];
  if(m.fc&&!OV[m.g]&&m.ing>0)v*=incOf(m)/m.ing;
  if(m.fc){if(k==='hipoteca')v+=(o.extra||0);if(k==='crypto'&&o.inv!=null)v*=o.inv/100}
  return v}
@@ -943,29 +967,60 @@ function alertsUI(){const L=$('alList'),al=alerts(months());L.innerHTML='';
  else al.sort((a,b)=>b.lv-a.lv).forEach(x=>mk('l'+x.lv,x.t,x.c.c));
  const n=al?al.length:0,nb=$('nbRes');nb.hidden=!n;nb.textContent=n||'';tabs[0].setAttribute('aria-label','Inicio'+(n?', '+n+(n===1?' alerta':' alertas'):''))}
 /* ---------- cierre de mes ---------- */
+function clHTML(m,det){const nmv=MOV.filter(x=>gOfDate(x.d)===m.g).length,al=alerts([m]),na=al?al.length:0,pe=Math.abs(m.pend)<.005;
+ const row=(ok,t,sx)=>'<div class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b>'+t+'<span>'+sx+'</span></div>';
+ let s='<div class="cl">'+row(nmv>0||m.fc,'Movimientos registrados',m.fc?'previsión':nmv+' este mes')+row(al===null||na===0,'Alertas revisadas',al===null?'previsión':na?na+' por revisar':'sin alertas')+'</div>';
+ if(det&&na)s+='<div class="clal">'+al.sort((x,y)=>y.lv-x.lv).map(x=>'<div><i style="background:'+x.c.c+'"></i>'+esc(x.t)+'</div>').join('')+'</div>';
+ s+='<div class="cl">'+row(pe,'Sobrante repartido',pe?'nada pendiente':(m.pend>0?eur(m.pend)+' sin repartir':'repartido de más: '+eur(-m.pend)))+'</div>';
+ if(m.pend>.005)s+='<div class="eb" style="margin-top:0;margin-bottom:12px"><button class="pillbtn" data-d="1">Todo a la entrada</button><button class="pillbtn" data-d=".5">Mitad y mitad</button><button class="pillbtn" data-d="0">Todo a inversiones</button></div>';
+ else if(m.rh+m.rc>.005)s+='<div class="eb" style="margin-top:0;margin-bottom:12px"><button class="pillbtn" data-d="x">Deshacer reparto</button></div>';
+ return {s,na,pe}}
 function cierre(){const b=$('clBody');
  if(st.scope!=='mes'){b.innerHTML='<p class="sub">Elige un mes concreto (selector «Mes») para cerrarlo.</p>';return}
- const m=M[st.idx],nmv=MOV.filter(x=>gOfDate(x.d)===m.g).length,al=alerts([m]),na=al?al.length:0,pe=Math.abs(m.pend)<.005;
- const row=(ok,t,s)=>'<div class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b>'+t+'<span>'+s+'</span></div>';
- let s='<div class="cl">'+row(nmv>0||m.fc,'Movimientos registrados',m.fc?'previsión':nmv+' este mes')+row(al===null||na===0,'Alertas revisadas',al===null?'previsión':na?na+' por revisar':'sin alertas')+row(pe,'Sobrante repartido',pe?'nada pendiente':(m.pend>0?eur(m.pend)+' sin repartir':'repartido de más: '+eur(-m.pend)))+'</div>';
- if(m.pend>.005)s+='<div class="eb" style="margin-top:0"><button class="pillbtn" data-d="1">Todo a la entrada</button><button class="pillbtn" data-d=".5">Mitad y mitad</button><button class="pillbtn" data-d="0">Todo a inversiones</button></div>';
- else if(m.rh+m.rc>.005)s+='<div class="eb" style="margin-top:0"><button class="pillbtn" data-d="x">Deshacer reparto</button></div>';
- b.innerHTML=s}
-$('clBody').onclick=e=>{const bt=e.target.closest('button[data-d]');if(!bt||st.scope!=='mes')return;const m=M[st.idx],o=OV[m.g]=OV[m.g]||{};
+ b.innerHTML=clHTML(M[st.idx]).s;if(!$('clSheet').hidden)clSheetUI()}
+function clDist(e){const bt=e.target.closest('button[data-d]');if(!bt||st.scope!=='mes')return;const m=M[st.idx],o=OV[m.g]=OV[m.g]||{};
  if(bt.dataset.d==='x'){o.rh=0;o.rc=0}else{const f=+bt.dataset.d,e0=eff(m.g),p=m.pend,r2=v=>Math.round(v*100)/100;o.rh=r2(e0.rh+p*f);o.rc=r2(e0.rc+p*(1-f))}
- refreshAll();saveAll();buildEdit()};
+ refreshAll();saveAll();buildEdit()}
+$('clBody').onclick=clDist;
+/* hoja «Cerrar mes»: comprobaciones, reparto y efecto en la fecha antes de confirmar */
+function clSheetUI(){if(st.scope!=='mes')return closeCl();const m=M[st.idx],g=m.g,{s:cs,na,pe}=clHTML(m,1);
+ $('clTitle').textContent='Cerrar '+m.full.toLowerCase();
+ let sum='';const r=m.real.hipoteca,mt=m.meta.hipoteca;
+ if(mt>0.5||r>0.5)sum+='Este mes apartas <b>'+eur(r,0)+'</b> para la entrada'+(mt>0.5?' de '+eur(mt,0)+' previstos':'')+'. ';
+ if(CFG.goal>0){const A=series({nohouse:1}),R=series({nohouse:1,realG:g}),h0=A.hit,h1=R.hit;
+  if(h1!==null&&h1<=gNow())sum+='Ya tienes la entrada.';
+  else if(h1===null)sum+=(h0===null?'Al ritmo actual no llegas antes de 2050.':'Al cerrar así, la entrada pasa a <b>después de 2050</b>.');
+  else if(h0===null||h1===h0)sum+='La fecha estimada queda en <b>'+dstr(h1).toLowerCase()+'</b>.';
+  else sum+='Al cerrar así, la fecha estimada pasa a <b>'+dstr(h1).toLowerCase()+'</b> ('+(h1>h0?'se retrasa ':'se adelanta ')+spanTxt(h1-h0)+').'}
+ $('clSBody').innerHTML=(sum?'<p class="clsum">'+sum+'</p>':'')+cs;
+ const issues=na>0||!pe;$('clDo').textContent=issues?'Cerrar igualmente':'Cerrar mes'}
+function openCl(){if(locked||st.scope!=='mes')return;clSheetUI();$('clSheet').hidden=false;document.body.classList.add('sh-open');setTimeout(()=>$('clDo').focus({preventScroll:true}),80)}
+function closeCl(){$('clSheet').hidden=true;document.body.classList.remove('sh-open')}
+$('clSBody').onclick=clDist;$('clX').onclick=closeCl;$('clBg').onclick=closeCl;$('clLater').onclick=closeCl;
+$('clDo').onclick=()=>{const g=curG();closeCl();if(!isClosed(g))toggleClose(g)};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('clSheet').hidden)closeCl()});
+/* aviso de fin de mes (desde el día 28, y la primera semana para el mes anterior) */
+function cmTarget(){const d=new Date().getDate(),now=gNow();if(d>=28&&!isClosed(now))return now;const p=now-1;if(d<=7&&p>=0&&!isClosed(p))return p;return -1}
+function cmUI(){const B=$('cmBanner');if(!B)return;let sn='';try{sn=localStorage.getItem('plan-cm')||''}catch(e){}
+ const g=cmTarget(),show=g>=0&&!OB&&!isFresh()&&hasInc()&&sn!==todayStr();B.hidden=!show;B.dataset.g=g;
+ if(show)$('cmTxt').innerHTML=(g===gNow()?'Fin de mes. ':'')+'Cierra <b>'+dstr(g).toLowerCase()+'</b> en un minuto: revisa los avisos, reparte lo que sobró y mira cómo queda la fecha de la entrada.'}
+function goMonth(g){if(st.scope!=='mes')setScope('mes');st.idx=g%12;setYear(Math.floor(g/12))}
+$('cmDo').onclick=()=>{const g=+$('cmBanner').dataset.g;if(g<0)return;goMonth(g);openCl()};
+$('cmLater').onclick=()=>{try{localStorage.setItem('plan-cm',todayStr())}catch(e){}cmUI()};
 /* ---------- movimientos ---------- */
 function movUI(){const y0=st.year*12,L=MOV.filter(x=>{const g=gOfDate(x.d);return g>=y0&&g<y0+12}).sort((a,b)=>b.d.localeCompare(a.d));
  const S=$('mvSum');S.innerHTML='';const tot={};L.forEach(x=>tot[x.k]=(tot[x.k]||0)+x.a);
  if(!L.length){const d=document.createElement('div');d.textContent='Sin movimientos en '+yTxt()+'.';S.appendChild(d)}
  CATS.forEach(c=>{if(tot[c.k]===undefined)return;const d=document.createElement('div'),i=document.createElement('i');i.style.background=c.c;d.appendChild(i);d.appendChild(document.createTextNode(c.s+': '+sgn(tot[c.k])));S.appendChild(d)});
- const T=$('mvTbl');T.innerHTML='';
- if(L.length){const th=document.createElement('thead');th.innerHTML='<tr><th>Fecha</th><th>Categoría</th><th>Nota</th><th>Importe</th><th></th></tr>';T.appendChild(th);
-  const tb=document.createElement('tbody');L.forEach(x=>{const c=catOf(x.k)||{c:'#888',n:x.k},tr=document.createElement('tr');tr.style.cursor='default';
-   const td=(t)=>{const e=document.createElement('td');e.textContent=t;tr.appendChild(e);return e};
-   td(x.d.split('-').reverse().join('/'));const tc=td('');const dot=document.createElement('span');dot.className='dotc';dot.style.background=c.c;tc.appendChild(dot);tc.appendChild(document.createTextNode(c.n));
-   td(x.n);const ta=td(sgn(x.a));ta.className=x.a<0?'neg':'';
-   const tx=document.createElement('td'),bt=document.createElement('button');bt.className='mx';bt.textContent='×';bt.title='Borrar';bt.setAttribute('aria-label','Borrar movimiento');bt.onclick=()=>{if(isClosed(gOfDate(x.d))){$('mvMsg').textContent='Ese mes está cerrado: reábrelo para borrar.';return}const at=MOV.findIndex(m=>m.id===x.id);if(at<0)return;const old=MOV[at];MOV.splice(at,1);refreshAll();saveAll();undoToast('Movimiento borrado',()=>{MOV.splice(Math.min(at,MOV.length),0,old);refreshAll();saveAll()})};tx.appendChild(bt);tr.appendChild(tx);tb.appendChild(tr)});T.appendChild(tb)}}
+ const T=$('mvList');T.innerHTML='';
+ const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],hoy=todayStr(),ay=(()=>{const t=new Date();t.setDate(t.getDate()-1);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+ const dayTxt=d=>{if(d===hoy)return 'Hoy';if(d===ay)return 'Ayer';const [y,mo,da]=d.split('-').map(Number),t=new Date(y,mo-1,da);return DOW[t.getDay()]+' '+da+' '+MES[mo-1]+(y!==new Date().getFullYear()?' '+y:'')};
+ let day=null;
+ L.forEach(x=>{const c=catOf(x.k)||{c:'#888',n:x.k};
+  if(x.d!==day){day=x.d;const h=document.createElement('div');h.className='mvd';h.textContent=dayTxt(x.d);T.appendChild(h)}
+  const r=document.createElement('div');r.className='mvr';
+  r.innerHTML='<span class="dotc" style="background:'+c.c+'"></span><span class="mt"><b>'+esc(c.n)+'</b>'+(x.n?'<span>'+esc(x.n)+'</span>':'')+'</span><span class="ma'+(x.a<0?' neg':'')+'">'+sgn(x.a)+'</span>';
+  const bt=document.createElement('button');bt.className='mx';bt.textContent='×';bt.title='Borrar';bt.setAttribute('aria-label','Borrar movimiento: '+c.n+' '+sgn(x.a));bt.onclick=()=>{if(isClosed(gOfDate(x.d))){$('mvMsg').textContent='Ese mes está cerrado: reábrelo para borrar.';return}const at=MOV.findIndex(m=>m.id===x.id);if(at<0)return;const old=MOV[at];MOV.splice(at,1);refreshAll();saveAll();undoToast('Movimiento borrado',()=>{MOV.splice(Math.min(at,MOV.length),0,old);refreshAll();saveAll()})};r.appendChild(bt);T.appendChild(r)})}
 /* ---------- objetivos ---------- */
 const GSRC={hipoteca:['Hipoteca','var(--hipoteca)'],emergencia:['Emergencia','var(--emergencia)'],crypto:['Inversiones','var(--crypto)'],own:['Aporte propio','var(--experiencias)']};
 function goalCalc(gl){const now=gNow(),T=gl.target||0;let s=(+gl.saved0||0)+(gl.src!=='own'?((CFG.base||{})[gl.src]||0):0),nowV=s,hit=null,fut=0,nf12=0;
@@ -1246,8 +1301,8 @@ const curG=()=>st.year*12+(st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:0)
 function lockUI(){const b=$('qLock');if(!b)return;const mes=st.scope==='mes';b.hidden=!mes;if(mes)b.textContent=isClosed(curG())?'Reabrir mes':'Cerrar mes'}
 function noteUI(){const t=$('nNote'),mes=st.scope==='mes';t.disabled=!mes;if(document.activeElement!==t)t.value=mes?((CFG.notes||{})[curG()]||''):'';t.placeholder=mes?'Apunta algo de este mes: vacaciones, paga extra, imprevistos…':'Elige un mes concreto para escribir su nota.'}
 $('nNote').oninput=()=>{if(st.scope!=='mes')return;CFG.notes=CFG.notes||{};const v=$('nNote').value.slice(0,300);if(v.trim())CFG.notes[curG()]=v;else delete CFG.notes[curG()];saveAll();closedUI();achSoon()};
-function toggleClose(g){CFG.closed=CFG.closed||{};if(isClosed(g))delete CFG.closed[g];else CFG.closed[g]=true;saveAll();lockUI();closedUI();buildEdit();movUI();render();achSoon()}
-$('qLock').onclick=()=>toggleClose(curG());
+function toggleClose(g){CFG.closed=CFG.closed||{};if(isClosed(g))delete CFG.closed[g];else CFG.closed[g]=true;saveAll();lockUI();closedUI();buildEdit();movUI();render();proj();achSoon();cmUI()}
+$('qLock').onclick=()=>{const g=curG();if(isClosed(g)){toggleClose(g);toast({c:'#7cc8f0',i:'↺',s:'Mes reabierto',t:dstr(g)})}else openCl()};
 function closedUI(){const R=ALL.filter(m=>!m.fc);let prev=null;
  const rows=R.map(m=>{const s=m.real.hipoteca+m.real.emergencia+m.real.crypto,t=m.ing?s/m.ing*100:0,d=prev==null?null:s-prev;prev=s;const nt=(CFG.notes||{})[m.g];
   return '<tr><td>'+m.full+(isClosed(m.g)?' <span class="tag ok">cerrado</span>':'')+'</td><td>'+eur(m.ing,0)+'</td><td>'+eur(s,0)+'</td><td>'+nf(t,0)+' %</td><td class="'+(d==null?'':d>=0?'pos':'neg')+'">'+(d==null?'—':sgn(d,0))+'</td><td>'+(nt?esc(nt.slice(0,40)):'')+'</td><td><button class="pillbtn" data-g="'+m.g+'">'+(isClosed(m.g)?'Reabrir':'Cerrar')+'</button></td></tr>'});
@@ -1275,11 +1330,12 @@ $('emM').oninput=()=>{const v=parseFloat($('emM').value);if(!(v>=.5&&v<=36))retu
 
 /* ---------- añadir movimiento rápido ---------- */
 let qK=null,qS=1,locked=false;
-function setSign(s){qS=s;$('qS1').setAttribute('aria-pressed',s>0);$('qS2').setAttribute('aria-pressed',s<0)}
-function pickCat(k){qK=k;[...$('qCats').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const sv=(catOf(k)||{}).t==='save';$('qS1').textContent=sv?'Aportación':'Gasto';$('qS2').textContent=sv?'Retirada':'Devolución';setSign(k==='emergencia'?-1:1)}
+function setSign(s){qS=s;$('qS1').setAttribute('aria-pressed',s>0);$('qS2').setAttribute('aria-pressed',s<0);qLbl()}
+function qLbl(){const a=parseFloat($('qAmt').value),sv=(catOf(qK)||{}).t==='save',w=sv?(qS<0?'retirada':'aportación'):(qS<0?'devolución':'gasto'),b=$('qSave');b.textContent='Guardar '+w+(a>0?' de '+eur(a,2):'');b.classList.toggle('wd',sv&&qS<0)}
+function pickCat(k){qK=k;[...$('qCats').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const sv=(catOf(k)||{}).t==='save';$('qS1').textContent=sv?'Aportación':'Gasto';$('qS2').textContent=sv?'Retirada':'Devolución';setSign(1)}
 function openSheet(){if(locked)return;$('sheet').hidden=false;document.body.classList.add('sh-open');
  $('qCats').innerHTML=CATS.map(c=>'<button type="button" class="qc" data-k="'+c.k+'" style="--c:'+c.c+'"><i></i>'+c.s+'</button>').join('');
- pickCat(CFG.lastCat&&CATS.some(c=>c.k===CFG.lastCat)?CFG.lastCat:CATS[0].k);$('qDate').value=todayStr();$('qAmt').value='';$('qNote').value='';$('qMsg').textContent='';setTimeout(()=>$('qAmt').focus(),80)}
+ pickCat(CFG.lastCat&&CATS.some(c=>c.k===CFG.lastCat)?CFG.lastCat:CATS[0].k);$('qDate').value=todayStr();$('qAmt').value='';$('qNote').value='';$('qMsg').textContent='';qLbl();setTimeout(()=>$('qAmt').focus(),80)}
 function closeSheet(){$('sheet').hidden=true;document.body.classList.remove('sh-open')}
 $('fab').onclick=openSheet;$('mvAdd').onclick=openSheet;$('shX').onclick=closeSheet;$('shBg').onclick=closeSheet;
 $('qCats').onclick=ev=>{const b=ev.target.closest('button[data-k]');if(b)pickCat(b.dataset.k)};$('qS1').onclick=()=>setSign(1);$('qS2').onclick=()=>setSign(-1);
@@ -1289,6 +1345,7 @@ $('qSave').onclick=()=>{const d=$('qDate').value,a=parseFloat($('qAmt').value),m
  if(isClosed(g)){msg.textContent='Ese mes está cerrado. Reábrelo en Historial → Meses cerrados.';return}
  MOV.push({id:rid(),d,k:qK,a:a*qS,n:$('qNote').value.trim().slice(0,80)});CFG.lastCat=qK;const yy=Math.floor(g/12);if(yy!==st.year)st.year=yy;
  const c=catOf(qK);closeSheet();refreshAll();buildEdit();saveAll();toast({c:c.c,i:'✓',s:'Movimiento guardado',t:c.n+' · '+(qS<0?'−':'')+eur(a,2)})};
+$('qAmt').addEventListener('input',qLbl);
 ['qAmt','qNote'].forEach(id=>$(id).addEventListener('keydown',ev=>{if(ev.key==='Enter')$('qSave').click()}));
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sheet').hidden)closeSheet()});
 
@@ -1404,12 +1461,13 @@ function heroUI(){const H=$('homeCard');if(!H)return;document.body.classList.tog
  let s='<h2>Entrada de la casa</h2><b class="hbig">'+big+'</b><span class="hsub">'+sub+'</span>'+
   '<div class="hprog"><span><b>'+eur(have,0)+'</b> de '+eur(goal,0)+'</span><span>'+nf(p,0)+' %</span></div><div class="hgbar" role="progressbar" aria-label="Ahorrado para la entrada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p)+'"><div style="width:'+p+'%"></div></div>'+
   '<div class="htr" id="hTr"></div>';
- const m=ALL[now];
+ const m=ALL[now],cl=isClosed(now);
  if(m.fc)s+='<p class="hmes">Este mes aún no has apuntado nada para la entrada. Hazlo con el botón <b>+</b>.</p>';
  else if(m.meta.hipoteca>0.5){const r=m.real.hipoteca,mt=m.meta.hipoteca;
   if(r>=mt-.5)s+='<p class="hmes">Este mes: <b>'+eur(r,0)+'</b> de '+eur(mt,0)+' previstos. Vas al día.</p>';
-  else{const B=series({nohouse:1,fixG:now}),d=(hit===null?NM:hit)-(B.hit===null?NM:B.hit);
-   s+='<p class="hmes">Este mes llevas <b>'+eur(r,0)+'</b> de '+eur(mt,0)+' previstos'+(d>0&&B.hit!==null?'. Si se queda así, la fecha se retrasa <b>'+spanTxt(d)+'</b>.':'.')+'</p>'}}
+  else if(cl)s+='<p class="hmes">Mes cerrado con <b>'+eur(r,0)+'</b> de '+eur(mt,0)+' previstos para la entrada.</p>';
+  else{const R=series({nohouse:1,realG:now}),d=(R.hit===null?NM:R.hit)-(hit===null?NM:hit);
+   s+='<p class="hmes">Este mes llevas <b>'+eur(r,0)+'</b> de '+eur(mt,0)+'. La fecha cuenta con que apartes los <b>'+eur(mt-r,0)+'</b> que faltan antes de cerrar el mes'+(d>0&&hit!==null?'; si cierras sin apartarlos, se retrasa <b>'+spanTxt(d)+'</b>':'')+'.</p>'}}
  const w=CFG.want;
  if(w>now&&!(hit!==null&&hit<=now)){if(hit!==null&&hit<=w)s+='<p class="hmes">Vas por delante de tu fecha deseada ('+dstr(w).toLowerCase()+').</p>';
   else{const n=ALL.slice(now+1,w+1).filter(x=>x.fc).length,need=n?(goal-A.Hm[w])/n:0;if(need>0.5)s+='<p class="hmes">Para llegar en '+dstr(w).toLowerCase()+' tendrías que apartar <b>'+eur(need,0)+' más al mes</b>.</p>'}}
