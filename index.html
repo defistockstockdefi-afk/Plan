@@ -131,6 +131,11 @@ html.light .pt th{background:var(--s1)}
 @keyframes tout{to{opacity:0;transform:translateY(8px)}}
 @keyframes tring{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.9)}}
 @keyframes tdp{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.toast.undo{pointer-events:auto;margin-right:76px;max-width:calc(100vw - 100px);animation:tin .5s cubic-bezier(.2,.8,.2,1) both,tout .5s ease 5s forwards;padding:6px 6px 6px 18px}
+.toast.undo b{font-weight:600}.toast.undo button{min-height:44px;padding:0 16px;border-radius:14px;background:var(--s2);color:var(--tx);font-weight:700}
+@media(prefers-reduced-motion:reduce){.toast.undo{animation:tin .01s both,tout .3s ease 5s forwards}}
+@media(max-width:979px){body:not(.tab0) #ringcard>:is(.mode,.ring,.legend,.note,.hist){display:none}body:not(.tab0) #ringcard{padding-bottom:10px}
+#tabs{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -14px;padding:10px 14px 12px}}
 @media(prefers-reduced-motion:reduce){.toast{animation:tin .01s both,tout .3s ease 3.4s forwards}.toast .ti::after,.toast .dp{display:none}}
 .lv{display:flex;gap:16px;align-items:center;margin-bottom:16px}.lv svg{width:92px;height:92px;flex:none}.lv h3{font-size:22px;font-weight:700}.lv p{color:var(--mu);font-size:13px;margin-top:3px}
 .ach{display:grid;gap:8px}
@@ -289,7 +294,7 @@ html.light .pt th{background:var(--s1)}
             @media(min-width:640px){.mf .wide{grid-column:span 3}}
             .mf input[type=date]{color-scheme:dark}
             .mf .go{display:flex;align-items:stretch}.mf .go button{flex:1;border-radius:16px;background:var(--suscripciones);color:#111;font-weight:700;padding:10px}
-            .mx{background:none;color:var(--mu);width:28px;height:28px;border-radius:50%}.mx:hover{color:var(--bad);background:rgba(255,122,122,.12)}
+            .mx{background:none;color:var(--mu);width:44px;height:44px;margin:-8px;border-radius:50%;font-size:18px}.mx:hover{color:var(--bad);background:rgba(255,122,122,.12)}
             #mvTbl td:nth-child(3){text-align:left;white-space:normal;color:var(--mu);max-width:200px;overflow:hidden;text-overflow:ellipsis}
             .dotc{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
           </style>
@@ -338,7 +343,7 @@ html.light .pt th{background:var(--s1)}
           @media(min-width:640px){.cf{grid-template-columns:repeat(4,1fr)}}
           .fld{display:block;background:var(--s2);border-radius:16px;padding:10px 14px;min-width:0}
           .fld span{display:block;color:var(--mu);font-size:12px;margin-bottom:2px}
-          .fld input[type=number],.fld input[type=text],.fld input[type=date],.fld select{width:100%;background:none;border:0;color:var(--tx);font:600 18px Inter,system-ui,sans-serif;padding:2px 0;outline:none;-webkit-appearance:none;appearance:none;min-width:0}
+          .fld input[type=number],.fld input[type=text],.fld input[type=date],.fld input[type=password],.fld select{width:100%;background:none;border:0;color:var(--tx);font:600 18px Inter,system-ui,sans-serif;padding:2px 0;outline:none;-webkit-appearance:none;appearance:none;min-width:0}
           .fld input::placeholder{color:#5d5d64;font-weight:500}
           .fld select option{background:#222225}
           .fld:focus-within{box-shadow:0 0 0 2px var(--kc,var(--crypto))}
@@ -503,7 +508,7 @@ html.light .pt th{background:var(--s1)}
         <h2>Ajustes y seguridad</h2>
         <div class="cf"><label class="fld"><span>Apariencia</span><select id="thSel"><option value="dark">Oscuro</option><option value="light">Claro</option><option value="auto">Automático (según el móvil)</option></select></label></div>
         <p class="sub" id="pinTxt" style="margin:0 0 10px"></p>
-        <div class="cf"><label class="fld" id="pinOldW"><span>PIN actual</span><input id="pinOld" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="fld"><span>Nuevo PIN (4 cifras)</span><input id="pinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="fld"><span>Repite el PIN</span><input id="pinNew2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+        <div class="cf"><label class="fld" id="pinOldW"><span>PIN actual</span><input id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label><label class="fld"><span>Nuevo PIN (4 cifras)</span><input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label><label class="fld"><span>Repite el PIN</span><input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label></div>
         <div class="eb" style="margin-top:0"><button class="pillbtn" id="pinSet">Guardar PIN</button><button class="pillbtn" id="pinOff">Quitar PIN</button></div>
         <p class="sub" id="pinMsg" style="margin-top:10px"></p>
       </section>
@@ -521,7 +526,7 @@ html.light .pt th{background:var(--s1)}
       </section>
       <section class="card" id="ioCard">
         <h2>Copia de seguridad e importación</h2>
-        <p class="sub" style="margin:-6px 0 12px">Descarga tus datos, o importa una copia JSON propia o un Excel con el mismo formato que el tuyo (hojas Julio…Junio). Importar suma tus datos a lo que ya tengas.</p>
+        <p class="sub" style="margin:-6px 0 12px">Descarga tus datos, o importa una copia JSON propia o un Excel con el mismo formato que el tuyo (hojas Julio…Junio). Importar una copia JSON <b>reemplaza</b> tus movimientos y objetivos por los de la copia; un Excel reemplaza los meses que contenga. Te pediremos confirmación y podrás deshacerlo.</p>
         <div class="eb" style="margin-top:0"><button class="pillbtn" id="xJson">Descargar copia (JSON)</button><button class="pillbtn" id="xCsv">Descargar plan (CSV)</button><button class="pillbtn" id="xPdfM">Informe PDF del mes</button><button class="pillbtn" id="xPdfY">Informe PDF del año</button><label class="pillbtn" for="iFile" style="cursor:pointer">Importar JSON o Excel</label><input type="file" id="iFile" accept=".json,.xlsx" hidden></div>
         <div class="eb"><button class="pillbtn" id="xCopy">Copiar copia (texto)</button><button class="pillbtn" id="xPaste">Importar texto pegado</button></div>
         <textarea id="pasteBox" placeholder="Aquí aparece la copia en texto, o pega una copia para importarla" aria-label="Copia en texto"></textarea>
@@ -765,6 +770,7 @@ function unpackCfg(c){if(!c||typeof c!=='object')return;
  if(c.ach&&typeof c.ach==='object'&&!Array.isArray(c.ach)){const o={};Object.keys(c.ach).slice(0,300).forEach(id=>{const a=c.ach[id];if(!/^[\w-]{1,40}$/.test(id)||!a||typeof a!=='object')return;
   o[id]={d:/^\d{4}-\d{2}-\d{2}$/.test(a.d)?a.d:todayStr(),g:a.g!=null&&isFinite(a.g)?Math.round(+a.g):null,n:cleanName(a.n||id,60),x:cleanName(a.x||'',120),p:Math.max(0,Math.min(1000,Math.round(+a.p||0))),i:'★◆●▲■✓'.includes(a.i)&&a.i?String(a.i).slice(0,1):'★',c:/^var\(--[a-z0-9]{2,13}\)$/.test(a.c)?a.c:'var(--crypto)'}});CFG.ach=o}
  if(typeof c.achInit==='boolean')CFG.achInit=c.achInit;if(isFinite(c.lv))CFG.lv=+c.lv;
+ if(isFinite(c.pts))CFG.pts=Math.round(+c.pts);if(c.pmap&&typeof c.pmap==='object'&&!Array.isArray(c.pmap)){const o={};Object.keys(c.pmap).forEach(k=>{if(/^\d{1,3}$/.test(k)&&isFinite(c.pmap[k]))o[k]=+c.pmap[k]});CFG.pmap=o}
  if(['dark','light','auto'].includes(c.theme))CFG.theme=c.theme;if(typeof c.pin==='string'&&(c.pin===''||/^[0-9a-f]{64}$/.test(c.pin)))CFG.pin=c.pin;
  ['lastBackup','firstSeen','bkSnooze'].forEach(k=>{if(typeof c[k]==='string'&&(c[k]===''||/^\d{4}-\d{2}-\d{2}$/.test(c[k])))CFG[k]=c[k]});
  if(c.closed&&typeof c.closed==='object'&&!Array.isArray(c.closed)){const o={};Object.keys(c.closed).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&c.closed[k])o[k]=true});CFG.closed=o}
@@ -808,14 +814,14 @@ function twoStep(btn,fn){let t=null,txt=btn.textContent;btn.addEventListener('cl
 const track=$('track'),slides=[...track.children],tabs=[...$('tabs').children],dots=[...$('dots').children];
 st.tab=0;
 function fitTab(){const s=slides[st.tab];if(s)track.style.height=s.offsetHeight+'px'}
-function markTab(){tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===st.tab);b.tabIndex=i===st.tab?0:-1});dots.forEach((d,i)=>{d.classList.toggle('on',i===st.tab);d.style.setProperty('--tc',TC[i])});
+function markTab(){document.body.classList.toggle('tab0',st.tab===0);tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===st.tab);b.tabIndex=i===st.tab?0:-1});dots.forEach((d,i)=>{d.classList.toggle('on',i===st.tab);d.style.setProperty('--tc',TC[i])});
  const b=tabs[st.tab],bar=$('tabs');bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
 function goTab(i,smooth=true){st.tab=Math.max(0,Math.min(tabs.length-1,i));markTab();fitTab();
  track.scrollTo({left:st.tab*track.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
 let scT;track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/(track.clientWidth||1));if(i!==st.tab&&i>=0&&i<tabs.length){st.tab=i;markTab();fitTab()}});
 const TC=['var(--hipoteca)','var(--suscripciones)','var(--emergencia)','var(--crypto)','var(--experiencias)','var(--fijos)','var(--ocio)','var(--hipoteca)','var(--crypto)'];
 const TI={res:0,mov:1,ing:2,eq:3,hist:4,proj:5,obj:6,edit:7,ach:8};
-tabs.forEach((b,i)=>{b.onclick=()=>goTab(i);b.style.setProperty('--tc',TC[i])});
+tabs.forEach((b,i)=>{b.onclick=()=>{goTab(i);if(innerWidth<980){const y=$('tabs').getBoundingClientRect().top;if(y<0||y>innerHeight*.5)setTimeout(()=>$('tabs').scrollIntoView({block:'start'}),0)}};b.style.setProperty('--tc',TC[i])});
 document.querySelectorAll('.card h2').forEach((e,i)=>e.style.setProperty('--h',['var(--hipoteca)','var(--emergencia)','var(--crypto)','var(--experiencias)','var(--ocio)','var(--suscripciones)','var(--fijos)','var(--hipoteca)','var(--emergencia)'][i%9]));
 $('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){goTab(st.tab+1);tabs[st.tab].focus()}else if(e.key==='ArrowLeft'){goTab(st.tab-1);tabs[st.tab].focus()}});
 const ro=new ResizeObserver(()=>fitTab());slides.forEach(s=>ro.observe(s));
@@ -903,7 +909,7 @@ function movUI(){const y0=st.year*12,L=MOV.filter(x=>{const g=gOfDate(x.d);retur
    const td=(t)=>{const e=document.createElement('td');e.textContent=t;tr.appendChild(e);return e};
    td(x.d.split('-').reverse().join('/'));const tc=td('');const dot=document.createElement('span');dot.className='dotc';dot.style.background=c.c;tc.appendChild(dot);tc.appendChild(document.createTextNode(c.n));
    td(x.n);const ta=td(sgn(x.a));ta.className=x.a<0?'neg':'';
-   const tx=document.createElement('td'),bt=document.createElement('button');bt.className='mx';bt.textContent='×';bt.title='Borrar';bt.setAttribute('aria-label','Borrar movimiento');bt.onclick=()=>{if(isClosed(gOfDate(x.d))){$('mvMsg').textContent='Ese mes está cerrado: reábrelo para borrar.';return}MOV=MOV.filter(m=>m.id!==x.id);refreshAll();saveAll()};tx.appendChild(bt);tr.appendChild(tx);tb.appendChild(tr)});T.appendChild(tb)}}
+   const tx=document.createElement('td'),bt=document.createElement('button');bt.className='mx';bt.textContent='×';bt.title='Borrar';bt.setAttribute('aria-label','Borrar movimiento');bt.onclick=()=>{if(isClosed(gOfDate(x.d))){$('mvMsg').textContent='Ese mes está cerrado: reábrelo para borrar.';return}const at=MOV.findIndex(m=>m.id===x.id);if(at<0)return;const old=MOV[at];MOV.splice(at,1);refreshAll();saveAll();undoToast('Movimiento borrado',()=>{MOV.splice(Math.min(at,MOV.length),0,old);refreshAll();saveAll()})};tx.appendChild(bt);tr.appendChild(tx);tb.appendChild(tr)});T.appendChild(tb)}}
 function mLabels(auto){const sv=(catOf($('mCat').value)||{}).t==='save';$('mSign').options[0].textContent=sv?'Aportación':'Gasto';$('mSign').options[1].textContent=sv?'Retirada':'Devolución';if(auto&&$('mCat').value==='emergencia')$('mSign').value='-1'}
 $('mCat').onchange=()=>mLabels(true);mLabels(false);
 $('mAdd').onclick=()=>{const d=$('mDate').value,a=parseFloat($('mAmt').value),msg=$('mvMsg');
@@ -931,7 +937,7 @@ function buildGoals(){const L=$('goList');L.innerHTML='';
  GOALS.forEach(gl=>{const el=document.createElement('div');el.className='goal';el.dataset.id=gl.id;el.style.setProperty('--gc',GSRC[gl.src][1]);
   el.innerHTML='<div class="gh"><i></i><input data-g="name" maxlength="60" aria-label="Nombre del objetivo"><button class="mx" aria-label="Borrar objetivo" title="Borrar">×</button></div><div class="gf"><label><span>Importe objetivo (€)</span><input type="number" step="any" inputmode="decimal" data-g="target"></label><label><span>Se alimenta de</span><select data-g="src">'+Object.keys(GSRC).map(k=>'<option value="'+k+'">'+GSRC[k][0]+'</option>').join('')+'</select></label><label><span>Ya ahorrado aparte (€)</span><input type="number" step="any" inputmode="decimal" data-g="saved0"></label><label class="gm"><span>Aporte mensual (€)</span><input type="number" step="any" inputmode="decimal" data-g="monthly"></label></div><div class="gbar"><div style="width:0"></div></div><div class="gout"></div>';
   el.querySelector('[data-g=name]').value=gl.name;el.querySelector('[data-g=target]').value=gl.target||'';el.querySelector('[data-g=src]').value=gl.src;el.querySelector('[data-g=saved0]').value=gl.saved0||'';el.querySelector('[data-g=monthly]').value=gl.monthly||'';
-  el.querySelector('.mx').onclick=()=>{GOALS=GOALS.filter(x=>x.id!==gl.id);buildGoals();saveAll()};L.appendChild(el)});
+  el.querySelector('.mx').onclick=()=>{const at=GOALS.findIndex(x=>x.id===gl.id);if(at<0)return;const old=GOALS[at];GOALS.splice(at,1);buildGoals();saveAll();achSoon();undoToast('Objetivo borrado',()=>{GOALS.splice(Math.min(at,GOALS.length),0,old);buildGoals();saveAll();achSoon()})};L.appendChild(el)});
  goalsOut()}
 $('goList').addEventListener('input',ev=>{const t=ev.target,el=t.closest('.goal');if(!el||!t.dataset.g)return;const gl=GOALS.find(x=>x.id===el.dataset.id);if(!gl)return;
  const f=t.dataset.g;if(f==='name')gl.name=t.value.slice(0,60);else if(f==='src'){gl.src=t.value;el.style.setProperty('--gc',GSRC[gl.src][1])}else gl[f]=parseFloat(t.value)||0;goalsOut();saveAll()});
@@ -940,6 +946,8 @@ $('gAdd').onclick=()=>addGoal('Nuevo objetivo','own');
 $('goQuick').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const [n,s]=b.dataset.q.split('|');addGoal(n,s)};
 /* ---------- importar / exportar ---------- */
 const ioMsg=t=>{$('ioMsg').textContent=t};
+function importGuard(what){if(!confirm(what+'\n\nSe guardará el estado actual para que puedas deshacerlo.'))return null;snapMake();return pack()}
+function importUndo(prev,msg){undoToast(msg,()=>{OV={};MOV=[];GOALS=[];unpack(prev);afterLoad();saveAll();ioMsg('Importación deshecha: tus datos vuelven a estar como antes.')})}
 async function saveFile(name,data){if(!(window.claude&&claude.use)){try{const bl=new Blob([data],{type:'application/octet-stream'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ioMsg('Archivo listo: '+name);return true}catch(e){ioMsg('No se pudo guardar el archivo.');return false}}try{const d=await claude.use('downloads');if(!d){ioMsg('La descarga no está disponible en esta vista. Usa «Copiar copia (texto)».');return false}await d.save({filename:name,data});ioMsg('Archivo listo: '+name);return true}catch(e){const c=e&&e.code;ioMsg(c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos. Usa «Copiar copia (texto)» o abre la página en el navegador.':'No se pudo guardar el archivo ('+(c||'error')+').');return false}}
 $('xJson').onclick=async()=>{if(await saveFile('plan-financiero-copia.json',JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG},null,1)))markBackup()};
 $('xCsv').onclick=()=>{const q=v=>String(+(+v).toFixed(2)).replace('.',','),hd=['Mes','Año','Previsión','Ingresos'];CATS.forEach(c=>{hd.push(c.n+' meta');hd.push(c.n+' real')});
@@ -947,6 +955,7 @@ $('xCsv').onclick=()=>{const q=v=>String(+(+v).toFixed(2)).replace('.',','),hd=[
  saveFile('plan-financiero.csv','\ufeff'+rows.join('\r\n'))};
 const loadXlsx=()=>window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s)});
 $('iFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ const prev=importGuard(/\.xlsx$/i.test(f.name)?'Importar este Excel reemplazará los meses que contenga (tus movimientos y objetivos se mantienen). ¿Continuar?':'Importar esta copia reemplazará tus movimientos y objetivos por los de la copia. ¿Continuar?');if(!prev){ioMsg('Importación cancelada.');return}
  try{
   if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text());if(!o||typeof o!=='object')throw new Error('x');if(o.mov)MOV=[];if(o.goals)GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}
   else if(/\.xlsx$/i.test(f.name)){ioMsg('Leyendo Excel…');await loadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let n=0;
@@ -954,8 +963,8 @@ $('iFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(
     const o={fijo:cv('C6'),variable:cv('C7'),pct:{},real:{},rh:cv('E26'),rc:cv('E27')};CATS.forEach((c,i)=>{o.pct[c.k]=cv('C'+(12+i));o.real[c.k]=cv('E'+(12+i))});OV[g]=o;n++});
    if(!n)throw new Error('sin hojas');ioMsg('Excel importado: '+n+' meses (julio a junio del primer año). Los movimientos y objetivos se mantienen.')}
   else throw new Error('tipo');
-  afterLoad();saveAll()}
- catch(e){ioMsg('No se pudo importar el archivo: comprueba que sea una copia JSON de esta página o un Excel con hojas Julio…Junio.')}};
+  afterLoad();saveAll();importUndo(prev,'Datos importados')}
+ catch(e){OV={};MOV=[];GOALS=[];unpack(prev);afterLoad();ioMsg('No se pudo importar el archivo (tus datos no han cambiado): comprueba que sea una copia JSON de esta página o un Excel con hojas Julio…Junio.')}};
 /* ---------- subidas de sueldo y modo discreto ---------- */
 const refFijo=()=>CFG.ref>0?CFG.ref:eff(gNow()).fijo;
 function raiseSync(from){const r=refFijo();if(from!=='eur')$('pRaise').value=CFG.raise?fv(CFG.raise):'';if(from!=='pct')$('pRaiseP').value=CFG.raise&&r?fv(CFG.raise/r*100):'';
@@ -1078,11 +1087,11 @@ const LVN=['Aprendiz','Ahorrador','Constante','Estratega','Maestro','Visionario'
 const lvName=l=>LVN[Math.min(l-1,LVN.length-1)];
 let ACH={L:[]},achT=null,toastQ=[],toasting=false;
 const fd=d=>String(d).split('-').reverse().join('/');
-function evalAch(){const R=ALL.filter(m=>!m.fc);
+function evalAch(){const R=ALL.filter(m=>!m.fc&&(m.ing>0||CATS.some(c=>m.real[c.k]>.005)));const pmap={},miss={};
  const met=m=>CATS.filter(c=>c.t==='save'?m.real[c.k]>=m.meta[c.k]-.005:m.real[c.k]<=m.meta[c.k]+.005).length,perf=m=>CATS.length>0&&met(m)===CATS.length;
  let mp=0,run=0,best=0,pg=-9,sr=null,cero=null,bM=null,bR=null,bS=null,nP=0;const when={},cum={hipoteca:0,emergencia:0,crypto:0},reach={hipoteca:{},emergencia:{},crypto:{}},gp={};
  const TH={hipoteca:[[1000,20],[2500,30],[5000,50],[10000,80],[25000,120],[50000,200]],emergencia:[[500,20],[1000,30],[2500,60],[5000,100]],crypto:[[500,15],[1000,25],[2500,50],[5000,80],[10000,120]]};
- R.forEach(m=>{const pm=10+5*met(m)+(perf(m)?20:0),sv=m.real.hipoteca+m.real.emergencia+m.real.crypto,rt=m.ing?sv/m.ing*100:0;mp+=pm;if(perf(m))nP++;if(!bM||pm>bM.v)bM={g:m.g,v:pm};if(!bR||rt>bR.v)bR={g:m.g,v:rt};if(!bS||sv>bS.v)bS={g:m.g,v:sv};
+ R.forEach(m=>{const pm=10+5*met(m)+(perf(m)?20:0);pmap[m.g]=pm;miss[m.g]=CATS.filter(c=>!(c.t==='save'?m.real[c.k]>=m.meta[c.k]-.005:m.real[c.k]<=m.meta[c.k]+.005)).map(c=>c.n);const sv=m.real.hipoteca+m.real.emergencia+m.real.crypto,rt=m.ing?sv/m.ing*100:0;mp+=pm;if(perf(m))nP++;if(!bM||pm>bM.v)bM={g:m.g,v:pm};if(!bR||rt>bR.v)bR={g:m.g,v:rt};if(!bS||sv>bS.v)bS={g:m.g,v:sv};
   if(perf(m)){run=(run>0&&m.g===pg+1)?run+1:1;pg=m.g}else run=0;best=Math.max(best,run);[1,3,6,12].forEach(n=>{if(run>=n&&when[n]==null)when[n]=m.g});
   Object.keys(cum).forEach(k=>{cum[k]+=m.real[k];TH[k].forEach(([t])=>{if(reach[k][t]==null&&cum[k]>=t)reach[k][t]=m.g})});
   if(CFG.goal>0)[25,50,75,100].forEach(p=>{if(gp[p]==null&&cum.hipoteca>=CFG.goal*p/100)gp[p]=m.g});
@@ -1112,11 +1121,13 @@ function evalAch(){const R=ALL.filter(m=>!m.fc);
  add('cust','A tu manera','Crea una partida propia.',10,'✓','var(--ocio)',nc,null,0,'Plan');
  add('mv10','Al detalle','Anota 10 movimientos.',20,'●','var(--suscripciones)',MOV.length>=10,null,MOV.length/10,'Plan');
  add('mv50','Contable','Anota 50 movimientos.',50,'●','var(--fijos)',MOV.length>=50,null,MOV.length/50,'Plan');
- return {L,mp,run,best,bM,bR,bS,nP}}
+ return {L,mp,run,best,bM,bR,bS,nP,pmap,miss}}
 function checkAch(){const E=evalAch(),fresh=[],first=!CFG.achInit;CFG.ach=CFG.ach||{};
  E.L.forEach(a=>{if(a.ok&&!CFG.ach[a.id]){CFG.ach[a.id]={d:todayStr(),g:a.g,n:a.n,x:a.d,p:a.pts,i:a.ico,c:a.col};fresh.push(a)}});
  CFG.achInit=true;E.ap=Object.keys(CFG.ach).reduce((s,k)=>s+(CFG.ach[k].p||0),0);E.total=E.mp+E.ap;ACH=E;
- const lv=LV(E.total);let ch=fresh.length>0;if(!first&&CFG.lv&&lv>CFG.lv)toastQ.push({t:'lv',lv});if(CFG.lv!==lv){CFG.lv=lv;ch=true}
+ const lv=LV(E.total);let ch=fresh.length>0;const op=CFG.pmap||{};
+ if(!first&&CFG.pts!=null&&E.total<CFG.pts){const g=Object.keys(op).find(k=>(E.pmap[k]||0)<op[k]),why=g!=null&&E.miss[g]&&E.miss[g].length?(E.miss[g].slice(0,2).join(' y ')+(E.miss[g].length>1?' no cumplen':' no cumple')+' su meta en '+dstr(+g)):'Un mes ha dejado de cumplir alguna partida';toastQ.push({t:'drop',d:CFG.pts-E.total,why})}
+ if(CFG.pts!==E.total||JSON.stringify(op)!==JSON.stringify(E.pmap)){CFG.pts=E.total;CFG.pmap=E.pmap;ch=true}if(!first&&CFG.lv&&lv>CFG.lv)toastQ.push({t:'lv',lv});if(CFG.lv!==lv){CFG.lv=lv;ch=true}
  if(!first)fresh.forEach(a=>toastQ.push({t:'a',a}));
  const b=$('ptsBtn');b.innerHTML='★ <b>'+E.total+'</b> pts <small>Nv '+lv+'</small>';
  if(ch)saveAll();showToasts();buildAch()}
@@ -1125,8 +1136,12 @@ function toast(o){const el=document.createElement('div');el.className='toast';el
  const pal=['var(--hipoteca)','var(--emergencia)','var(--experiencias)','var(--ocio)','var(--crypto)'];let dots='';
  for(let i=0;i<10;i++){const a=i/10*Math.PI*2,r=34+Math.random()*26;dots+='<i class="dp" style="--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-10).toFixed(0)+'px;background:'+pal[i%5]+';animation-delay:'+(i*30)+'ms"></i>'}
  el.innerHTML='<div class="ti">'+o.i+'</div><div><small>'+o.s+'</small><b>'+o.t+'</b></div>'+(o.p?'<em>+'+o.p+'</em>':'')+dots;$('toasts').appendChild(el);setTimeout(()=>el.remove(),3950)}
+function undoToast(msg,onUndo){const el=document.createElement('div');el.className='toast undo';el.setAttribute('role','status');el.style.setProperty('--c','var(--mu)');
+ const b=document.createElement('b');b.textContent=msg;const u=document.createElement('button');u.type='button';u.textContent='Deshacer';
+ let done=false;const kill=()=>{if(!done){done=true;el.remove()}};u.onclick=()=>{if(done)return;onUndo();kill()};
+ el.append(b,u);$('toasts').appendChild(el);setTimeout(kill,5500)}
 function showToasts(){if(toasting||!toastQ.length)return;toasting=true;const q=toastQ.shift();
- toast(q.t==='lv'?{c:'var(--ocio)',i:'▲',s:'Subes de nivel · '+q.lv,t:lvName(q.lv)}:{c:q.a.col,i:q.a.ico,s:'Logro conseguido',t:q.a.n,p:q.a.pts});
+ toast(q.t==='drop'?{c:'var(--suscripciones)',i:'▼',s:'−'+q.d+' pts',t:q.why}:q.t==='lv'?{c:'var(--ocio)',i:'▲',s:'Subes de nivel · '+q.lv,t:lvName(q.lv)}:{c:q.a.col,i:q.a.ico,s:'Logro conseguido',t:q.a.n,p:q.a.pts});
  setTimeout(()=>{toasting=false;showToasts()},4200)}
 function buildAch(){const E=ACH;if(!E.L||!$('achHead')||E.total==null)return;
  const tot=E.total,lv=LV(tot),lo=60*(lv-1)*(lv-1),hi=60*lv*lv,pr=Math.max(0,Math.min(1,(tot-lo)/(hi-lo))),C=2*Math.PI*38,u=Object.keys(CFG.ach).length;
@@ -1172,7 +1187,7 @@ $('bkDo').onclick=shareBackup;$('bkChip').onclick=shareBackup;
 $('bkLater').onclick=()=>{CFG.bkSnooze=todayStr();saveAll();bkUI()};
 $('xCopy').onclick=async()=>{const t=JSON.stringify({version:2,ov:OV,mov:MOV,goals:GOALS,cfg:CFG});$('pasteBox').value=t;
  try{await navigator.clipboard.writeText(t);ioMsg('Copia copiada al portapapeles: pégala en una nota o un mensaje a ti mismo.');markBackup()}catch(e){$('pasteBox').focus();$('pasteBox').select();ioMsg('Selecciona todo el texto de la caja y cópialo (el portapapeles está bloqueado aquí).');markBackup()}};
-$('xPaste').onclick=()=>{try{const o=JSON.parse($('pasteBox').value);if(!o||typeof o!=='object'||(!o.ov&&!o.mov&&!o.cfg))throw 0;if(o.mov)MOV=[];if(o.goals)GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});afterLoad();saveAll();ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.')}catch(e){ioMsg('El texto no es una copia válida de esta página.')}};
+$('xPaste').onclick=()=>{let prev=null;try{const o=JSON.parse($('pasteBox').value);if(!o||typeof o!=='object'||(!o.ov&&!o.mov&&!o.cfg))throw 0;prev=importGuard('Importar este texto reemplazará tus movimientos y objetivos por los de la copia. ¿Continuar?');if(!prev){ioMsg('Importación cancelada.');return}if(o.mov)MOV=[];if(o.goals)GOALS=[];unpack({ov:o.ov,mov:o.mov,goals:o.goals,cfg:o.cfg});afterLoad();saveAll();ioMsg('Copia importada: '+Object.keys(OV).length+' meses editados, '+MOV.length+' movimientos, '+GOALS.length+' objetivos.');importUndo(prev,'Copia importada')}catch(e){if(prev){OV={};MOV=[];GOALS=[];unpack(prev);afterLoad()}ioMsg('El texto no es una copia válida de esta página.')}};
 
 /* ---------- cerrar meses, notas, comparar años, fondo en meses ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
