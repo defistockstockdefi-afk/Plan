@@ -394,6 +394,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
             .pk{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:14px}
             @media(min-width:640px){.pk{grid-template-columns:repeat(4,1fr)}}
             .pt{max-height:340px;overflow-y:auto;margin:0 -6px}
+            .kh{font-size:13px;font-weight:600;color:var(--mu);margin:16px 0 8px}
             .pt table{min-width:640px}
             .pt th{position:sticky;top:0;background:var(--s1)}
           </style>
@@ -407,9 +408,10 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           </div>
           <p class="sub" style="margin:-4px 0 14px">Prueba cuánto adelantas la fecha apartando más cada mes. No cambia tu plan.</p>
                     <div class="chead"><h2 style="margin:0">Acumulado por año del plan</h2><div class="keys"><span><i style="background:var(--hipoteca)"></i>Entrada</span><span><i style="background:var(--crypto)"></i>Inversiones</span><span><i style="background:var(--emergencia)"></i>Emergencia</span><span>— — ¿y si…?</span></div></div>
-          <div class="pk" id="pKp"></div>
           <div class="chart" id="pCh"></div>
           <div class="pt" style="margin-top:14px"><table id="pTbl"></table></div>
+          <h3 class="kh">A largo plazo (junio de 2050)</h3>
+          <div class="pk" id="pKp"></div>
           <div class="chead" style="margin-top:4px"><h2 style="margin:0">Objetivo y ajustes generales</h2></div>
           <div class="cf">
             <label class="fld"><span>Necesito para la entrada (€)</span><input id="pGoal" type="number" inputmode="decimal" min="0" step="1000" placeholder="opcional"></label>
@@ -578,6 +580,12 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           .ei small{display:none}.er input{min-height:44px}
           @media(max-width:600px){.er{grid-template-columns:1fr 1fr;row-gap:6px;padding:10px 0}.er .en{grid-column:1/-1}.er.eh{display:none}.en span{white-space:normal}.ei small{display:block;color:var(--mu);font-size:12px;margin-bottom:3px}}
           .fld input[type=number]{font-size:18px}
+          #editCard:not(.adv) .er>.ei+.ei,#editCard:not(.adv) .er.eh span:nth-child(3){display:none}
+          #editCard:not(.adv) .er{grid-template-columns:minmax(0,1fr) 104px}
+          @media(max-width:600px){#editCard:not(.adv) .er{grid-template-columns:minmax(0,1fr) 120px}#editCard:not(.adv) .er .en{grid-column:auto}}
+          details.more{margin-top:14px;border-top:1px solid var(--bd);padding-top:6px}
+          details.more summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-weight:600;font-size:14px}
+          details.more summary small{color:var(--mu);font-weight:400;font-size:12px}
           .eb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
           .chk{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13px;margin:0 0 14px}
           .chk input{accent-color:var(--experiencias);width:16px;height:16px}
@@ -589,9 +597,11 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         <div class="eg" id="eIng"></div>
         <div id="eRows"></div>
         <p class="sub" id="ePct" style="margin:10px 0 14px"></p>
-        <div class="eg q" id="eReb"></div>
+        <details class="more" id="eMore"><summary>Más opciones <small>ajuste manual, reparto del sobrante y cambios en bloque</small></summary>
+        <div class="eg q" id="eReb" style="margin-top:12px"></div>
         <div class="eb"><button class="pillbtn" id="eCopy">Copiar % a todos los meses (hasta 2050)</button><button class="pillbtn" id="eReset">Restaurar este mes</button><button class="pillbtn" id="eResetAll">Volver al plan inicial</button><button class="pillbtn" id="eClear">Vaciar desde este mes hasta 2050</button></div>
         <p class="sub" style="margin-top:12px">Lo que pases de lo que sobró a la entrada o a inversiones se suma aparte de lo hecho.</p>
+        </details>
       </section>
 
       <section class="card" id="catCard">
@@ -901,7 +911,7 @@ async function initDb(){try{if(!(window.claude&&claude.use))return;const db=awai
 const nEdited=()=>Object.keys(OV).length;
 function badge(){const n=nEdited();$('edBadge').textContent=n?n+(n===1?' mes editado':' meses editados'):''}
 const fv=v=>String(+(+v).toFixed(2));
-function buildEdit(){const eg=st.year*12+(+$('eMes').value),e=eff(eg);$('eFc').checked=e.fc;$('eFcL').hidden=eg<=gNow();
+function buildEdit(){const eg=st.year*12+(+$('eMes').value),e=eff(eg);if(!$('eMore').open&&((e.rh||0)!==0||(e.rc||0)!==0||CATS.some(c=>OV[eg]&&OV[eg].real&&+OV[eg].real[c.k])))$('eMore').open=true;$('eFc').checked=e.fc;$('eFcL').hidden=eg<=gNow();
  $('eIng').innerHTML='<label class="fld"><span>Ingreso fijo (€)</span><input type="number" step="any" inputmode="decimal" data-f="fijo" value="'+fv(e.fijo)+'"></label><label class="fld"><span>Ingresos variables / extra (€)</span><input type="number" step="any" inputmode="decimal" data-f="variable" value="'+fv(e.variable)+'"></label><div class="fld"><span>Total ingresos</span><b id="eTot" style="font-size:18px"></b></div>';
  $('eRows').innerHTML='<div class="er eh"><span>Partida</span><span>% de ingresos</span><span>Ajuste manual (€)</span></div>'+CATS.map(c=>'<div class="er" style="--cc:'+c.c+'"><div class="en"><i style="background:'+c.c+'"></i><div><span>'+c.n+'</span><small data-meta="'+c.k+'"></small></div></div><label class="ei"><small>% de ingresos</small><input type="number" step="any" inputmode="decimal" aria-label="% de ingresos para '+c.n+'" data-f="pct" data-k="'+c.k+'" value="'+fv(e.pct[c.k]*100)+'"></label><label class="ei"><small>Ajuste manual (€)</small><input type="number" step="any" inputmode="decimal" aria-label="Ajuste manual de '+c.n+'" data-f="real" data-k="'+c.k+'" value="'+fv(e.real[c.k])+'"></label></div>').join('');
  $('eReb').innerHTML='<label class="fld"><span>De lo que sobró, a la entrada (€)</span><input type="number" step="any" inputmode="decimal" data-f="rh" value="'+fv(e.rh)+'"></label><label class="fld"><span>De lo que sobró, a inversiones (€)</span><input type="number" step="any" inputmode="decimal" data-f="rc" value="'+fv(e.rc)+'"></label><div class="fld"><span>Te sobró</span><b id="eExc" style="font-size:18px"></b></div><div class="fld"><span>Queda por repartir</span><b id="ePend" style="font-size:18px"></b></div>';
@@ -965,28 +975,30 @@ function series(o){const mr=Math.pow(1+(CFG.ret||0)/100,1/12)-1,inf=(CFG.infl||0
 const dstr=g=>FULL[g%12]+' '+calY(g);
 const spanTxt=n=>{n=Math.abs(n);const y=Math.floor(n/12),m=n%12;return (y?y+(y===1?' año':' años'):'')+(y&&m?' y ':'')+(m?m+(m===1?' mes':' meses'):(y?'':'0 meses'))};
 function proj(){const goal=CFG.goal||0,r=(CFG.ret||0)/100;
- const A=series({}),hasO=A.Y.some(p=>Math.abs(p.Ot)>.5),useB=(CFG.bx>0)||(CFG.bi!==100),B=useB?series({extra:CFG.bx,inv:CFG.bi}):null,Y=A.Y,f=A.f;
- let html=goal?(A.hit!==null?'<b class="big pos">'+dstr(A.hit)+'</b><p>Es cuando tu ahorro para la entrada llega a <b>'+eur(goal,0)+'</b> con el plan actual.</p>':'<b class="big neg">No llegas antes de 2050</b><p>A junio de 2050 tendrías <b>'+eur(f.H,0)+'</b>, por debajo de <b>'+eur(goal,0)+'</b>.</p>'):
+ const A=series({}),hs=houseOf(),end=hs?hs.g:(goal&&A.hit!==null?A.hit:null),endY=end===null?null:Math.floor(end/12),hAt=end===null?null:A.Hm[end],hasO=A.Y.some(p=>Math.abs(p.Ot)>.5),useB=(CFG.bx>0)||(CFG.bi!==100),B=useB?series({extra:CFG.bx,inv:CFG.bi}):null,Y=A.Y,f=A.f;
+ let html=goal?(A.hit!==null?'<b class="big pos">'+dstr(A.hit)+'</b><p>'+(A.hit<=gNow()?'Ya':'En '+spanTxt(A.hit-gNow())+',')+' tendrás <b>'+eur(A.Hm[A.hit],0)+'</b> para la entrada (objetivo '+eur(goal,0)+') con el plan actual.'+(hs?' Compra apuntada en '+dstr(hs.g).toLowerCase()+' con <b>'+eur(hAt,0)+'</b>.':'')+'</p>':'<b class="big neg">No llegas antes de 2050</b><p>A junio de 2050 tendrías <b>'+eur(f.H,0)+'</b>, por debajo de <b>'+eur(goal,0)+'</b>.</p>'):
   '<b class="big">'+eur(f.H,0)+'</b><p>Ahorro para la entrada a junio de 2050 con el plan actual'+(CFG.today?' (euros de hoy)':'')+'. Indica un objetivo para saber en qué mes lo alcanzas.</p>';
  if(B){const d=(a,b)=>(b-a>=0?'+':'−')+eur(Math.abs(b-a),0);
   let gtxt='';if(goal){gtxt=B.hit===null?' · no llega a tiempo':(A.hit===null?' · llegas en <b>'+dstr(B.hit)+'</b>':' · objetivo en <b>'+dstr(B.hit)+'</b> ('+(B.hit===A.hit?'sin cambio':spanTxt(B.hit-A.hit)+(B.hit<A.hit?' antes':' después'))+')')}
   html+='<p style="margin-top:10px"><b style="color:var(--experiencias)">¿Y si ahorro más?</b> ('+(CFG.bx>0?'+'+eur(CFG.bx,0)+'/mes para la entrada':'')+(CFG.bx>0&&CFG.bi!==100?', ':'')+(CFG.bi!==100?'inversiones al '+nf(CFG.bi,0)+' %':'')+'): entrada <b>'+eur(B.f.H,0)+'</b> ('+d(f.H,B.f.H)+'), inversiones <b>'+eur(B.f.Iv,0)+'</b> ('+d(f.Iv,B.f.Iv)+')'+gtxt+'.</p>'}
  $('pRes').innerHTML=html;
- $('pKp').innerHTML=[['Entrada en junio 2050',f.H,'var(--hipoteca)',0],['Inversiones aportado',f.Ic,'var(--crypto)',3],['Inversiones valor'+(r?' ('+nf(r*100,1)+' %/año)':''),f.Iv,'var(--crypto)',3],['Fondo emergencia',f.E,'var(--emergencia)',1]].concat(hasO?[['Otras / ahorro libre',f.Ot,'var(--ocio)',2]]:[]).map(x=>'<div class="kpi k'+x[3]+'" style="--a:'+x[2]+'"><span>'+x[0]+'</span><b>'+eur(x[1],0)+'</b></div>').join('');
+ $('pKp').innerHTML=[[end===null?'Entrada':'Entrada al '+(hs?'comprar':'llegar')+' ('+dstr(end).toLowerCase()+')',end===null?f.H:hAt,'var(--hipoteca)',0],['Inversiones aportado',f.Ic,'var(--crypto)',3],['Inversiones valor'+(r?' ('+nf(r*100,1)+' %/año)':''),f.Iv,'var(--crypto)',3],['Fondo emergencia',f.E,'var(--emergencia)',1]].concat(hasO?[['Otras / ahorro libre',f.Ot,'var(--ocio)',2]]:[]).map(x=>'<div class="kpi k'+x[3]+'" style="--a:'+x[2]+'"><span>'+x[0]+'</span><b>'+eur(x[1],0)+'</b></div>').join('');
  const el=$('pCh'),W=el.clientWidth||520,Ht=230,l=52,b=24,t=10,pw=W-l-10,ph=Ht-b-t,n=Y.length;
- const mx=Math.max(1000,Math.ceil(Math.max(f.H,f.Iv,f.E,goal,B?B.f.H:0,B?B.f.Iv:0)/5000)*5000),x=i=>l+(i+.5)*pw/n,y=v=>t+ph-v/mx*ph;
+ const mx=Math.max(1000,Math.ceil(Math.max(endY===null?f.H:hAt,f.Iv,f.E,goal,B?(endY===null?B.f.H:B.Hm[end]):0,B?B.f.Iv:0)/5000)*5000),x=i=>l+(i+.5)*pw/n,y=v=>t+ph-v/mx*ph;
  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Acumulado por año hasta 2050">';
  for(let g=0;g<=4;g++){const v=mx/4*g;s+='<line x1="'+l+'" x2="'+(W-6)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#fff" stroke-opacity=".06"/><text x="'+(l-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+mny(v)+'</text>'}
  if(goal)s+='<line x1="'+l+'" x2="'+(W-6)+'" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="var(--ocio)" stroke-dasharray="4 5" stroke-width="1.5"/><text x="'+(W-8)+'" y="'+(y(goal)-5)+'" text-anchor="end" style="fill:var(--ocio)">objetivo</text>';
  s+='<rect x="'+(x(st.year)-pw/n/2)+'" y="'+t+'" width="'+(pw/n)+'" height="'+ph+'" rx="8" fill="#fff" opacity=".06"/>';
  const line=(S,k,c,dash)=>'<path d="'+S.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[k]).toFixed(1)).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="3 5" opacity=".85"':'')+'/>';
- s+=line(Y,'E','var(--emergencia)')+line(Y,'Iv','var(--crypto)')+line(Y,'H','var(--hipoteca)');
- if(B)s+=line(B.Y,'Iv','var(--crypto)',1)+line(B.Y,'H','var(--hipoteca)',1);
+ const YH=endY===null?Y:Y.slice(0,endY+1);
+ s+=line(Y,'E','var(--emergencia)')+line(Y,'Iv','var(--crypto)')+line(YH,'H','var(--hipoteca)');
+ if(endY!==null&&YH.length)s+='<circle cx="'+x(endY).toFixed(1)+'" cy="'+y(YH[endY].H).toFixed(1)+'" r="5" fill="var(--hipoteca)"/>';
+ if(B)s+=line(B.Y,'Iv','var(--crypto)',1)+line(endY===null?B.Y:B.Y.slice(0,endY+1),'H','var(--hipoteca)',1);
  const step=n>12?4:1;Y.forEach((p,i)=>{if(i%step===step-1||i===n-1)s+='<text x="'+x(i)+'" y="'+(Ht-6)+'" text-anchor="middle">'+(p.y+2027)+'</text>';
   s+='<rect data-i="'+i+'" x="'+(x(i)-pw/n/2)+'" y="'+t+'" width="'+(pw/n)+'" height="'+(ph+b)+'" fill="transparent" style="cursor:pointer"/>'});
  el.innerHTML=s+'</svg>';
- el.querySelectorAll('rect[data-i]').forEach(rc=>{const i=+rc.dataset.i,p=Y[i],q=B?B.Y[i]:null;rc.onmousemove=e=>showTip(e,'<b>Jul '+(2026+i)+' – Jun '+(2027+i)+'</b>Entrada: '+eur(p.H,0)+(q?' (¿y si?: '+eur(q.H,0)+')':'')+'<br>Inversiones: '+eur(p.Iv,0)+(q?' (¿y si?: '+eur(q.Iv,0)+')':'')+'<br>Emergencia: '+eur(p.E,0)+(hasO?'<br>Otras: '+eur(p.Ot,0):''));rc.onmouseleave=hideTip;rc.onclick=()=>{hideTip();setYear(i)}});
- $('pTbl').innerHTML='<thead><tr><th>Año del plan</th><th>Ingresos año</th><th>Ahorro año</th><th>Entrada acum.</th><th>Inversiones</th><th>Emergencia</th>'+(hasO?'<th>Otras</th>':'')+'</tr></thead><tbody>'+Y.map((p,i)=>'<tr data-i="'+i+'" class="'+(i===st.year?'sel':'')+'"><td>'+(2026+i)+'/'+String(2027+i).slice(-2)+'</td><td>'+eur(p.inc,0)+'</td><td>'+eur(p.sv,0)+'</td><td>'+eur(p.H,0)+'</td><td>'+eur(p.Iv,0)+'</td><td>'+eur(p.E,0)+'</td>'+(hasO?'<td>'+eur(p.Ot,0)+'</td>':'')+'</tr>').join('')+'</tbody>';
+ el.querySelectorAll('rect[data-i]').forEach(rc=>{const i=+rc.dataset.i,p=Y[i],q=B?B.Y[i]:null;rc.onmousemove=e=>showTip(e,'<b>Jul '+(2026+i)+' – Jun '+(2027+i)+'</b>Entrada: '+(endY!==null&&i>endY?(hs?'comprada':'lograda')+' en '+dstr(end).toLowerCase():eur(p.H,0)+(q?' (¿y si?: '+eur(q.H,0)+')':''))+'<br>Inversiones: '+eur(p.Iv,0)+(q?' (¿y si?: '+eur(q.Iv,0)+')':'')+'<br>Emergencia: '+eur(p.E,0)+(hasO?'<br>Otras: '+eur(p.Ot,0):''));rc.onmouseleave=hideTip;rc.onclick=()=>{hideTip();setYear(i)}});
+ $('pTbl').innerHTML='<thead><tr><th>Año del plan</th><th>Ingresos año</th><th>Ahorro año</th><th>Entrada acum.</th><th>Inversiones</th><th>Emergencia</th>'+(hasO?'<th>Otras</th>':'')+'</tr></thead><tbody>'+Y.map((p,i)=>'<tr data-i="'+i+'" class="'+(i===st.year?'sel':'')+'"><td>'+(2026+i)+'/'+String(2027+i).slice(-2)+'</td><td>'+eur(p.inc,0)+'</td><td>'+eur(p.sv,0)+'</td><td>'+(endY!==null&&i>endY?'<span class="mu">✓ '+(hs?'comprada':'lograda')+'</span>':eur(p.H,0))+'</td><td>'+eur(p.Iv,0)+'</td><td>'+eur(p.E,0)+'</td>'+(hasO?'<td>'+eur(p.Ot,0)+'</td>':'')+'</tr>').join('')+'</tbody>';
  [...$('pTbl').querySelectorAll('tbody tr')].forEach(tr=>tr.onclick=()=>setYear(+tr.dataset.i));
  goalsOut();closedUI();cmpUI();emUI();balUI();heroUI()}
 function setYear(y){st.year=Math.max(0,Math.min(NY-1,y));st.focus=null;refreshAll();buildEdit()}
@@ -1395,7 +1407,7 @@ function closedMsg(el,g,verb){el.innerHTML=esc(dstr(g))+' está cerrado'+(verb?'
 function reopenFrom(e,after){const b=e.target.closest('[data-reopen]');if(!b)return;const g=+b.dataset.reopen;if(isClosed(g)){toggleClose(g);toast({c:'#7cc8f0',i:'↺',s:'Mes reabierto',t:dstr(g)})}if(after)after()}
 function qDateChk(){const d=$('qDate').value,g=/^\d{4}-\d{2}-\d{2}$/.test(d)?gOfDate(d):-1,w=$('qWarn'),c=g>=0&&g<NM&&isClosed(g);if(c)closedMsg(w,g,'apuntar en él');else w.textContent='';w.hidden=!c;$('qSave').disabled=c;if(c)$('qMsg').textContent=''}
 function closeSheet(){mvEd=null;$('sheet').hidden=true;document.body.classList.remove('sh-open')}
-$('fab').onclick=()=>openSheet();$('mvAdd').onclick=()=>openSheet();$('qDate').addEventListener('change',qDateChk);$('qWarn').onclick=e=>reopenFrom(e,qDateChk);$('mvMsg').onclick=e=>reopenFrom(e,()=>{$('mvMsg').textContent=''});$('shX').onclick=closeSheet;$('shBg').onclick=closeSheet;
+$('eMore').addEventListener('toggle',()=>$('editCard').classList.toggle('adv',$('eMore').open));$('fab').onclick=()=>openSheet();$('mvAdd').onclick=()=>openSheet();$('qDate').addEventListener('change',qDateChk);$('qWarn').onclick=e=>reopenFrom(e,qDateChk);$('mvMsg').onclick=e=>reopenFrom(e,()=>{$('mvMsg').textContent=''});$('shX').onclick=closeSheet;$('shBg').onclick=closeSheet;
 $('qCats').onclick=ev=>{const b=ev.target.closest('button[data-k]');if(b)pickCat(b.dataset.k)};$('qS1').onclick=()=>setSign(1);$('qS2').onclick=()=>setSign(-1);
 $('qSave').onclick=()=>{const d=$('qDate').value,a=parseEs($('qAmt').value),msg=$('qMsg');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!(a>0)){msg.textContent='Indica un importe mayor que 0 y una fecha.';return}
