@@ -550,7 +550,7 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
         </style>
         <h2>Lo que te sobró</h2>
         <div class="exc" id="exc"></div>
-        <p class="sub" style="margin-top:12px">Es lo que no gastaste en experiencias, suscripciones y ocio. Al cerrar el mes puedes pasarlo a la entrada o a inversiones.</p>
+        <p class="sub" style="margin-top:12px">Es lo que no gastaste de los gastos variables (suscripciones, ocio…). Lo que no gastas en experiencias se queda en su hucha y no cuenta aquí. Al cerrar el mes puedes pasarlo a la entrada o a inversiones.</p>
       </section></div>
         <div class="slide" role="tabpanel" id="pAjustes" aria-labelledby="goEdit" data-x="1"><section class="card" id="setCard">
         <h2>Ajustes y seguridad</h2>
@@ -677,7 +677,7 @@ const eff=g=>{const r=baseOf(g),o=OV[g]||{};const dp={},dr={};CATALL.forEach(c=>
 function buildM(){ALL=[];const MS={};MOV.forEach(x=>{const g=gOfDate(x.d);if(g<0||g>=NM)return;const o=MS[g]=MS[g]||{};o[x.k]=(o[x.k]||0)+x.a});
  for(let g=0;g<NM;g++){const e=eff(g),ing=e.fijo+e.variable,meta={},mv=MS[g]||{},hasMv=Object.keys(mv).length>0,rr={...e.real};
  CATS.forEach(c=>{meta[c.k]=(e.pct[c.k]||0)*ing;rr[c.k]=(rr[c.k]||0)+(mv[c.k]||0)});
- const r={...rr},exc=Math.max(0,CATS.filter(c=>c.t==='spend'&&c.k!=='fijos').reduce((a,c)=>a+meta[c.k]-rr[c.k],0));
+ const r={...rr},exc=Math.max(0,CATS.filter(c=>c.t==='spend'&&c.k!=='fijos'&&c.k!=='experiencias').reduce((a,c)=>a+meta[c.k]-rr[c.k],0));
  r.hipoteca+=e.rh;r.crypto+=e.rc;
  ALL.push({g,yr:calY(g),i:g%12,name:FULL[g%12],full:FULL[g%12]+' '+calY(g),ab:ABBR[g%12],ing,meta,real:r,base:e,mv,exc,rh:e.rh,rc:e.rc,pend:exc-e.rh-e.rc,fc:e.fc&&!hasMv})}
  M=ALL.slice(st.year*12,st.year*12+12)}
@@ -806,10 +806,10 @@ function chart2(){const el=$('ch2'),W=el.clientWidth||460,H=210,l=40,b=24,t=8,pw
 function table(){const T=$('tbl');let rowsD=[];
  const sg=startG();if(st.hmode==='mes')rowsD=M.filter(m=>m.g>=sg).map(m=>({lab:m.name,fc:m.fc,a:agg([m]),sel:st.scope==='mes'&&st.idx===m.i,go:()=>{st.scope='mes';st.idx=m.i}}));
  else rowsD=[0,1,2,3].filter(q=>st.year*12+q*3+2>=sg).map(q=>({lab:'T'+(q+1)+' · '+ABBR[q*3]+'–'+ABBR[q*3+2],fc:q>=2,a:agg(M.slice(q*3,q*3+3)),sel:st.scope==='trim'&&st.idx===q,go:()=>{st.scope='trim';st.idx=q}}));
- const tot=agg(M);const line=(lab,a,cls,sel,fc)=>{const m=a.meta.hipoteca,r=a.real.hipoteca,d=r-m,ok=d>=-.005;
+ const tot=agg(M),hoy=M.filter(m=>!m.fc&&m.g>=sg&&m.g<=gNow());const line=(lab,a,cls,sel,fc,dm)=>{const m=a.meta.hipoteca,r=a.real.hipoteca,d=r-(dm==null?m:dm),ok=d>=-.005;
   if(fc)return '<tr class="'+(cls||'')+(sel?' sel':'')+'"><td>'+lab+' <span class="tag">previsión</span></td><td>'+eur(m)+'</td><td class="mu">—</td><td class="mu">—</td><td><span class="tag">Aún no</span></td></tr>';
   return '<tr class="'+(cls||'')+(sel?' sel':'')+'"><td>'+lab+'</td><td>'+eur(m)+'</td><td>'+eur(r)+'</td><td class="'+(Math.abs(d)<.005?'':ok?'pos':'neg')+'">'+sgn(d)+'</td><td><span class="tag '+(ok?'ok':'bad')+'">'+(ok?'Cumplido':'Por debajo')+'</span></td></tr>'};
- T.innerHTML='<thead><tr><th>Periodo</th><th>Previsto</th><th>Hecho</th><th>Diferencia</th><th>Estado</th></tr></thead><tbody>'+rowsD.map(r=>line(r.lab,r.a,'',r.sel,r.fc)).join('')+line('Total anual',tot,'tot',false,false)+'</tbody>';
+ T.innerHTML='<thead><tr><th>Periodo</th><th>Previsto</th><th>Hecho</th><th>Diferencia</th><th>Estado</th></tr></thead><tbody>'+rowsD.map(r=>line(r.lab,r.a,'',r.sel,r.fc)).join('')+line('Total anual'+(hoy.length&&hoy.length<M.filter(m=>m.g>=sg).length?'<span class="tag" style="display:block;width:max-content;margin-top:2px">diferencia hasta hoy</span>':''),tot,'tot',false,false,agg(hoy).meta.hipoteca)+'</tbody>';
  [...T.querySelectorAll('tbody tr:not(.tot)')].forEach((tr,i)=>tr.onclick=()=>{if(!rowsD[i])return;rowsD[i].go();st.focus=null;render();window.scrollTo({top:0,behavior:'smooth'})})}
 
 
@@ -1262,8 +1262,11 @@ function evalAch(){const R=ALL.filter(m=>!m.fc&&(m.ing>0||CATS.some(c=>m.real[c.
  return {L,mp,run,best,bM,bR,bS,nP,pmap,miss}}
 function checkAch(){const E=evalAch(),fresh=[],first=!CFG.achInit;CFG.ach=CFG.ach||{};
  E.L.forEach(a=>{if(a.ok&&!CFG.ach[a.id]){CFG.ach[a.id]={d:todayStr(),g:a.g,n:a.n,x:a.d,p:a.pts,i:a.ico,c:a.col};fresh.push(a)}});
+ // los colchones de emergencia se retiran si el fondo deja de cubrir esos meses
+ let rmP=0;const rmN=[];E.L.forEach(a=>{if(/^em\d$/.test(a.id)&&!a.ok&&CFG.ach[a.id]){rmP+=CFG.ach[a.id].p||0;rmN.push(a.n);delete CFG.ach[a.id]}});
+ if(rmP&&CFG.pts!=null){CFG.pts-=rmP;if(!first)toastQ.push({t:'drop',d:rmP,why:'Se retira «'+rmN.join('», «')+'»: tu fondo ya no cubre esos meses de gastos fijos'})}
  CFG.achInit=true;E.ap=Object.keys(CFG.ach).reduce((s,k)=>s+(CFG.ach[k].p||0),0);E.total=E.mp+E.ap;ACH=E;
- const lv=LV(E.total);let ch=fresh.length>0;const op=CFG.pmap||{};
+ const lv=LV(E.total);let ch=fresh.length>0||rmP>0;const op=CFG.pmap||{};
  if(!first&&CFG.pts!=null&&E.total<CFG.pts){const g=Object.keys(op).find(k=>(E.pmap[k]||0)<op[k]),why=g!=null&&E.miss[g]&&E.miss[g].length?(E.miss[g].slice(0,2).join(' y ')+(E.miss[g].length>1?' no cumplen':' no cumple')+' su meta en '+dstr(+g)):'Un mes ha dejado de cumplir alguna partida';toastQ.push({t:'drop',d:CFG.pts-E.total,why})}
  if(CFG.pts!==E.total||JSON.stringify(op)!==JSON.stringify(E.pmap)){CFG.pts=E.total;CFG.pmap=E.pmap;ch=true}if(!first&&CFG.lv&&lv>CFG.lv)toastQ.push({t:'lv',lv});if(CFG.lv!==lv){CFG.lv=lv;ch=true}
  if(!first)fresh.forEach(a=>toastQ.push({t:'a',a}));
@@ -1346,7 +1349,8 @@ function closedUI(){const R=ALL.filter(m=>!m.fc);let prev=null;
  const rows=R.map(m=>{const s=m.real.hipoteca+m.real.emergencia+m.real.crypto,t=m.ing?s/m.ing*100:0,d=prev==null?null:s-prev;prev=s;const nt=(CFG.notes||{})[m.g];
   return '<tr><td>'+m.full+(isClosed(m.g)?' <span class="tag ok">cerrado</span>':'')+'</td><td>'+eur(m.ing,0)+'</td><td>'+eur(s,0)+'</td><td>'+nf(t,0)+' %</td><td class="'+(d==null?'':d>=0?'pos':'neg')+'">'+(d==null?'—':sgn(d,0))+'</td><td>'+(nt?esc(nt.slice(0,40)):'')+'</td><td><button class="pillbtn" data-g="'+m.g+'">'+(isClosed(m.g)?'Reabrir':'Cerrar')+'</button></td></tr>'});
  $('clTbl').innerHTML=rows.length?'<thead><tr><th>Mes</th><th>Ingresos</th><th>Ahorrado</th><th>Tasa</th><th>vs anterior</th><th>Nota</th><th></th></tr></thead><tbody>'+rows.join('')+'</tbody>':'<tbody><tr><td>Aún no hay meses registrados.</td></tr></tbody>'}
-$('clTbl').onclick=ev=>{const b=ev.target.closest('button[data-g]');if(b)toggleClose(+b.dataset.g)};
+$('clTbl').onclick=ev=>{const b=ev.target.closest('button[data-g]');if(!b)return;const g=+b.dataset.g;
+ if(isClosed(g)){toggleClose(g);toast({c:'#7cc8f0',i:'↺',s:'Mes reabierto',t:dstr(g)})}else{goMonth(g);openCl()}};
 const savC=m=>contrib(m,'hipoteca',{})+contrib(m,'emergencia',{})+contrib(m,'crypto',{});
 function cmpUI(){const y=st.year,T=$('cmpBody');
  if(y<1){T.innerHTML='<p class="sub">El primer año no tiene año anterior con el que comparar. Elige 2027/28 o posterior en el selector de año.</p>';return}
@@ -1356,8 +1360,9 @@ function cmpUI(){const y=st.year,T=$('cmpBody');
  const dp=sb?(sa-sb)/Math.abs(sb)*100:0;
  T.innerHTML='<p class="sub" style="margin:-6px 0 12px">Ahorro e ingresos de <b>'+yTxt()+'</b> frente a <b>'+py+'</b>: '+(sa-sb>=0?'ahorras':'ahorras')+' <b class="'+(sa-sb>=0?'pos':'neg')+'">'+sgn(sa-sb,0)+'</b> ('+(dp>=0?'+':'−')+nf(Math.abs(dp),1)+' %) y tus ingresos cambian <b>'+sgn(xa-xb,0)+'</b>.</p><div class="pt"><table><thead><tr><th>Mes</th><th>Ingresos '+yTxt()+'</th><th>Ingresos '+py+'</th><th>Ahorro '+yTxt()+'</th><th>Ahorro '+py+'</th><th>Diferencia</th></tr></thead><tbody>'+rows+'<tr class="tot"><td>Total</td><td>'+eur(xa,0)+'</td><td>'+eur(xb,0)+'</td><td>'+eur(sa,0)+'</td><td>'+eur(sb,0)+'</td><td>'+sgn(sa-sb,0)+'</td></tr></tbody></table></div>'}
 function emInfo(){const now=gNow();let bal=(CFG.base||{}).emergencia||0,sp=0,n=0;const hasF=catOf('fijos')&&!catOf('fijos').off,spend=m=>hasF?m.real.fijos:CATS.filter(c=>c.t==='spend').reduce((a,c)=>a+m.real[c.k],0);
- ALL.forEach(m=>{if(!m.fc&&m.g<=now){bal+=m.real.emergencia;const f=spend(m);if(f>0){sp+=f;n++}}});
- let cost=n?sp/n:0;if(!cost){const m=ALL[now];cost=hasF?m.meta.fijos:CATS.filter(c=>c.t==='spend').reduce((a,c)=>a+m.meta[c.k],0)}
+ // coste mensual: lo mayor entre lo previsto y la media de lo apuntado en meses ya terminados o cerrados (el mes abierto no cuenta)
+ ALL.forEach(m=>{if(!m.fc&&m.g<=now){bal+=m.real.emergencia;if(m.g<now||(CFG.closed&&CFG.closed[m.g])){const f=spend(m);if(f>0){sp+=f;n++}}}});
+ const pm=ALL[now],plan=hasF?pm.meta.fijos:CATS.filter(c=>c.t==='spend').reduce((a,c)=>a+pm.meta[c.k],0);let cost=Math.max(plan,n?sp/n:0);
  const M=Math.max(.5,CFG.emM||3),target=cost*M,months=cost>0?bal/cost:0;let hit=null,s=bal;
  if(bal>=target&&target>0)hit=now;else for(let g=now+1;g<NM&&hit===null&&target>0;g++){const m=ALL[g];let c=contrib(m,'emergencia');const hs=houseOf();if(hs&&hs.to==='emergencia'&&m.g>hs.g)c+=contrib(m,'hipoteca');s+=c;if(s>=target)hit=g}
  return {bal,cost,M,target,months,hit,now}}
@@ -1484,10 +1489,16 @@ const isPot=c=>c.t==='save'||c.k==='experiencias';
 function balOf(k){const now=gNow();let s=0;ALL.forEach(m=>{if(!m.fc&&m.g<=now)s+=k==='experiencias'?(m.meta[k]||0)-(m.real[k]||0):(m.real[k]||0)});return s+((CFG.base||{})[k]||0)}
 let balSig='';
 function balFormUI(force){const L=CATS.filter(isPot),F=$('balFields'),sg=L.map(c=>c.k+c.n).join('|');
- if(F.dataset.sg!==sg){F.dataset.sg=sg;force=1;F.innerHTML=L.map(c=>'<label class="bf" style="--c:'+c.c+'"><i></i><span>'+c.n+(c.t==='save'?'':' (hucha)')+'</span><input type="number" step="any" inputmode="decimal" data-k="'+c.k+'" aria-label="Saldo de '+c.n+'"></label>').join('')}
- F.querySelectorAll('input').forEach(i=>{if(force||document.activeElement!==i)i.value=Math.round(balOf(i.dataset.k)*100)/100})}
-$('balSave').onclick=()=>{CFG.base=CFG.base||{};let n=0;$('balFields').querySelectorAll('input').forEach(i=>{const a=parseFloat(i.value);if(!isFinite(a))return;const k=i.dataset.k,cur=balOf(k);if(Math.abs(a-cur)<.005)return;let b0=Math.round(((CFG.base[k]||0)+a-cur)*100)/100;if(b0===0)delete CFG.base[k];else CFG.base[k]=b0;n++});
- refreshAll();saveAll();balFormUI(1);toast({c:'#98e57e',i:'✓',s:'Saldos guardados',t:n?n+(n===1?' partida actualizada':' partidas actualizadas'):'Sin cambios'})};
+ if(F.dataset.sg!==sg){F.dataset.sg=sg;force=1;F.innerHTML=L.map(c=>'<label class="bf" style="--c:'+c.c+'"><i></i><span>'+c.n+(c.t==='save'?'':' (hucha)')+'</span><input type="text" inputmode="decimal" autocomplete="off" data-k="'+c.k+'" aria-label="Saldo de '+c.n+'"></label>').join('')}
+ F.querySelectorAll('input').forEach(i=>{if(force||document.activeElement!==i)i.value=nf(Math.round(balOf(i.dataset.k)*100)/100,2).replace('−','-')})}
+// importes escritos a la española: «6.911,01», «6911,01» o «6911.01»
+const parseEs=v=>{let t=String(v).replace(/[\s€]/g,'').replace(/−/g,'-');if(!t)return NaN;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return /^-?\d*\.?\d+$/.test(t)?parseFloat(t):NaN};
+// si sales de los campos sin guardar, vuelven a lo guardado
+$('balFields').addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!$('balFields').contains(a)&&a!==$('balSave'))balFormUI(1)},200));
+$('balSave').onclick=()=>{CFG.base=CFG.base||{};const old={...CFG.base};let n=0,bad=0;$('balFields').querySelectorAll('input').forEach(i=>{const a=parseEs(i.value);if(!isFinite(a)){bad++;return}const k=i.dataset.k,cur=balOf(k);if(Math.abs(a-cur)<.005)return;let b0=Math.round(((CFG.base[k]||0)+a-cur)*100)/100;if(b0===0)delete CFG.base[k];else CFG.base[k]=b0;n++});
+ refreshAll();saveAll();balFormUI(1);
+ if(!n){toast({c:'#98e57e',i:'✓',s:'Saldos',t:bad?'Revisa el importe: escribe por ejemplo 6.911,01':'Sin cambios'});return}
+ undoToast('Saldos guardados · '+n+(n===1?' partida':' partidas'),()=>{CFG.base=old;refreshAll();saveAll();balFormUI(1)})};
 function balUI(){const L=CATS.filter(isPot);let tot=0;L.forEach(c=>{if(c.t==='save')tot+=balOf(c.k)});const hx=L.some(c=>c.t!=='save');
  balFormUI();$('balTot').innerHTML='<span class="sub">Total ahorrado</span><div style="font:700 28px Inter,system-ui;font-variant-numeric:tabular-nums">'+eur(tot,2)+'</div>'+(hx?'<p class="sub" style="margin-top:4px">Experiencias es una hucha: lo previsto que no gastas se va acumulando para usarlo después. No cuenta en el total ahorrado.</p>':'')}
 
@@ -1585,8 +1596,10 @@ function start(d){try{const s=localStorage.getItem(LS2);if(s)unpack(JSON.parse(s
  if(d&&d.s&&d.s.tab)st.tab=d.s.tab;
  if(d&&d.s&&d.s.year){st.year=d.s.year;buildM()}
  if(d&&d.s){st.scope=d.s.scope;st.idx=d.s.idx;st.mode=d.s.mode;st.hmode=d.s.hmode;st.kind=d.s.kind||'inv'}
- applyTheme();pinUI();lockCheck();buildAcc();fillCatSelects();initRing();render();buildEdit();setKind(st.kind);buildGoals();proj();buildCatsUI();checkAch();bkUI();snapMake();snapUI();initDb();goTab(st.tab,false);setTimeout(()=>{bkReady=true},800);
+ applyTheme();pinUI();lockCheck();buildAcc();fillCatSelects();initRing();render();buildEdit();setKind(st.kind);buildGoals();proj();buildCatsUI();checkAch();bkUI();cmUI();snapMake();snapUI();initDb();goTab(st.tab,false);setTimeout(()=>{bkReady=true},800);
  window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>({ov:OV,mov:MOV,goals:GOALS,cfg:CFG,c:[$('cMes').value,$('cAmt').value,$('cAmt').dataset.touched||'',$('cRef').value,$('cSrc').value],s:{scope:st.scope,idx:st.idx,mode:st.mode,hmode:st.hmode,kind:st.kind,tab:st.tab,year:st.year}}))}
+// al volver a la app (otro día, p. ej. el 28) se revisan los avisos de cierre y copia
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{cmUI();bkUI()}catch(e){}}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
