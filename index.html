@@ -491,6 +491,10 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           .tl .part{background:linear-gradient(90deg,#2a2a2e 50%,color-mix(in srgb,var(--kc,var(--crypto)) 18%,transparent) 50%);border-color:#3d3d44}
           .tl .eq{border-color:var(--ok)}
           .tl .ext{opacity:.8}
+          .cxr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin:0 0 10px}
+          .cxr select,.cxr input{width:100%;min-height:44px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:8px 10px;color:var(--tx);font:600 15px Inter,system-ui,sans-serif;min-width:0}
+          .cxr input{text-align:right}.cxr .pillbtn{padding:0;min-height:44px}
+          #cAuto{white-space:normal;text-align:left;line-height:1.3;padding:8px 14px}
         </style>
         <h2>Recuperar un gasto extra</h2>
         <div class="seg" id="cKind" role="group" aria-label="Tipo de movimiento"><button data-k="inv" style="--bc:var(--crypto)" aria-pressed="true">Inversiones</button><button data-k="exp" style="--bc:var(--experiencias)" aria-pressed="false">Experiencias</button><button data-k="eme" style="--bc:var(--emergencia)" aria-pressed="false">Emergencia</button></div>
@@ -501,6 +505,8 @@ body.noinc :is(#kpis,#alCard,#clCard,#rowsCard,#ptsBtn){display:none}
           <label class="fld"><span id="cF3L">Previsto ese mes</span><input id="cPlan" type="text" readonly tabindex="-1"><select id="cSrc" hidden></select></label>
           <label class="fld"><span>Importe mensual a usar</span><input id="cRef" type="number" inputmode="decimal" min="0" step="10" placeholder="según plan"></label>
         </div>
+        <div id="cX"></div>
+        <div class="eb" style="margin:-4px 0 14px"><button type="button" class="pillbtn" id="cAdd">+ Otro mes</button><button type="button" class="pillbtn" id="cAuto" hidden></button></div>
         <div class="res" id="cRes"></div>
         <div class="tl" id="cTl"></div>
         <p class="sub" id="cNote" style="margin-top:12px"></p>
@@ -775,9 +781,10 @@ function mstUI(){const P=$('mSt');if(!P)return;if(st.scope!=='mes'){P.hidden=tru
  if(m.pend>.005)pt.push('<b>'+eur(m.pend,0)+'</b> por repartir');
  P.innerHTML=pt.length?pt.join(' · ')+'. Lo verás todo al pulsar <b>Cerrar mes</b>.':'Todo en orden para cerrar el mes.'}
 function rows(a){const sa=st.scope==='mes'&&a.fc;$('rows').innerHTML=CATS.map(c=>{const m=a.meta[c.k],r=a.real[c.k],mx=Math.max(m,r,.01),d=r-m,good=c.t==='save'?d>=-.005:d<=.005,none=Math.abs(d)<.005;
-  if(sa)return '<div class="row"><div class="n"><i style="background:'+c.c+'"></i><span>'+c.n+'</span></div><div class="trk"><div class="m" style="left:calc(100% - 1px)"></div></div><div class="v"><b>—</b> <small>previsto '+eur(m,0)+' · <span class="chip sa">sin apuntar</span></small></div></div>';
+  if(sa)return '<div class="row"><div class="n"><i style="background:'+c.c+'"></i><span>'+c.n+'</span></div><div class="trk"><div class="m" style="left:calc(100% - 1px)"></div></div><div class="v"><b>—</b> <small>previsto '+eur(m,0)+' · <span class="chip sa">sin apuntar</span>'+(c.k==='experiencias'?' · hucha <b>'+eur(balOf('experiencias'),0)+'</b>':'')+'</small></div></div>';
+  const hz=c.k==='experiencias'?' · hucha <b>'+eur(balOf('experiencias'),0)+'</b>':'';
   return '<div class="row"><div class="n"><i style="background:'+c.c+'"></i><span>'+c.n+'</span></div><div class="trk"><div class="f" style="width:'+(r/mx*100)+'%;background:'+c.c+'"></div><div class="m" style="left:calc('+(m/mx*100)+'% - 1px)"></div></div>'+
-  '<div class="v"><b>'+eur(r,0)+'</b> <small>de '+eur(m,0)+' · <span class="chip '+(none?'':good?'pos':'neg')+'">'+sgn(d,0)+'</span></small></div></div>'}).join('')}
+  '<div class="v"><b>'+eur(r,0)+'</b> <small>de '+eur(m,0)+' · <span class="chip '+(none?'':good?'pos':'neg')+'">'+sgn(d,0)+'</span>'+hz+'</small></div></div>'}).join('')}
 function exc(a){$('exc').innerHTML=[['Te sobró',a.exc,''],['Pasado a la entrada',a.rh,''],['Pasado a inversiones',a.rc,''],['Sin repartir',a.pend,a.pend>.005?'pos':'']].map((x,i)=>'<div class="kpi k'+[1,0,2,3][i]+'"><span>'+x[0]+'</span><b class="'+x[2]+'">'+eur(x[1])+'</b></div>').join('')}
 
 /* ---------- charts ---------- */
@@ -833,35 +840,50 @@ function table(){const T=$('tbl');let rowsD=[];
 /* ---------- punto de equilibrio ---------- */
 const KINDS={
  inv:{cat:'crypto',amt:'Importe invertido (€)',help:'Si inviertes de más en un mes, calcula cuántos meses dejar de invertir para volver a la cifra del plan.',tags:['compra','pausa','parcial'],big:'sin invertir',stop:'Deja de invertir en',part:'invierte solo',over:true},
- exp:{cat:'experiencias',amt:'Importe gastado (€)',help:'Si gastas más que el presupuesto de experiencias (un viaje, por ejemplo), calcula cuántos meses recortar para compensarlo.',tags:['gasto','sin gasto','parcial'],big:'sin gastar en experiencias',stop:'No gastes en experiencias en',part:'gasta solo',over:true},
+ exp:{cat:'experiencias',amt:'Importe gastado (€)',help:'Lo que no gastas de experiencias se guarda en su hucha. Si un gasto (un viaje, por ejemplo) supera lo previsto, primero lo paga la hucha y solo el resto se recorta de los meses siguientes.',tags:['gasto','sin gasto','parcial'],big:'sin gastar en experiencias',stop:'No gastes en experiencias en',part:'gasta solo',over:true},
  eme:{cat:'emergencia',amt:'Importe retirado (€)',help:'Si sacas dinero del fondo de emergencia (un imprevisto, el veterinario…), calcula cuántos meses redirigir otra partida para reponerlo.',tags:['retirada','a fondo','parcial'],big:'para reponer el fondo',stop:'Destina a emergencia lo de',part:'destina solo',over:false}};
 let SRCN={crypto:'inversiones',experiencias:'experiencias',suscripciones:'suscripciones',ocio:'ocio y caprichos'};
-function calc(){const K=KINDS[st.kind],p=st.year*12+(+$('cMes').value),A=Math.max(0,parseFloat($('cAmt').value)||0),ref=parseFloat($('cRef').value)||0;
+const B0=t=>'<b>'+t+'</b>';
+const cxL=()=>((CFG.calcX||{})[st.kind]||[]);
+function cxSet(L){CFG.calcX=CFG.calcX||{};if(L.length)CFG.calcX[st.kind]=L;else delete CFG.calcX[st.kind];saveAll()}
+function cxUI(){const L=cxL(),lo=Math.max(0,Math.min(startG(),gNow())),hi=Math.min(NM-1,gNow()+24);let o='';for(let g=lo;g<=hi;g++)o+='<option value="'+g+'">'+dstr(g)+'</option>';
+ $('cX').innerHTML=L.map((r,i)=>'<div class="cxr"><select data-i="'+i+'" aria-label="Mes '+(i+2)+'">'+o+'</select><input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" aria-label="Importe del mes '+(i+2)+'" placeholder="Importe" value="'+(r[1]>0?String(r[1]).replace('.',','):'')+'"><button type="button" class="pillbtn" data-del="'+i+'" aria-label="Quitar este mes">✕</button></div>').join('');
+ $('cX').querySelectorAll('select').forEach(x=>x.value=L[+x.dataset.i][0])}
+// meses ya apuntados por encima de lo previsto: se ofrecen para no teclearlos
+function cxRec(){if(st.kind==='eme')return [];const k=KINDS[st.kind].cat;return ALL.filter(m=>!m.fc&&m.g>=startG()&&m.g<=gNow()&&m.real[k]>m.meta[k]+.005).map(m=>[m.g,Math.round(m.real[k]*100)/100])}
+function cAutoUI(){const R=cxRec(),b=$('cAuto');b.hidden=!R.length;if(R.length)b.textContent='Usar lo apuntado: '+R.map(r=>nmG(r[0])+' '+eur(r[1],0)).join(', ')}
+function calc(){cAutoUI();const K=KINDS[st.kind],p=st.year*12+(+$('cMes').value),A1=Math.max(0,parseFloat($('cAmt').value)||0),ref=parseFloat($('cRef').value)||0;
+ // varios meses: se suman por mes y la pausa empieza tras el último
+ const BM=new Map();[[p,A1],...cxL()].forEach(([g,a])=>{if(a>0&&g>=0&&g<NM)BM.set(g,(BM.get(g)||0)+a)});
+ const buys=[...BM.keys()].sort((a,b)=>a-b),A=[...BM.values()].reduce((a,b)=>a+b,0),first=buys[0],lastB=buys[buys.length-1],mlist=buys.map(nmG).join(', ');
  // sin importe no se inventa nada: se explica para qué sirve
  if(!(A>0)){$('cPlan').value=K.over?eur(ALL[Math.min(p,NM-1)].meta[K.cat],0):'';$('cRes').innerHTML='<p>Escribe arriba cuánto gastaste o sacaste de más y en qué mes. Te digo en qué meses recortar lo previsto para recuperarlo y cuándo vuelves a estar al día.</p>';$('cTl').innerHTML='';$('cNote').textContent='';return}
  const src=K.over?K.cat:$('cSrc').value,sn=SRCN[src]||src;
  if(!K.over&&src==='none'){const res=$('cRes'),nm=nmG;let s='';
-  res.innerHTML='<b class="big">Sin reposición</b><p>Retirado del fondo en '+nm(p)+': <b>'+eur(A)+'</b>. No se redirige ninguna partida, así que el fondo queda <b>'+eur(A)+'</b> por debajo del plan.</p>';
-  for(let k=Math.max(0,p-3);k<=Math.min(NM-1,p+8);k++){s+='<div class="'+(k===p?'buy':'')+'"><span>'+nm(k)+'</span><b>'+mny(k===p?A:ALL[k].meta.emergencia)+' €</b>'+(k===p?K.tags[0]:'plan')+'</div>'}
+  res.innerHTML='<b class="big">Sin reposición</b><p>Retirado del fondo en '+mlist+': <b>'+eur(A)+'</b>. No se redirige ninguna partida, así que el fondo queda <b>'+eur(A)+'</b> por debajo del plan.</p>';
+  for(let k=Math.max(0,first-3);k<=Math.min(NM-1,lastB+8);k++){const by=BM.has(k);s+='<div class="'+(by?'buy':'')+'"><span>'+nm(k)+'</span><b>'+mny(by?BM.get(k):ALL[k].meta.emergencia)+' €</b>'+(by?K.tags[0]:'plan')+'</div>'}
   $('cTl').innerHTML=s;$('cNote').textContent='Los importes son la aportación prevista al fondo de emergencia; solo se marca la retirada.';return}
  const rawp=j=>ALL[Math.min(j,NM-1)].meta[src];let fb=null;
  const plan=j=>{if(ref>0)return ref;const r=rawp(j);if(r>0.005)return r;for(let k=Math.min(j,NM-1);k>=0;k--)if(ALL[k].meta[src]>0.005){fb=ALL[k].meta[src];return fb}return 0};
- const P=K.over?ALL[p].meta[K.cat]:0,ex=K.over?A-P:A;
- if(K.over)$('cPlan').value=eur(P);
+ const P=K.over?buys.reduce((a,g)=>a+ALL[g].meta[K.cat],0):0;let ex=K.over?A-P:A;
+ if(K.over)$('cPlan').value=eur(ALL[p].meta[K.cat]);
+ // experiencias: lo ahorrado en la hucha antes del gasto lo cubre primero
+ let hu=0,cov=0;if(st.kind==='exp'&&ex>0.005){hu=(CFG.base||{}).experiencias||0;ALL.forEach(m=>{if(!m.fc&&m.g<first&&m.g<=gNow())hu+=m.meta.experiencias-m.real.experiencias});hu=Math.max(0,hu);cov=Math.min(ex,hu);ex-=cov}
+ const huT=cov>0?' Tu hucha de experiencias tenía <b>'+eur(hu)+'</b> y paga <b>'+eur(cov)+'</b>'+(ex>0.005?'; el resto, '+B0(eur(ex))+', se recupera en los meses siguientes.':'.'):'';
  const res=$('cRes'),tl=$('cTl'),nm=nmG;
- let paused=[],part=null,rem=ex,j=p+1,stuck=false;
+ let paused=[],part=null,rem=ex,j=lastB+1,stuck=false;
  if(ex>0.005){while(rem>0.005){const av=plan(j);if(av<=0.005){stuck=true;break}if(rem>=av-0.005){paused.push(j);rem-=av}else{part={j,pay:av-rem,skip:rem};rem=0}j++;if(j>p+36){stuck=true;break}}}
- const last=part?part.j:(paused.length?paused[paused.length-1]:p);
+ const last=part?part.j:(paused.length?paused[paused.length-1]:lastB);
  const equiv=ex>0.005?paused.length+(part?part.skip/plan(part.j):0):0;
- const B=t=>'<b>'+t+'</b>';
- if(ex<=0.005){res.innerHTML=K.over?'<b class="big pos">Sin pausa necesaria</b><p>Con '+eur(A)+' estás dentro de lo previsto para '+nm(p)+' ('+eur(P)+'). No hay exceso que compensar.</p>':'<b class="big">Introduce un importe</b><p>Indica cuánto has retirado del fondo.</p>'}
+ const B=B0;
+ if(ex<=0.005){res.innerHTML=cov>0?'<b class="big pos">La hucha lo cubre</b><p>Te pasas de lo previsto en '+mlist+' en <b>'+eur(cov)+'</b> ('+eur(A)+' − '+eur(P)+').'+huT+' No hace falta recortar: quedan <b>'+eur(hu-cov)+'</b> en la hucha.</p>':K.over?'<b class="big pos">Sin pausa necesaria</b><p>Con '+eur(A)+' estás dentro de lo previsto para '+mlist+' ('+eur(P)+'). No hay exceso que compensar.</p>':'<b class="big">Introduce un importe</b><p>Indica cuánto has retirado del fondo.</p>'}
  else{
-  const what=K.over?'Te pasas de lo previsto en '+nm(p)+': '+B(eur(ex))+' ('+eur(A)+' − '+eur(P)+').':'Retirado del fondo en '+nm(p)+': '+B(eur(ex))+'. Se repone con dinero de '+sn+'.';
+  const what=K.over?'Te pasas de lo previsto en '+mlist+': '+B(eur(ex+cov))+' ('+eur(A)+' − '+eur(P)+').'+huT:'Retirado del fondo en '+mlist+': '+B(eur(ex))+'. Se repone con dinero de '+sn+'.';
   const how=K.over?((paused.length?K.stop+' '+B(paused.map(nm).join(', ')):'')+(part?(paused.length?' y en ':'En ')+B(nm(part.j))+' '+K.part+' '+B(eur(part.pay))+' en vez de '+eur(plan(part.j)):'')):((paused.length?'Redirige al fondo lo previsto para '+sn+' en '+B(paused.map(nm).join(', ')):'')+(part?(paused.length?' y en ':'En ')+B(nm(part.j))+' redirige '+B(eur(part.skip))+' ('+sn+': '+eur(part.pay)+' en vez de '+eur(plan(part.j))+')':''));
   res.innerHTML='<b class="big">'+(stuck?'Faltan '+eur(rem):((equiv>=10?nf(equiv,0):nf(equiv,1))+' '+(Math.abs(equiv-1)<.05?'mes':'meses')+' '+K.big))+'</b><p>'+what+' '+how+(how?'. ':'')+(stuck?'No hay importe previsto de '+sn+' en los meses siguientes para cubrirlo: indica un «importe mensual a usar» o edita los porcentajes del plan.':'A partir de ahí vuelves al plan.')+'</p>'}
- const end=Math.min(NM-1,Math.max(p+8,last+1));let s='';
- for(let k=Math.max(0,p-3);k<=end;k++){let cls='',v=K.over?plan(k):plan(k),tag='plan';
-  if(k===p){cls='buy';v=A;tag=K.tags[0]}else if(paused.includes(k)){cls='stop';tag=K.tags[1]}else if(part&&part.j===k){cls='part';v=part.pay;tag=K.tags[2]}else if(k>p&&ex>0.005&&!stuck&&k===last+1){cls='eq'}
+ const end=Math.min(NM-1,Math.max(lastB+8,last+1));let s='';
+ for(let k=Math.max(0,first-3);k<=end;k++){let cls='',v=plan(k),tag='plan';
+  if(BM.has(k)){cls='buy';v=BM.get(k);tag=K.tags[0]}else if(paused.includes(k)){cls='stop';tag=K.tags[1]}else if(part&&part.j===k){cls='part';v=part.pay;tag=K.tags[2]}else if(k>p&&ex>0.005&&!stuck&&k===last+1){cls='eq'}
   s+='<div class="'+cls+'"><span>'+nm(k)+'</span><b>'+mny(v)+' €</b>'+tag+'</div>'}
  tl.innerHTML=s;
  $('cNote').textContent=(ref>0?'Usando '+eur(ref)+' al mes como referencia. ':'Se compara con el importe previsto en el plan de cada mes. ')+(fb&&!(ref>0)?'Los meses sin importe previsto usan el último del plan ('+eur(fb)+'). ':'')+'Los años futuros siguen el patrón de enero–junio (editable en «Editar»).'}
@@ -869,7 +891,7 @@ function setKind(k){st.kind=k;$('calc').style.setProperty('--kc',{inv:'var(--cry
  $('cHelp').textContent=K.help;$('cAmtL').textContent=K.amt;
  $('cPlan').hidden=!K.over;$('cSrc').hidden=K.over;$('cF3L').textContent=K.over?'Previsto ese mes':'Reponer desde';
  {const sv=(CFG.calc||{})[k];$('cAmt').value=sv!=null&&sv>0?sv:''}
- calc()}
+ cxUI();calc()}
 
 /* ---------- edición de datos ---------- */
 const LS='plan-fin-ov-v1',LS2='plan-fin-state-v2';
@@ -893,6 +915,7 @@ function unpackCfg(c){if(!c||typeof c!=='object')return;
  if(c.notes&&typeof c.notes==='object'&&!Array.isArray(c.notes)){const o={};Object.keys(c.notes).slice(0,300).forEach(k=>{if(/^\d{1,3}$/.test(k)&&+k<NM&&typeof c.notes[k]==='string'&&c.notes[k].trim())o[k]=c.notes[k].slice(0,300)});CFG.notes=o}
  if(c.base&&typeof c.base==='object'&&!Array.isArray(c.base)){const o={};Object.keys(c.base).slice(0,40).forEach(k=>{if(/^[a-z][a-z0-9]{1,12}$/.test(k)&&isFinite(c.base[k])&&Math.abs(+c.base[k])<1e9&&+c.base[k]!==0)o[k]=Math.round(+c.base[k]*100)/100});CFG.base=o}
  if(c.calc&&typeof c.calc==='object'){const o={};['inv','exp','eme'].forEach(k=>{const v=c.calc[k];if(isFinite(v)&&+v>=0&&+v<1e9)o[k]=Math.round(+v*100)/100});CFG.calc=o}
+ if(c.calcX&&typeof c.calcX==='object'){const o={};['inv','exp','eme'].forEach(k=>{const L=c.calcX[k];if(Array.isArray(L))o[k]=L.filter(r=>Array.isArray(r)&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<NM&&isFinite(r[1])&&+r[1]>=0&&+r[1]<1e9).slice(0,24).map(r=>[r[0],Math.round(+r[1]*100)/100])});CFG.calcX=o}
  if(isFinite(c.rm)&&+c.rm>=6&&+c.rm<=NM-1)CFG.rm=Math.round(+c.rm);
  if(isFinite(c.emM)&&+c.emM>=.5&&+c.emM<=36)CFG.emM=+c.emM;if(typeof c.lastCat==='string'&&/^[a-z][a-z0-9]{1,12}$/.test(c.lastCat))CFG.lastCat=c.lastCat}
 function unpack(d){const P=v=>typeof v==='string'?JSON.parse(v):v;
@@ -1173,6 +1196,14 @@ num('pRet','ret',proj);num('pInf','infl',proj);num('pBx','bx',proj);num('pBi','b
 $('pToday').onchange=()=>{CFG.today=$('pToday').checked;proj();saveAll()};
 $('cMes').onchange=calc;$('cSrc').onchange=calc;$('cRef').oninput=calc;
 $('cAmt').oninput=()=>{$('cAmt').dataset.touched=1;const a=parseFloat($('cAmt').value);CFG.calc=CFG.calc||{};if(isFinite(a)&&a>=0&&a<1e9)CFG.calc[st.kind]=Math.round(a*100)/100;else delete CFG.calc[st.kind];calc();saveAll()};
+$('cAdd').onclick=()=>{const L=[...cxL()],lg=L.length?L[L.length-1][0]:st.year*12+(+$('cMes').value);L.push([Math.min(NM-1,lg+1),0]);cxSet(L);cxUI();calc();const I=$('cX').querySelectorAll('input');I[I.length-1].focus()};
+$('cX').addEventListener('input',e=>{const t=e.target;if(!t.matches('input'))return;const L=cxL(),a=parseEs(t.value);L[+t.dataset.i][1]=isFinite(a)&&a>=0&&a<1e9?Math.round(a*100)/100:0;cxSet(L);calc()});
+$('cX').addEventListener('change',e=>{const t=e.target;if(!t.matches('select'))return;const L=cxL();L[+t.dataset.i][0]=+t.value;cxSet(L);calc()});
+$('cX').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const L=cxL();L.splice(+b.dataset.del,1);cxSet(L);cxUI();calc()});
+$('cAuto').onclick=()=>{const R=cxRec();if(!R.length)return;CFG.calc=CFG.calc||{};
+ // el primero va a la fila de arriba si es del año que estás viendo
+ if(Math.floor(R[0][0]/12)===st.year){const r=R.shift();$('cMes').value=r[0]%12;$('cAmt').value=r[1];CFG.calc[st.kind]=r[1]}else{$('cAmt').value='';delete CFG.calc[st.kind]}
+ cxSet(R);cxUI();calc()};
 $('cKind').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 const curMonth=()=>st.scope==='mes'?st.idx:st.scope==='trim'?st.idx*3:5;
 function toEdit(){const m=curMonth();$('eMes').value=m;buildEdit();showTab(TI.edit,$('editCard'))}
